@@ -82,7 +82,7 @@ export const reviews: { name?: string; text: string }[] = [
   },
   {
     name: 'Yuliya Muslimova',
-    text: 'I was truly amazed that in just one appointment I was able to receive so many different treatments … I am very grateful and already looking forward to my next appointment!',
+    text: 'I was truly amazed that in just one appointment I was able to receive so many different treatments … I am so impressed by Nicole’s professionalism and the care and passion she puts into every treatment.',
   },
   {
     name: 'Anastasia Generalova',
@@ -90,11 +90,11 @@ export const reviews: { name?: string; text: string }[] = [
   },
   {
     name: 'Arina Paramonova',
-    text: 'Offers so many amazing procedures and she 100% knows what she’s doing. Her office is so cozy as well. 10/10 experience, absolutely love going to her!',
+    text: 'Esthetician Nikol is a sweetheart that truly cares for your skin and results. Offers so many amazing procedures and she 100% knows what she’s doing. Her office is so cozy as well. 10/10 experience, absolutely love going to her!',
   },
   {
     name: 'Hannah',
-    text: 'I had an exceptional spa treatment here. … My skin was glowing, hydrated and plumped',
+    text: 'I had an exceptional spa treatment here. Nicole did far better than what I expected of a hydration treatment. My skin was glowing, hydrated and plumped and I am definitely going back to Nicole again.',
   },
   {
     text: 'The space is beautiful, cozy, and has such a calming, harmonious atmosphere. … My skin looked noticeably fresher and more radiant right away.',
