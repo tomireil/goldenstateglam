@@ -75,29 +75,31 @@ const moreTiles = [
     <FacialGallery />
     <div class="more">
       <h3 class="eyebrow more__label">More on the menu</h3>
-      <div class="more__grid">
-        {
-          moreTiles.map((m) => (
-            <a class="more__tile" href={m.href}>
-              <Image
-                src={images[m.image].src}
-                alt=""
-                widths={[240, 480]}
-                sizes="(min-width: 1024px) 220px, 30vw"
-                loading="lazy"
-              />
-              <span class="more__text">
-                <strong>{m.name}</strong>
-                <span>{m.note}</span>
-              </span>
-            </a>
-          ))
-        }
+      <div class="more__row">
+        <div class="more__grid">
+          {
+            moreTiles.map((m) => (
+              <a class="more__tile" href={m.href}>
+                <Image
+                  src={images[m.image].src}
+                  alt=""
+                  widths={[320, 640]}
+                  sizes="(min-width: 1024px) 220px, 62vw"
+                  loading="lazy"
+                />
+                <span class="more__text">
+                  <strong>{m.name}</strong>
+                  <span>{m.note}</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
         <a class="more__quiz" href="/which-facial/">
           <span class="eyebrow">Not sure?</span>
           <strong>Find your facial by skin concern</strong>
           <span class="more__go">
-            Show me <Arrow />
+            <span>Show me</span> <Arrow />
           </span>
         </a>
       </div>
@@ -417,28 +419,47 @@ const moreTiles = [
   .more {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
+    margin-top: 28px;
   }
 
   .more__label {
     font-weight: 400;
   }
 
+  .more__row {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* phones: one swipe row of photo cards */
   .more__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .more__grid::-webkit-scrollbar {
+    display: none;
   }
 
   .more__tile {
     position: relative;
     display: block;
-    aspect-ratio: 1 / 1.15;
-    border-radius: 18px;
+    flex: 0 0 62%;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 24px;
     overflow: hidden;
     color: #fff;
     text-decoration: none;
     background: var(--ink);
+    scroll-snap-align: start;
   }
 
   .more__tile :global(img) {
@@ -463,37 +484,38 @@ const moreTiles = [
 
   .more__text {
     position: absolute;
-    inset: auto 12px 12px;
+    inset: auto 20px 18px;
     z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .more__text strong {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 19px;
+    font-size: 26px;
     line-height: 1.1;
   }
 
+  /* phones: a light card with a round arrow */
   .more__quiz {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 4px 16px;
-    padding: 20px 22px;
-    border-radius: 18px;
-    background: var(--ink);
-    color: var(--ivory);
+    padding: 22px 24px;
+    border-radius: 24px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    color: var(--ink);
     text-decoration: none;
   }
 
   .more__quiz .eyebrow {
     grid-column: 1 / -1;
-    color: var(--champagne);
+    color: var(--text-strong);
   }
 
   .more__quiz strong {
@@ -506,14 +528,18 @@ const moreTiles = [
   .more__go {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
     border-radius: 999px;
-    background: var(--champagne);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--ivory);
     font-size: 15px;
     white-space: nowrap;
+  }
+
+  .more__go > span {
+    display: none;
   }
 
   .more__full {
@@ -522,9 +548,24 @@ const moreTiles = [
   }
 
   @media (min-width: 1024px) {
-    .more__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    .more {
+      margin-top: 0;
+      gap: 16px;
+    }
+
+    .more__row {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr);
       gap: 12px;
+    }
+
+    .more__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
     }
 
     .more__tile {
@@ -535,20 +576,21 @@ const moreTiles = [
 
     .more__text {
       inset: auto 18px 16px;
-      font-size: 15px;
-    }
-
-    .more__text strong {
-      font-size: 26px;
     }
 
     .more__quiz {
-      grid-column: auto;
       grid-template-columns: 1fr;
       align-content: center;
       gap: 10px;
       padding: 24px 28px;
       border-radius: 22px;
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--ivory);
+    }
+
+    .more__quiz .eyebrow {
+      color: var(--champagne);
     }
 
     .more__quiz strong {
@@ -557,6 +599,17 @@ const moreTiles = [
 
     .more__go {
       justify-self: start;
+      width: auto;
+      height: auto;
+      min-height: 44px;
+      padding: 0 18px;
+      gap: 8px;
+      background: var(--champagne);
+      color: var(--ink);
+    }
+
+    .more__go > span {
+      display: inline;
     }
 
     .more__full {
