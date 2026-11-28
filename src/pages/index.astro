@@ -13,7 +13,29 @@ import { priceFrom, priceTo, services } from '../data/facials';
 const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.owner}. Facials, peels and skin treatments from ${priceFrom} to ${priceTo} at one studio. Book online.`;
 
 // Services the picker doesn't show, linked in one line under it. The two microneedling services are left out for now.
-const alsoOnMenu = services.filter((s) => !s.need && s.category !== 'advanced');
+// Three photo tiles under the picker for what it doesn't show. Prices are read from the menu.
+const low = (slugs: string[]) =>
+  Math.min(...slugs.map((x) => parseInt(services.find((s) => s.slug === x)!.price.replace(/\D/g, ''), 10)));
+const moreTiles = [
+  {
+    name: 'Chemical peels',
+    note: `from $${low(['chemical-peel', 'advanced-italian-skin-renewal', 'exopeel-premium-skin-renewal'])}`,
+    href: '/services/#peels',
+    image: 'chemicalPeel' as const,
+  },
+  {
+    name: 'Facial massage',
+    note: `from $${low(['lymphatic-drainage-facial-massage', 'sculpt-drain-facial', 'facial-sculpting-therapy'])}`,
+    href: '/services/#glow',
+    image: 'sculptDrain' as const,
+  },
+  {
+    name: 'Back facial',
+    note: `$${low(['back-reset'])}`,
+    href: '/services/back-reset/',
+    image: 'backReset' as const,
+  },
+];
 ---
 
 <Base path="/" description={description}>
@@ -51,24 +73,36 @@ const alsoOnMenu = services.filter((s) => !s.need && s.category !== 'advanced');
       </div>
     </div>
     <FacialGallery />
-    <div class="menu-section__foot">
-      <span>
-        New here? Start with the <a href="/services/new-client-signature/">New Client Signature Facial</a>.
-      </span>
-      <a class="link menu-section__full" href="/services/">See the full menu of {services.length} services</a>
+    <div class="more">
+      <h3 class="eyebrow more__label">More on the menu</h3>
+      <div class="more__grid">
+        {
+          moreTiles.map((m) => (
+            <a class="more__tile" href={m.href}>
+              <Image
+                src={images[m.image].src}
+                alt=""
+                widths={[240, 480]}
+                sizes="(min-width: 1024px) 220px, 30vw"
+                loading="lazy"
+              />
+              <span class="more__text">
+                <strong>{m.name}</strong>
+                <span>{m.note}</span>
+              </span>
+            </a>
+          ))
+        }
+        <a class="more__quiz" href="/which-facial/">
+          <span class="eyebrow">Not sure?</span>
+          <strong>Find your facial by skin concern</strong>
+          <span class="more__go">
+            Show me <Arrow />
+          </span>
+        </a>
+      </div>
+      <a class="link more__full" href="/services/">See the full menu of {services.length} services</a>
     </div>
-    <p class="menu-section__also">
-      Also on the menu:{' '}
-      {
-        alsoOnMenu.map((s, i) => (
-          <>
-            <a href={`/services/${s.slug}/`}>{s.name}</a>
-            {i < alsoOnMenu.length - 1 ? ', ' : '.'}
-          </>
-        ))
-      }{' '}
-      Not sure? See <a href="/which-facial/">which facial fits your skin concern</a>.
-    </p>
    </div>
   </section>
 
@@ -377,27 +411,155 @@ const alsoOnMenu = services.filter((s) => !s.need && s.category !== 'advanced');
     max-width: 380px;
   }
 
-  @media (max-width: 1023.98px) {
-    .menu-section__full {
-      display: none;
-    }
-  }
-
-  .menu-section__also {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--text);
-  }
-
-  .menu-section__foot {
+  /* under the picker: three photo tiles and a "not sure" card */
+  .more {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .more__label {
+    font-weight: 400;
+  }
+
+  .more__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .more__tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1.15;
+    border-radius: 18px;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background: var(--ink);
+  }
+
+  .more__tile :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .more__tile:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .more__tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(27 16 14 / 0.86) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
+  }
+
+  .more__text {
+    position: absolute;
+    inset: auto 12px 12px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .more__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.1;
+  }
+
+  .more__quiz {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 32px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--text);
+    gap: 4px 16px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: var(--ivory);
+    text-decoration: none;
+  }
+
+  .more__quiz .eyebrow {
+    grid-column: 1 / -1;
+    color: var(--champagne);
+  }
+
+  .more__quiz strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .more__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .more__full {
+    display: none;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    .more__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+      gap: 12px;
+    }
+
+    .more__tile {
+      aspect-ratio: auto;
+      height: 200px;
+      border-radius: 22px;
+    }
+
+    .more__text {
+      inset: auto 18px 16px;
+      font-size: 15px;
+    }
+
+    .more__text strong {
+      font-size: 26px;
+    }
+
+    .more__quiz {
+      grid-column: auto;
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 10px;
+      padding: 24px 28px;
+      border-radius: 22px;
+    }
+
+    .more__quiz strong {
+      font-size: 28px;
+    }
+
+    .more__go {
+      justify-self: start;
+    }
+
+    .more__full {
+      display: inline-flex;
+    }
   }
 
   /* visit */
