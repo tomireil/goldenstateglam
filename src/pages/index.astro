@@ -55,7 +55,7 @@ const alsoOnMenu = services.filter((s) => !s.need && s.category !== 'advanced');
       <span>
         New here? Start with the <a href="/services/new-client-signature/">New Client Signature Facial</a>.
       </span>
-      <a class="link" href="/services/">See the full menu of {services.length} services</a>
+      <a class="link menu-section__full" href="/services/">See the full menu of {services.length} services</a>
     </div>
     <p class="menu-section__also">
       Also on the menu:{' '}
@@ -375,6 +375,12 @@ const alsoOnMenu = services.filter((s) => !s.need && s.category !== 'advanced');
 
   .menu-section__head > p {
     max-width: 380px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .menu-section__full {
+      display: none;
+    }
   }
 
   .menu-section__also {

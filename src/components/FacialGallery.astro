@@ -4,9 +4,11 @@
 //
 // Desktop: seven photo panels side by side; hover or click opens one.
 // Phone and tablet: stacked photo bands; tap opens one in place. Picking from a pill opens it right under the pills.
+// Phones and tablets show the first five, then a button to the full menu. The rest stay in the HTML.
+const SHOWN_ON_PHONES = 5;
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
-import { galleryItems } from '../data/facials';
+import { galleryItems, services } from '../data/facials';
 import { images } from '../data/images';
 import { site } from '../data/site';
 ---
@@ -16,7 +18,7 @@ import { site } from '../data/site';
     <span class="chips__lead">My skin needs</span>
     {
       galleryItems.map((f, i) => (
-        <button class="chip" type="button" data-pill={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <button class:list={['chip', { 'is-extra': i >= SHOWN_ON_PHONES }]} type="button" data-pill={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
           {f.need}
         </button>
       ))
@@ -26,7 +28,7 @@ import { site } from '../data/site';
   <div class="gallery__list">
     {
       galleryItems.map((f, i) => (
-        <article class:list={['panel', { 'is-open': i === 0 }]} data-panel={f.id} data-name={f.name} data-price={f.price}>
+        <article class:list={['panel', { 'is-open': i === 0, 'is-extra': i >= SHOWN_ON_PHONES }]} data-panel={f.id} data-name={f.name} data-price={f.price}>
           <Image
             class="panel__img"
             src={images[f.image].src}
@@ -68,6 +70,9 @@ import { site } from '../data/site';
       ))
     }
   </div>
+  <a class="btn btn--outline gallery__all" href="/services/">
+    View all {services.length} services <Arrow />
+  </a>
 </div>
 
 <style>
@@ -106,6 +111,18 @@ import { site } from '../data/site';
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .gallery__all {
+    align-self: stretch;
+    justify-content: center;
+    margin-top: -12px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .gallery .is-extra {
+      display: none;
+    }
   }
 
   .panel {
@@ -256,6 +273,10 @@ import { site } from '../data/site';
   @media (min-width: 1024px) {
     .gallery {
       gap: 40px;
+    }
+
+    .gallery__all {
+      display: none;
     }
 
     .gallery__pills {
