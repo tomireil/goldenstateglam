@@ -75,6 +75,26 @@ export const reviews: { name?: string; text: string }[] = [
     text: 'Veronika was very attentive to my service, which left me very pleased. … Very professional, great environment. I highly recommend.',
   },
   {
+    name: 'Kristina Bobylieva',
+    text: 'I came in for a facial and left with such glowy skin … Also gave me a neck, face, and head massage. … Very caring, a true skin fairy!',
+  },
+  {
+    name: 'Yuliya Muslimova',
+    text: 'I was truly amazed that in just one appointment I was able to receive so many different treatments … I am very grateful and already looking forward to my next appointment!',
+  },
+  {
+    name: 'Anastasia Generalova',
+    text: 'Hands down 5 star service. … you can tell she knows what she is doing and a master in her work.',
+  },
+  {
+    name: 'Arina Paramonova',
+    text: 'Offers so many amazing procedures and she 100% knows what she’s doing. Her office is so cozy as well. 10/10 experience, absolutely love going to her!',
+  },
+  {
+    name: 'Hannah',
+    text: 'I had an exceptional spa treatment here. … My skin was glowing, hydrated and plumped',
+  },
+  {
     text: 'The space is beautiful, cozy, and has such a calming, harmonious atmosphere. … My skin looked noticeably fresher and more radiant right away.',
   },
   {

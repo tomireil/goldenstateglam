@@ -146,7 +146,7 @@ const moreTiles = [
     <div class="reviews" role="region" aria-label="Client reviews" tabindex="0">
       {
         reviews.map((r, i) => (
-          <figure class:list={['review', { 'review--dark': i % 3 === 1 }]}>
+          <figure class:list={['review', { 'review--dark': i % 3 === 1, 'review--more': i >= 6 }]}>
             <div class="review__mark" aria-hidden="true">
               “
             </div>
@@ -156,6 +156,9 @@ const moreTiles = [
         ))
       }
     </div>
+    <p class="reviews__all">
+      <a class="link" href={site.reviewsUrl}>Read all {site.reviewCount} reviews on Google</a>
+    </p>
    </div>
   </section>
 
@@ -681,9 +684,19 @@ const moreTiles = [
     gap: 28px;
   }
 
+  .reviews__all {
+    display: flex;
+    justify-content: center;
+  }
+
   @media (min-width: 980px) {
     .reviews {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* desktop shows six; phones swipe through all of them */
+    .reviews .review--more {
+      display: none;
     }
 
     .review {
