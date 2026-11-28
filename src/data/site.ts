@@ -1,6 +1,7 @@
 // Business facts used across the site. Change them here, not in the pages.
 
 export const site = {
+  legalName: 'Glam Glow Beauty, LLC',
   name: 'Golden State Glam',
   url: 'https://goldenstateglam.com',
   owner: 'Veronika Reil',
@@ -59,7 +60,8 @@ export const cancellation =
 export const visitFrom = `Clients visit from ${cities.slice(0, -1).join(', ')} and ${cities.at(-1)}.`;
 
 // Real Google reviews, quoted as published on the live site.
-export const reviews = [
+// Real Google reviews, quoted exactly. "…" marks a cut. Leave `name` off when I don't have the reviewer's name.
+export const reviews: { name?: string; text: string }[] = [
   {
     name: "Karen O'Connor",
     text: 'She genuinely cares about me and takes the time to understand my skin concerns.',
@@ -71,6 +73,15 @@ export const reviews = [
   {
     name: 'Robert Viera',
     text: 'Veronika was very attentive to my service, which left me very pleased. … Very professional, great environment. I highly recommend.',
+  },
+  {
+    text: 'The space is beautiful, cozy, and has such a calming, harmonious atmosphere. … My skin looked noticeably fresher and more radiant right away.',
+  },
+  {
+    text: 'It was very relaxing and rejuvenating, and I really enjoyed the masks and light therapy. … I left feeling refreshed.',
+  },
+  {
+    text: 'She is a very professional, attentive, and gentle specialist. … After the treatment, my skin looked cleaner, healthier, and felt much better.',
   },
 ];
 

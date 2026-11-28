@@ -120,9 +120,8 @@ const moreTiles = [
           experience in Europe and the United States. Tell me how your skin feels and we’ll start there.
         </p>
         <div class="actions">
-          <a class="btn" href={site.smsHref}>Text me your question</a>
-          <a class="link" href="/about/">About Veronika</a>
-          <a class="link" href="/blog/">Read my skincare notes</a>
+          <a class="btn" href={site.smsHref}>Text me</a>
+          <a class="btn btn--outline" href="/about/">About Veronika</a>
         </div>
       </div>
       <div class="about__photo framed">
@@ -147,12 +146,12 @@ const moreTiles = [
     <div class="reviews" role="region" aria-label="Client reviews" tabindex="0">
       {
         reviews.map((r, i) => (
-          <figure class:list={['review', { 'review--dark': i === 1 }]}>
+          <figure class:list={['review', { 'review--dark': i % 3 === 1 }]}>
             <div class="review__mark" aria-hidden="true">
               “
             </div>
             <blockquote>{r.text}</blockquote>
-            <figcaption>{r.name} · Google review</figcaption>
+            <figcaption>{r.name ? `${r.name} · Google review` : 'Google review'}</figcaption>
           </figure>
         ))
       }
