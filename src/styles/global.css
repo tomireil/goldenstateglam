@@ -825,9 +825,26 @@ button {
   color: var(--ink);
 }
 
+/* Links in running text: no hard underline. A soft gold highlight sits under the words and fills in on hover. */
 .prose a {
   color: var(--ink);
-  text-decoration-color: var(--gold);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 3px;
+  background-image: linear-gradient(rgb(214 176 112 / 0.5), rgb(214 176 112 / 0.5));
+  background-repeat: no-repeat;
+  background-size: 100% 0.42em;
+  background-position: 0 86%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.2s ease;
+}
+
+.prose a:hover,
+.prose a:focus-visible {
+  background-size: 100% 100%;
 }
 
 .prose strong {
