@@ -2,8 +2,11 @@
 // Frontmatter: title, description, pubDate (YYYY-MM-DD), updatedDate (optional),
 // image (optional: a key from src/data/images.ts, used as the preview image when the post is shared),
 // service (optional: the slug of the service to feature in the post's booking card. Without it, the
-// card shows the service the post links to most, or the New Client Signature Facial if it links to none).
+// card shows the service the post links to most, or the New Client Signature Facial if it links to none),
+// town (optional: the slug of a town page. The post and that town page then link to each other).
+// Every post must pass the rules in postRules.ts, or the build stops.
 import { services, type ImageKey } from "./facials";
+import { checkPost } from "./postRules";
 
 // Services a post's booking card may feature. The two advanced (microneedling) services are left out.
 const bookable = new Set(
@@ -40,6 +43,8 @@ export interface Post {
   links: string[];
   /** Slug of the service shown in the post's booking card. */
   service: string;
+  /** Slug of the town page this post was written for, if any. */
+  town?: string;
   /** The post's section headings, for the "In this post" list. */
   headings: { slug: string; text: string }[];
   /** Rounded reading time in minutes. */
@@ -47,9 +52,27 @@ export interface Post {
   Content: any;
 }
 
+// Check every post before anything is built. One broken rule stops the build, so it can't reach the live site.
+const slugOf = (file: string) => file.split("/").pop()!.replace(/\.md$/, "");
+const allSlugs = new Set(Object.keys(modules).map(slugOf));
+const problems = Object.entries(modules).flatMap(([file, mod]) =>
+  checkPost(slugOf(file), mod.frontmatter ?? {}, raw[file] ?? "", allSlugs).map(
+    (p) => `  ${slugOf(file)}.md: ${p}`,
+  ),
+);
+const titles = Object.values(modules).map((mod) => mod.frontmatter?.title);
+titles.forEach((title, i) => {
+  if (titles.indexOf(title) !== i) {
+    problems.push(`  two posts share the title "${title}"`);
+  }
+});
+if (problems.length) {
+  throw new Error(`Journal post check failed:\n${problems.join("\n")}`);
+}
+
 export const posts: Post[] = Object.entries(modules)
   .map(([file, mod]) => ({
-    slug: file.split("/").pop()!.replace(/\.md$/, ""),
+    slug: slugOf(file),
     title: mod.frontmatter.title,
     description: mod.frontmatter.description,
     pubDate: new Date(mod.frontmatter.pubDate),
@@ -57,6 +80,7 @@ export const posts: Post[] = Object.entries(modules)
       mod.frontmatter.updatedDate ?? mod.frontmatter.pubDate,
     ),
     image: mod.frontmatter.image,
+    town: mod.frontmatter.town,
     links: [
       ...new Set(
         [...(raw[file] ?? "").matchAll(/\/services\/([a-z0-9-]+)\//g)].map(

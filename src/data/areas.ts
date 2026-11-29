@@ -18,8 +18,6 @@ export interface Area {
   note: string;
   /** A third facial to show next to the two starting points. */
   alsoSlug: string;
-  /** A journal post written for this town, if there is one. */
-  post?: { slug: string; title: string };
 }
 
 export const areas: Area[] = [
@@ -67,10 +65,6 @@ export const areas: Area[] = [
     route: "Take Fair Oaks Boulevard east. It runs from Carmichael straight into Fair Oaks Village.",
     note: "From Carmichael it’s one road most of the way.",
     alsoSlug: "mens-deep-clean",
-    post: {
-      slug: "mens-facial-shaving-sensitive-carmichael",
-      title: "Men’s Facial for Shaving-Sensitive Skin near Carmichael",
-    },
   },
   {
     slug: "gold-river",
@@ -138,10 +132,6 @@ export const areas: Area[] = [
       "Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks.",
     note: "From East Sacramento or Arden the drive is shorter than from downtown.",
     alsoSlug: "deep-relax-sleep-ritual",
-    post: {
-      slug: "first-facial-from-sacramento-fair-oaks",
-      title: "First Facial from Sacramento? Where to Start in Fair Oaks",
-    },
   },
 ];
 

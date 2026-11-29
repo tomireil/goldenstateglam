@@ -10,6 +10,7 @@ import { faqJsonLd } from '../../data/faqs';
 import { images } from '../../data/images';
 import { serviceBySlug } from '../../data/facials';
 import { parking, site } from '../../data/site';
+import { posts } from '../../data/posts';
 
 export function getStaticPaths() {
   return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
@@ -17,6 +18,8 @@ export function getStaticPaths() {
 
 const { area } = Astro.props;
 const local = area.slug === 'fair-oaks';
+// The newest journal post written for this town, if there is one.
+const townPost = posts.find((p) => p.town === area.slug);
 const path = `/areas/${area.slug}/`;
 const title = local
   ? 'Facials in Fair Oaks, CA | Golden State Glam'
@@ -162,10 +165,10 @@ const jsonLd = [
       </ul>
       <p class="small muted">
         <a href="/services/">See the full menu</a>, or find <a href="/which-facial/">which facial fits your skin</a>.
-        {area.post && (
+        {townPost && (
           <>
             {' '}
-            Also read: <a href={`/blog/${area.post.slug}/`}>{area.post.title}</a>.
+            Also read: <a href={`/blog/${townPost.slug}/`}>{townPost.title}</a>.
           </>
         )}
       </p>

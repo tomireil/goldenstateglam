@@ -20,7 +20,7 @@ const svc = serviceBySlug(post.service);
 // The photo for the top of the post: its own, or the featured facial's.
 const heroPhoto = images[post.image ?? svc.image];
 // A post written for one town links to that town's page.
-const town = areas.find((x) => x.post?.slug === post.slug);
+const town = areas.find((x) => x.slug === post.town);
 const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 // Posts imported from the old site carry their original structured data in seo.json.

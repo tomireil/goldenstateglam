@@ -1,0 +1,65 @@
+name: Publish journal posts
+
+# A reviewed journal post arrives as a branch named content/<something>.
+# This job checks it and, if it passes, puts it on main. The site then publishes as usual.
+# A branch that changes anything other than journal posts is refused.
+
+on:
+  push:
+    branches: ["content/**"]
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Bring in the post and refuse anything else
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_REF_NAME"
+          changed=$(git diff --name-status "main...origin/$GITHUB_REF_NAME")
+          if [ -z "$changed" ]; then
+            echo "::error::Nothing to publish. The branch has no changes compared with main."
+            exit 1
+          fi
+          # Only added or changed Markdown files in src/content/blog/ may come in this way.
+          refused=$(printf '%s\n' "$changed" | awk -F'\t' '!($1 ~ /^[AM]$/ && $2 ~ /^src\/content\/blog\/[a-z0-9-]+\.md$/)')
+          if [ -n "$refused" ]; then
+            echo "::error::This branch changes files that are not journal posts. Nothing was published."
+            printf '%s\n' "$refused"
+            exit 1
+          fi
+          git merge --squash "origin/$GITHUB_REF_NAME"
+          printf '%s\n' "$changed" | cut -f2 > /tmp/published.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          check-latest: true
+          cache: npm
+
+      - name: Build the site. The build stops if a post breaks a rule.
+        run: |
+          npm ci
+          npm run build
+
+      - name: Put it on main
+        run: |
+          git commit -m "Publish journal: $(sed 's#.*/##; s#\.md$##' /tmp/published.txt | paste -sd, -)" -m "Checked and published automatically from $GITHUB_REF_NAME."
+          git push origin main || { git pull --rebase origin main && git push origin main; }
+          git push origin --delete "$GITHUB_REF_NAME"

@@ -22,4 +22,4 @@ The hydration facial still uses exfoliation, serum, and a mask. Tell me about se
 
 ## Hours and booking
 
-Golden State Glam is open Monday, Wednesday, Friday, and Saturday, 10 AM–6 PM, and closed Tuesday, Thursday, and Sunday. Book now on this site opens the studio’s booking site, where you continue on to choose a time. If cleansing or a massage ritual fits better than a hydration facial, the [facial menu](/services/) lists those visits with their own prices and times.
+Golden State Glam is open Monday, Wednesday, Friday, and Saturday, 10 AM to 6 PM, and closed Tuesday, Thursday, and Sunday. Book now on this site opens the studio’s booking site, where you continue on to choose a time. If cleansing or a massage ritual fits better than a hydration facial, the [facial menu](/services/) lists those visits with their own prices and times.

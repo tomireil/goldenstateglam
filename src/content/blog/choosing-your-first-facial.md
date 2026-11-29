@@ -22,7 +22,7 @@ The menu is a set of cosmetic facials. It is not a medical visit, and it does no
 
 A facial that looks right on paper is the wrong booking if you need to leave early. The New Client Signature Facial is 80 minutes. Korean Glass Skin is 75 minutes. Signature Deep Cleanse is 90 minutes. The Clear Skin Facial is 75 minutes. The Deep Relax ritual is 90 minutes. Give yourself the full block, plus a few minutes to arrive and settle.
 
-The studio is open Monday, Wednesday, Friday, and Saturday, 10 AM–6 PM. Tuesday, Thursday, and Sunday are closed. An open day does not mean every hour is free. Check the booking site for a time.
+The studio is open Monday, Wednesday, Friday, and Saturday, 10 AM to 6 PM. Tuesday, Thursday, and Sunday are closed. An open day does not mean every hour is free. Check the booking site for a time.
 
 ## Say what your skin has been through
 
