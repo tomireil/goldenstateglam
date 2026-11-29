@@ -44,8 +44,47 @@ const tabs = [
 const priceAnswer = s.price.startsWith('from')
   ? `The published price starts at ${s.price.replace('from ', '')} and the visit is ${s.time}. The final price depends on the option you choose.`
   : `The published price is ${s.price} and the visit is ${s.time}.`;
+// Questions about the treatment itself, written from this service's own steps and notes on the menu.
+// The two microneedling services keep only their own questions for now.
+const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+const list = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
+const own = s.questions ?? [];
+const asks = (re: RegExp) => own.some((x) => re.test(x.q));
+const onHold = s.category === 'advanced';
+const procedure: Faq[] = onHold
+  ? []
+  : [
+      !asks(/happen|includ|step/i) && {
+        q: `What happens during the ${s.name}?`,
+        a: `In order: ${list(s.includes.map(lower))}. The whole visit is ${s.time}.`,
+      },
+      {
+        q: 'What will my skin be like afterward?',
+        a: s.expect.join(' '),
+      },
+      !asks(/prepare|before/i) && {
+        q: 'How should I prepare, and what should I know?',
+        a: s.goodToKnow.join(' '),
+      },
+      s.bestFor && {
+        q: 'Who is it best for?',
+        a: `It’s best for ${s.bestFor}. Not sure it fits? Text me and I’ll tell you.`,
+      },
+      !asks(/hydrafacial|hydroderm/i) &&
+        s.includes.some((i) => /hydroderm/i.test(i)) && {
+          q: 'Does it include hydrodermabrasion?',
+          a: 'Yes. Hydrodermabrasion is a gentle, water-based exfoliation done with a Zemits machine, and it’s part of this facial at no extra charge.',
+        },
+      {
+        q: 'Who does the treatment?',
+        a: 'I do. I’m Veronika Reil, a licensed esthetician, and I do every treatment at the studio myself.',
+      },
+    ].filter(Boolean) as Faq[];
+
 const faqs: Faq[] = [
-  ...(s.questions ?? []),
+  ...own,
+  ...procedure,
   {
     q: `How much is the ${s.name}, and how long is it?`,
     a: `${priceAnswer} Confirm the price and length on the booking screen.`,
@@ -57,6 +96,8 @@ const faqs: Faq[] = [
       : 'The booking menu does not list a deposit for this service. Whatever the booking screen shows is the one to follow.',
   },
 ];
+const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
+
 
 // Search results cut titles at about 60 characters and descriptions at about 160, so long names get a shorter form.
 const fullTitle = `${s.name} in Fair Oaks | ${site.name}`;
@@ -111,87 +152,101 @@ const jsonLd = [
 ---
 
 <Base path={path} jsonLd={jsonLd} title={title} description={description} ogImage={ogImage} ogImageAlt={images[s.image].alt}>
-  <section class="wrap detail">
-    <div class="detail__text stack" style="gap: 24px">
-      <p class="eyebrow eyebrow--rule">{category.name}</p>
-      <h1 class="display h-page">
-        {s.name}{s.term ? ',' : ''}{' '}
-        <em>{s.term ? `${/^[aeiou]/i.test(s.term) ? 'an' : 'a'} ${s.term} in Fair Oaks` : 'in Fair Oaks'}</em>
-      </h1>
-      <p class="pull">{s.lead}</p>
-      {s.intro?.map((p) => <p class="lede">{p}</p>)}
-      {s.bestFor && (
-        <p class="best">
-          <span>Best for</span> {s.bestFor}.
-        </p>
-      )}
-      {s.slug === 'signature-deep-cleanse' && (
-        <p class="muted">
-          Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
-        </p>
-      )}
-      {s.seeAlso && (
-        <p class="muted">
-          {s.seeAlso.text} <a href={`/services/${s.seeAlso.slug}/`}>{serviceBySlug(s.seeAlso.slug).name}</a>.
-        </p>
-      )}
-
-      <div class="tabs" data-tabs>
-        <div class="tabs__bar" role="tablist" aria-label="About this service">
-          {
-            tabs.map((t, i) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${t.id}`}
-                aria-controls={`panel-${t.id}`}
-                aria-selected={i === 0 ? 'true' : 'false'}
-                tabindex={i === 0 ? 0 : -1}
-              >
-                {t.label}
-              </button>
-            ))
-          }
+  <section class="shero bg-sand">
+    <div class="wrap shero__in">
+      <div class="shero__text">
+        <p class="eyebrow">{category.name}</p>
+        <h1 class="display h-page">
+          {s.name}{s.term && <em>, {/^[aeiou]/i.test(s.term) ? 'an' : 'a'} {s.term}</em>}
+        </h1>
+        <p class="shero__lead">{s.lead}</p>
+        <div class="book">
+          <div class="book__facts">
+            <span class="book__price">{s.price}</span>
+            <span class="book__meta">
+              <strong>{s.time}</strong>
+              <span>{s.deposit ?? 'No deposit listed'}</span>
+            </span>
+          </div>
+          <div class="actions">
+            <a class="btn" href={bookUrl(s.slug)}>Book now <Arrow /></a>
+            <a class="btn btn--outline" href={site.smsHref}>Text me first</a>
+          </div>
         </div>
-        {
-          tabs.map((t, i) => (
-            <div class="tabs__panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-              <h2 class="sr-only">{t.label}</h2>
-              <ul class="checklist">
-                {t.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+      </div>
+      <div class="shero__photo">
+        <Image
+          src={images[s.image].src}
+          alt={images[s.image].alt}
+          quality={images[s.image].quality}
+          widths={[520, 800, 1040]}
+          sizes="(min-width: 980px) 520px, 100vw"
+          loading="eager"
+          style={`object-position: ${s.focus}`}
+        />
       </div>
     </div>
+  </section>
 
-    <aside class="detail__aside">
-      <Image
-        class="detail__photo arch"
-        src={images[s.image].src}
-        alt={images[s.image].alt}
-        quality={images[s.image].quality}
-        widths={[520, 1040]}
-        sizes="(min-width: 980px) 520px, 100vw"
-        loading="eager"
-        style={`object-position: ${s.focus}`}
-      />
-      <div class="detail__book card">
-        <div class:list={['detail__price', { 'detail__price--words': s.price.startsWith('from') }]}>
-          <span>{s.price}</span>
-          <small>{s.time}</small>
-        </div>
-        <p class="small muted">{s.deposit ?? 'No deposit listed'}</p>
-        <a class="btn btn--lg btn--block" href={bookUrl(s.slug)}>Book this <Arrow /></a>
-        <div class="detail__where small">
-          <span>{site.street}</span>
-          <a class="link" href={site.smsHref}>Text me first</a>
-        </div>
+  <section class="wrap sbody">
+    <div class="sabout">
+      {
+        bestFor.length > 0 && (
+          <div class="chipsrow">
+            <span class="eyebrow">Best for</span>
+            <ul>
+              {bestFor.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
+      {
+        s.slug === 'signature-deep-cleanse' && (
+          <p class="muted">
+            Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
+          </p>
+        )
+      }
+      {
+        s.seeAlso && (
+          <p class="muted">
+            {s.seeAlso.text} <a href={`/services/${s.seeAlso.slug}/`}>{serviceBySlug(s.seeAlso.slug).name}</a>.
+          </p>
+        )
+      }
+    </div>
+
+    <div class="ssteps">
+      <h2 class="display h-sub">What’s <em>included</em></h2>
+      <ol>
+        {
+          s.includes.map((item, i) => (
+            <li>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              {item}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="spair">
+      <div class="scard scard--dark">
+        <h2>What to expect</h2>
+        <ul>
+          {s.expect.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
-    </aside>
+      <div class="scard">
+        <h2>Good to know</h2>
+        <ul>
+          {s.goodToKnow.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
   </section>
 
   {
@@ -293,6 +348,261 @@ const jsonLd = [
 </Base>
 
 <style>
+  /* ---------- top: what it is, the price, and the Book button ---------- */
+  .shero {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  }
+
+  .shero__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px clamp(32px, 6vw, 80px);
+    padding-block: clamp(20px, 3vw, 44px) clamp(24px, 3.4vw, 48px);
+  }
+
+  .shero__text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .shero__lead {
+    max-width: 48ch;
+    font-size: 18px;
+    color: var(--text-strong);
+  }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 520px;
+    margin-top: 6px;
+    padding: 18px 20px 20px;
+    border-radius: 24px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+  }
+
+  .book__facts {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .book__price {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 52px);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .book__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--text-strong);
+  }
+
+  .book__meta strong {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .shero__photo {
+    position: relative;
+    flex: 1 1 360px;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+
+  .shero__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- the content ---------- */
+  .sbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 48px);
+    padding-block: clamp(28px, 4vw, 56px) clamp(8px, 2vw, 24px);
+  }
+
+  .sabout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .sabout__p {
+    max-width: 62ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-strong);
+  }
+
+  .chipsrow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chipsrow ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chipsrow li {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .chipsrow li::first-letter {
+    text-transform: uppercase;
+  }
+
+  .ssteps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .ssteps ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 8px;
+  }
+
+  .ssteps li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 18px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .ssteps li span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--sand);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-variant-numeric: lining-nums;
+    color: #7a551d;
+  }
+
+  .spair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .scard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 24px;
+    background: var(--sand);
+    color: var(--text-strong);
+  }
+
+  .scard h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 32px);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .scard ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .scard li {
+    position: relative;
+    padding-left: 26px;
+    line-height: 1.5;
+  }
+
+  .scard li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.5em;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--bronze);
+    border-bottom: 2px solid var(--bronze);
+    transform: rotate(-45deg);
+  }
+
+  .scard--dark {
+    background: var(--ink);
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .scard--dark h2 {
+    color: var(--ivory);
+  }
+
+  .scard--dark li::before {
+    border-color: var(--champagne);
+  }
+
+  @media (max-width: 699.98px) {
+    .shero__photo {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .sbody {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      column-gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }
+
+    .spair {
+      grid-column: 1 / -1;
+    }
+  }
+
   .detail {
     display: flex;
     flex-wrap: wrap;
