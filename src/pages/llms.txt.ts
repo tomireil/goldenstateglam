@@ -36,7 +36,7 @@ export function GET() {
     `- Owner: ${site.owner}, licensed esthetician`,
     `- Website: ${site.url}`,
     `- Instagram: ${site.instagramUrl}`,
-    `- Booking (every Book now link): ${site.bookingUrl}`,
+    `- Booking: ${site.bookingUrl} (Book buttons on a service page open that service's date picker there)`,
     '- Book now opens the booking site. Time selection continues there. It does not open a calendar on this website.',
     `- Phone: ${site.phoneDisplay}`,
     `- Tap to call: ${site.phoneHref}`,

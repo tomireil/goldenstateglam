@@ -1,6 +1,10 @@
 ---
 import Arrow from './Arrow.astro';
 import { site } from '../data/site';
+import { bookUrl } from '../data/booking';
+
+/** Pass a service slug to make Book open that service. */
+const { service } = Astro.props;
 ---
 
 <section class="wrap" style="padding-bottom: var(--section)">
@@ -10,7 +14,7 @@ import { site } from '../data/site';
       <p style="color: var(--text-strong)">{site.street} · {site.hoursShort}</p>
     </div>
     <div class="actions">
-      <a class="btn" href={site.bookingUrl}>Book now <Arrow /></a>
+      <a class="btn" href={bookUrl(service)}>Book now <Arrow /></a>
       <a class="btn btn--outline" href={site.smsHref}>Text me</a>
     </div>
   </div>

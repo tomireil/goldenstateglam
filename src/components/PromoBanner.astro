@@ -4,6 +4,7 @@
 import Arrow from './Arrow.astro';
 import { promo } from '../data/facials';
 import { site } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 
 // End of the last day, Pacific time.
 const endsAt = new Date(`${promo.ends}T23:59:59-08:00`).getTime();
@@ -22,7 +23,7 @@ const live = Date.now() <= endsAt;
             {promo.text} Included: {promo.services.join(', ')}.
           </p>
         </div>
-        <a class="btn btn--light btn--sm" href={site.bookingUrl}>
+        <a class="btn btn--light btn--sm" href={bookingMenuUrl}>
           Book the special <Arrow />
         </a>
       </div>

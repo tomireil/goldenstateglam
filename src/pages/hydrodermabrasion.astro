@@ -10,6 +10,7 @@ import { faqJsonLd } from '../data/faqs';
 import { serviceBySlug, services } from '../data/facials';
 import { images } from '../data/images';
 import { site } from '../data/site';
+import { bookUrl } from '../data/booking';
 
 const s = serviceBySlug('signature-deep-cleanse');
 // Every service whose list of steps includes hydrodermabrasion.
@@ -75,7 +76,7 @@ const jsonLd = [
           machine, and it’s part of {withIt.length} of my facials.
         </p>
         <div class="actions">
-          <a class="btn" href={site.bookingUrl}>Book now <Arrow /></a>
+          <a class="btn" href={bookUrl(s.slug)}>Book now <Arrow /></a>
           <a class="btn btn--outline" href={`/services/${s.slug}/`}>See the facial</a>
         </div>
       </div>
@@ -171,7 +172,7 @@ const jsonLd = [
       </p>
     </div>
   </section>
-  <CtaBand />
+  <CtaBand service={s.slug} />
 </Base>
 
 <style>

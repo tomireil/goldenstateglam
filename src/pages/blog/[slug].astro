@@ -4,6 +4,7 @@ import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { formatDate, posts } from '../../data/posts';
 import { site } from '../../data/site';
+import { bookingMenuUrl } from '../../data/booking';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -82,7 +83,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     </div>
 
     <div class="actions">
-      <a class="btn" href={site.bookingUrl}>Book now <Arrow /></a>
+      <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
       <a class="btn btn--outline" href="/services/">Facial menu</a>
     </div>
   </article>

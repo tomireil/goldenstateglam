@@ -8,6 +8,7 @@ import { categories, services, type Service, serviceBySlug } from '../../data/fa
 import { faqJsonLd, type Faq } from '../../data/faqs';
 import { images } from '../../data/images';
 import { site, visitFrom } from '../../data/site';
+import { bookUrl } from '../../data/booking';
 import { posts } from '../../data/posts';
 
 export function getStaticPaths() {
@@ -93,9 +94,9 @@ const jsonLd = [
           '@type': 'Offer',
           priceCurrency: 'USD',
           priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', minPrice: s.offerPrice },
-          url: site.bookingUrl,
+          url: bookUrl(s.slug),
         }
-      : { '@type': 'Offer', priceCurrency: 'USD', price: s.offerPrice, url: site.bookingUrl },
+      : { '@type': 'Offer', priceCurrency: 'USD', price: s.offerPrice, url: bookUrl(s.slug) },
   },
   {
     '@context': 'https://schema.org',
@@ -189,7 +190,7 @@ const jsonLd = [
           <small>{s.time}</small>
         </div>
         <p class="small muted">{s.deposit ?? 'No deposit listed'}</p>
-        <a class="btn btn--lg btn--block" href={site.bookingUrl}>Book this <Arrow /></a>
+        <a class="btn btn--lg btn--block" href={bookUrl(s.slug)}>Book this <Arrow /></a>
         <div class="detail__where small">
           <span>{site.street}</span>
           <a class="link" href={site.smsHref}>Text me first</a>
@@ -293,7 +294,7 @@ const jsonLd = [
     </div>
   </section>
   <div style="height: var(--section)"></div>
-  <CtaBand />
+  <CtaBand service={s.slug} />
 </Base>
 
 <style>

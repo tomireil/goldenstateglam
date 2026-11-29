@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { parking, site, visitFrom } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 
 const ways = [
-  { kicker: 'Fastest', title: 'Book online', note: 'Pick a facial and a time', href: site.bookingUrl, dark: true },
+  { kicker: 'Fastest', title: 'Book online', note: 'Pick a facial and a time', href: bookingMenuUrl, dark: true },
   { kicker: 'Have a question', title: 'Text me', note: site.phoneDisplay, href: site.smsHref },
   { kicker: 'Prefer to talk', title: 'Call', note: site.phoneDisplay, href: site.phoneHref },
   { kicker: 'Follow along', title: 'Instagram', note: site.instagramHandle, href: site.instagramUrl },

@@ -4,6 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
 import { faqJsonLd, faqs } from '../data/faqs';
 import { site } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 ---
 
 <Base path="/faq/" jsonLd={[faqJsonLd(faqs)]}>
@@ -16,7 +17,7 @@ import { site } from '../data/site';
         <p>Call or text {site.phoneDisplay} and ask me before you book.</p>
         <div class="actions">
           <a class="btn btn--sm" href={site.smsHref}>Text me</a>
-          <a class="btn btn--sm btn--outline" href={site.bookingUrl}>Book now</a>
+          <a class="btn btn--sm btn--outline" href={bookingMenuUrl}>Book now</a>
         </div>
       </div>
     </div>

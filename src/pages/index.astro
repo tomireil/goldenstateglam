@@ -7,6 +7,7 @@ import FacialGallery from '../components/FacialGallery.astro';
 import FaqList from '../components/FaqList.astro';
 import { images } from '../data/images';
 import { cities, reviews, site, visitSteps, visitFrom } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 import { faqJsonLd, homeFaqs } from '../data/faqs';
 import { priceFrom, priceTo, services } from '../data/facials';
 
@@ -45,7 +46,7 @@ const moreTiles = [
       <a class="hero__rating" href={site.reviewsUrl} aria-label="Read the Google reviews"><Stars /></a>
       <h1 class="display h-hero">Personalized facials and skincare in <em>Fair Oaks</em></h1>
       <div class="actions">
-        <a class="btn btn--lg" href={site.bookingUrl}>Book your facial <Arrow /></a>
+        <a class="btn btn--lg" href={bookingMenuUrl}>Book your facial <Arrow /></a>
       </div>
     </div>
     <div class="hero__art">
@@ -183,7 +184,7 @@ const moreTiles = [
           <span class="small">{visitFrom}</span>
         </address>
         <div class="actions">
-          <a class="btn" href={site.bookingUrl}>Book now <Arrow /></a>
+          <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
           <a class="link" href={site.mapsUrl}>Get directions</a>
         </div>
       </div>

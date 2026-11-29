@@ -5,6 +5,7 @@ import Arrow from '../components/Arrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { images } from '../data/images';
 import { alsoKnownAs, experience, hours, site, training, visitFrom } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 ---
 
 <Base path="/about/">
@@ -41,7 +42,7 @@ import { alsoKnownAs, experience, hours, site, training, visitFrom } from '../da
         about and we’ll begin there.
       </p>
       <div class="actions">
-        <a class="btn" href={site.bookingUrl}>Book now <Arrow /></a>
+        <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
         <a class="btn btn--outline" href="/services/">See the facials</a>
       </div>
     </div>

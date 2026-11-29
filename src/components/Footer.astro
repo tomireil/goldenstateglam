@@ -1,5 +1,6 @@
 ---
 import { nav, site } from '../data/site';
+import { bookingMenuUrl } from '../data/booking';
 ---
 
 <footer class="site-footer">
@@ -15,7 +16,7 @@ import { nav, site } from '../data/site';
     <nav class="site-footer__links" aria-label="Footer">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a href={site.instagramUrl}>Instagram</a>
-      <a href={site.bookingUrl}>Book now</a>
+      <a href={bookingMenuUrl}>Book now</a>
     </nav>
     <div>
       © {new Date().getFullYear()} {site.name}, part of {site.legalName}

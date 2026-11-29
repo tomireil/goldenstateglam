@@ -10,7 +10,7 @@ import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { galleryItems, services } from '../data/facials';
 import { images } from '../data/images';
-import { site } from '../data/site';
+import { bookUrl } from '../data/booking';
 ---
 
 <div class="gallery" data-gallery>
@@ -58,7 +58,7 @@ import { site } from '../data/site';
             </div>
             <p>{f.desc}</p>
             <div class="actions">
-              <a class="btn btn--sm" href={site.bookingUrl}>
+              <a class="btn btn--sm" href={bookUrl(f.id)}>
                 Book this facial <Arrow />
               </a>
               <a class="link" href={f.href}>
