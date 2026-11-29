@@ -42,7 +42,8 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--ivory);
+  /* The footer's colour. Phones paint the space under the page, behind the browser's bottom bar, with the body colour. */
+  background: var(--ink);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -52,6 +53,7 @@ body {
 
 main {
   flex: 1 0 auto;
+  background: var(--ivory);
 }
 
 img {
