@@ -179,13 +179,25 @@ const moreTiles = [
       <div class="studio__body stack">
         <h2 class="display h-sub">I’d love to welcome you to my <em>Fair Oaks studio</em></h2>
         <address>
-          <strong>{site.fullAddress}</strong>
-          <span>{site.hoursLong}</span>
-          <span class="small">{visitFrom}</span>
+          <ul class="facts">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+              <span>{site.fullAddress}</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+              <span>{site.hoursShort}</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+              <span>Free parking on site</span>
+            </li>
+          </ul>
+          <span class="small studio__from">{visitFrom}</span>
         </address>
         <div class="actions">
           <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-          <a class="link" href={site.mapsUrl}>Get directions</a>
+          <a class="btn btn--outline" href={site.mapsUrl}>Directions</a>
         </div>
       </div>
     </div>
@@ -922,14 +934,97 @@ const moreTiles = [
   .studio address {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 12px;
     font-style: normal;
     color: var(--text-strong);
   }
 
-  .studio address strong {
-    font-weight: 500;
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .facts svg {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--ivory);
+    fill: none;
+    stroke: var(--bronze);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* phones */
+  @media (max-width: 979.98px) {
+    .studio__from {
+      display: none;
+    }
+
+    .studio__body {
+      padding: 24px 22px 26px;
+      gap: 18px;
+    }
+
+    /* C: the photo sits behind the text */
+    .studio {
+      position: relative;
+      background: var(--ink);
+    }
+
+    .studio :global(.studio__photo) {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 64%;
+      max-height: none;
+      opacity: 0.9;
+      /* show the candles and towel, not the empty wall above them */
+      object-position: 50% 88% !important;
+    }
+
+    .studio .studio__body {
+      position: relative;
+      padding-top: 150px;
+      background: linear-gradient(to top, rgb(27 16 14 / 0.94) 0%, rgb(27 16 14 / 0.9) 52%, rgb(27 16 14 / 0) 88%);
+    }
+
+    .studio h2,
+    .studio .facts li {
+      color: var(--ivory);
+    }
+
+    .studio h2 :global(em) {
+      color: var(--champagne);
+    }
+
+    .studio .facts svg {
+      background: rgb(255 255 255 / 0.12);
+      stroke: var(--champagne);
+    }
+
+    .studio .btn {
+      background: var(--champagne);
+      border-color: var(--champagne);
+      color: var(--ink);
+    }
+
+    .studio .btn--outline {
+      background: transparent;
+      border-color: rgb(255 255 255 / 0.55);
+      color: var(--ivory);
+    }
   }
 </style>
 
