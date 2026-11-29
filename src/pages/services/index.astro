@@ -22,9 +22,25 @@ const filters = [
   ...categories.map((c) => ({ id: c.id, label: c.filter })),
   { id: 'packages', label: 'Packages' },
 ];
+
+// The menu as a list, so search engines and AI tools can read every service and its page.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Facial menu and prices',
+    numberOfItems: services.length,
+    itemListElement: services.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: s.name,
+      url: `${site.url}/services/${s.slug}/`,
+    })),
+  },
+];
 ---
 
-<Base path="/services/">
+<Base path="/services/" jsonLd={jsonLd}>
   <section class="menu-hero bg-sand">
     <div class="wrap menu-hero__in">
       <h1 class="display h-page">Facial menu <em>and prices</em></h1>

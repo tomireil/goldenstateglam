@@ -5,11 +5,30 @@ import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { images } from '../../data/images';
 import { formatDate, posts } from '../../data/posts';
+import { site } from '../../data/site';
 
 const [latest, ...rest] = posts;
+
+// The journal as a Blog with its posts, newest first.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${site.url}/blog/#blog`,
+    name: 'Golden State Glam journal',
+    url: `${site.url}/blog/`,
+    publisher: { '@id': `${site.url}/#business` },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: `${site.url}/blog/${p.slug}/`,
+      datePublished: p.pubDate.toISOString(),
+    })),
+  },
+];
 ---
 
-<Base path="/blog/">
+<Base path="/blog/" jsonLd={jsonLd}>
   <section class="wrap journal stack" style="gap: clamp(32px, 4vw, 56px)">
     <div class="journal__head">
       <div class="stack">
