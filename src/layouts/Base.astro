@@ -10,6 +10,8 @@ import Footer from '../components/Footer.astro';
 import seo from '../data/seo.json';
 import { site } from '../data/site';
 import { priceFrom, priceTo, services } from '../data/facials';
+import { areas } from '../data/areas';
+import { allCities, cityRef } from '../data/places';
 
 interface Props {
   /** Site path with trailing slash, e.g. "/services/". Used to look up title, description and structured data. */
@@ -24,9 +26,11 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  /** Extra facts to add to this page's BlogPosting block (what the post is about, its length). */
+  postExtra?: object;
 }
 
-const { path, jsonLd = [], noindex = false } = Astro.props;
+const { path, jsonLd = [], noindex = false, postExtra } = Astro.props;
 const entry = (seo as Record<string, any>)[path] ?? {};
 const title = Astro.props.title ?? entry.title ?? site.name;
 const description = Astro.props.description || entry.description || '';
@@ -60,6 +64,37 @@ const business = {
 };
 // The business is part of Glam Glow Beauty, LLC.
 business.parentOrganization = { '@id': `${site.url}/#organization` };
+// More plain facts: the logo, free parking, how to book, and exactly which towns clients come from.
+business.logo = `${site.url}/apple-touch-icon.png`;
+business.amenityFeature = [{ '@type': 'LocationFeatureSpecification', name: 'Free parking', value: true }];
+business.potentialAction = {
+  '@type': 'ReserveAction',
+  name: 'Book a facial',
+  target: {
+    '@type': 'EntryPoint',
+    urlTemplate: site.bookingUrl,
+    actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+  },
+  result: { '@type': 'Reservation', name: 'Facial appointment' },
+};
+business.areaServed = allCities;
+// Veronika: her page, her portrait, and what she does.
+business.employee = {
+  ...business.employee,
+  url: `${site.url}/about/`,
+  image: `${site.url}/og.jpg`,
+  knowsAbout: [
+    'Facials',
+    'Deep cleansing facials',
+    'Hydrodermabrasion',
+    'Korean glass skin facials',
+    'Men’s facials',
+    'Back facials',
+    'Chemical peels',
+    'Facial massage',
+    'Lymphatic drainage facial massage',
+  ],
+};
 
 // Site-wide blocks: the website and the company behind it.
 const website = {
@@ -109,7 +144,12 @@ const webPage = {
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#business` },
   primaryImageOfPage: ogImage,
-};
+} as Record<string, any>;
+// The About page is about Veronika herself.
+if (path === '/about/') webPage.mainEntity = { '@id': `${site.url}/#owner` };
+// A town page is about the business and that town.
+const area = areas.find((a) => path === `/areas/${a.slug}/`);
+if (area) webPage.about = [{ '@id': `${site.url}/#business` }, cityRef(area.name)];
 // Breadcrumb data for pages that don't bring their own. The trail isn't shown on the page.
 const hasCrumbs = pageBlocks.some((b) => b['@type'] === 'BreadcrumbList');
 const crumbs =
@@ -127,7 +167,8 @@ const crumbs =
 const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), crumbs, ...pageBlocks]
   .filter(Boolean)
   // A post with its own preview image uses it in its structured data too.
-  .map((b) => (customOg && b['@type'] === 'BlogPosting' ? { ...b, image: customOg } : b));
+  .map((b) => (customOg && b['@type'] === 'BlogPosting' ? { ...b, image: customOg } : b))
+  .map((b) => (postExtra && b['@type'] === 'BlogPosting' ? { ...b, ...postExtra } : b));
 ---
 
 <!doctype html>

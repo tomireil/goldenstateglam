@@ -8,6 +8,7 @@ import { categories, services, type Service, serviceBySlug } from '../../data/fa
 import { faqJsonLd, type Faq } from '../../data/faqs';
 import { images } from '../../data/images';
 import { site, visitFrom } from '../../data/site';
+import { allCities } from '../../data/places';
 import { bookUrl } from '../../data/booking';
 import { posts } from '../../data/posts';
 
@@ -133,7 +134,17 @@ const jsonLd = [
     description: [s.lead, ...(s.intro ?? [])].join(' '),
     url: pageUrl,
     provider: { '@id': `${site.url}/#business` },
-    areaServed: { '@type': 'City', name: 'Fair Oaks', containedInPlace: { '@type': 'State', name: 'California' } },
+    category: category.name,
+    image: ogImage,
+    areaServed: allCities,
+    // How to book it. Left off the services that are on hold.
+    ...(s.category !== 'advanced' && {
+      potentialAction: {
+        '@type': 'ReserveAction',
+        name: `Book the ${s.name}`,
+        target: { '@type': 'EntryPoint', urlTemplate: bookUrl(s.slug) },
+      },
+    }),
     // A "from" price is published as a starting price, not a fixed one.
     offers: s.price.startsWith('from')
       ? {

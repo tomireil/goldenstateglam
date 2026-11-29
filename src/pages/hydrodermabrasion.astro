@@ -10,6 +10,7 @@ import { faqJsonLd } from '../data/faqs';
 import { serviceBySlug, services } from '../data/facials';
 import { images } from '../data/images';
 import { site } from '../data/site';
+import { allCities } from '../data/places';
 import { bookUrl } from '../data/booking';
 
 const s = serviceBySlug('signature-deep-cleanse');
@@ -58,6 +59,21 @@ const jsonLd = [
     ],
   },
   faqJsonLd(faqs),
+  // Hydrodermabrasion isn't booked on its own. It's a step inside these facials.
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${site.url}${path}#service`,
+    name: 'Hydrodermabrasion',
+    serviceType: 'Hydrodermabrasion',
+    description,
+    url: `${site.url}${path}`,
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: allCities,
+    isRelatedTo: services
+      .filter((x) => x.category !== 'advanced' && x.includes.some((i) => /hydroderm/i.test(i)))
+      .map((x) => ({ '@type': 'Service', name: x.name, url: `${site.url}/services/${x.slug}/` })),
+  },
 ];
 ---
 

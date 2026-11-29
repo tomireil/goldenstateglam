@@ -49,6 +49,8 @@ export interface Post {
   headings: { slug: string; text: string }[];
   /** Rounded reading time in minutes. */
   minutes: number;
+  /** Number of words in the post. */
+  words: number;
   Content: any;
 }
 
@@ -101,6 +103,10 @@ export const posts: Post[] = Object.entries(modules)
           220,
       ),
     ),
+    words: (raw[file] ?? "")
+      .replace(/^---[\s\S]*?---/, "")
+      .split(/\s+/)
+      .filter(Boolean).length,
     Content: mod.Content,
   }))
   .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
