@@ -155,7 +155,6 @@ const jsonLd = [
   <section class="shero bg-sand">
     <div class="wrap shero__in">
       <div class="shero__text">
-        <p class="eyebrow">{category.name}</p>
         <h1 class="display h-page">
           {s.name}{s.term && <em>, {/^[aeiou]/i.test(s.term) ? 'an' : 'a'} {s.term}</em>}
         </h1>
@@ -251,8 +250,8 @@ const jsonLd = [
 
   {
     s.options && (
-      <section class="bg-sand">
-        <div class="wrap section stack" style="gap: 36px">
+      <section>
+        <div class="wrap soptions stack" style="gap: 28px">
           <h2 class="display h-section">
             Choose your <em>peel</em>
           </h2>
@@ -275,38 +274,65 @@ const jsonLd = [
     )
   }
 
-  <section class="wrap section extra">
-    <div class="stack">
+  <section class="sband bg-sand">
+    <div class="wrap sband__in sfaq">
       <h2 class="display h-sub">Common <em>questions</em></h2>
       <FaqList items={faqs} />
     </div>
-    <div class="stack">
-      <h2 class="display h-sub">Visiting the <em>studio</em></h2>
-      <p class="muted">
-        {s.name} is given at one studio: {site.fullAddress}. {visitFrom} {site.hoursLong}.
-      </p>
-      <p class="muted small">
-        Services here are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see
-        a qualified healthcare professional.
-      </p>
-      <p class="actions">
-        <a class="link" href="/faq/">First-visit questions</a>
-        <a class="link" href={site.mapsUrl}>Get directions</a>
-      </p>
+  </section>
+
+  <section class="sband svisit">
+    <div class="wrap sband__in svisit__in">
+      <div class="svisit__text">
+        <h2 class="display h-sub">Visiting the <em>studio</em></h2>
+        <p>Every visit is at my one studio in Fair Oaks. {visitFrom}</p>
+        <div class="actions">
+          <a class="btn" href={site.mapsUrl}>Directions</a>
+          <a class="btn btn--outline" href="/areas/">Drive times</a>
+        </div>
+      </div>
+      <ul class="svisit__facts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+          <span>{site.fullAddress}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+          <span>{site.hoursShort}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+          <span>Free parking on site</span>
+        </li>
+      </ul>
     </div>
   </section>
 
   {
     related.length > 0 && (
-      <section class="wrap journal-links">
-        <h2 class="display h-sub">From <em>the journal</em></h2>
-        <ul>
-          {related.map((p) => (
-            <li>
-              <a href={`/blog/${p.slug}/`}>{p.title}</a>
-            </li>
-          ))}
-        </ul>
+      <section class="sband">
+        <div class="wrap sband__in sjournal">
+          <h2 class="display h-sub">From <em>the journal</em></h2>
+          <div class="sjournal__grid">
+            {related.map((p) => (
+              <a class="jcard" href={`/blog/${p.slug}/`}>
+                <span class="jcard__photo">
+                  <Image
+                    src={images[p.image ?? s.image].src}
+                    alt=""
+                    widths={[420, 800]}
+                    sizes="(min-width: 900px) 360px, 100vw"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="jcard__body">
+                  <span class="jcard__meta">{p.minutes} min read</span>
+                  <span class="jcard__title">{p.title}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
     )
   }
@@ -343,7 +369,10 @@ const jsonLd = [
       </div>
     </div>
   </section>
-  <div style="height: var(--section)"></div>
+  <p class="wrap sdisclaimer small muted">
+    Services here are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see a
+    qualified healthcare professional.
+  </p>
   <CtaBand service={s.slug} />
 </Base>
 
@@ -442,7 +471,7 @@ const jsonLd = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(28px, 4vw, 48px);
-    padding-block: clamp(28px, 4vw, 56px) clamp(8px, 2vw, 24px);
+    padding-block: clamp(28px, 4vw, 56px) clamp(36px, 5vw, 64px);
   }
 
   .sabout {
@@ -583,6 +612,177 @@ const jsonLd = [
 
   .scard--dark li::before {
     border-color: var(--champagne);
+  }
+
+  /* ---------- the bands under the content: each a different colour ---------- */
+  .sband__in {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-block: clamp(36px, 5vw, 64px);
+  }
+
+  .soptions {
+    padding-block: clamp(8px, 2vw, 24px) clamp(36px, 5vw, 64px);
+  }
+
+  .sfaq :global(.faq) {
+    max-width: 860px;
+  }
+
+  .svisit {
+    background: var(--ink);
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .svisit__in {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px clamp(32px, 6vw, 88px);
+  }
+
+  .svisit__text {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .svisit h2 {
+    color: var(--ivory);
+  }
+
+  .svisit h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .svisit .btn {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: var(--ink);
+  }
+
+  .svisit .btn--outline {
+    background: transparent;
+    border-color: rgb(255 255 255 / 0.5);
+    color: var(--ivory);
+  }
+
+  .svisit__facts {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .svisit__facts li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.06);
+    color: var(--ivory);
+    line-height: 1.35;
+  }
+
+  .svisit__facts svg {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.08);
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sjournal__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .jcard {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .jcard__photo {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  .jcard__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .jcard:hover .jcard__photo :global(img) {
+    transform: scale(1.04);
+  }
+
+  .jcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px 20px;
+  }
+
+  .jcard__meta {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+  }
+
+  .jcard__title {
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.15;
+  }
+
+  .sdisclaimer {
+    max-width: 70ch;
+    padding-block: clamp(28px, 4vw, 44px);
+  }
+
+  @media (max-width: 699.98px) {
+    .jcard {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .jcard__photo {
+      flex: 0 0 104px;
+      aspect-ratio: auto;
+    }
+
+    .jcard__body {
+      padding: 14px 16px;
+    }
+
+    .jcard__title {
+      font-size: 20px;
+    }
   }
 
   @media (max-width: 699.98px) {
