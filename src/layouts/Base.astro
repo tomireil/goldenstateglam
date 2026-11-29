@@ -165,7 +165,6 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
         <>
           <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`} />
           <script is:inline define:vars={{ id: site.analyticsId }}>
-            {`
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
@@ -187,7 +186,6 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
                 link_url: href,
               });
             });
-            `}
           </script>
         </>
       )
