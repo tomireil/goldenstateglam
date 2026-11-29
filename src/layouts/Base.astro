@@ -160,6 +160,38 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-language summary of Golden State Glam" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+    {
+      site.analyticsId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`} />
+          <script is:inline define:vars={{ id: site.analyticsId }}>
+            {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', id);
+            // Count the clicks that matter: Book, Call, Text and Directions.
+            document.addEventListener('click', function (e) {
+              var a = e.target.closest && e.target.closest('a[href]');
+              if (!a) return;
+              var href = a.getAttribute('href');
+              var name =
+                href.indexOf('glossgenius.com') > -1 ? 'book_click' :
+                href.indexOf('tel:') === 0 ? 'call_click' :
+                href.indexOf('sms:') === 0 ? 'text_click' :
+                href.indexOf('google.com/maps') > -1 ? 'directions_click' : '';
+              if (!name) return;
+              gtag('event', name, {
+                page_path: location.pathname,
+                link_text: (a.textContent || '').trim().slice(0, 60),
+                link_url: href,
+              });
+            });
+            `}
+          </script>
+        </>
+      )
+    }
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
