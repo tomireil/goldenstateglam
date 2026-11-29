@@ -4,6 +4,8 @@
 
 export interface Area {
   slug: string;
+  /** Upper end of the drive time, for the dial and for sorting. */
+  minutes: number;
   name: string;
   /** "about 15 minutes" */
   drive: string;
@@ -23,6 +25,7 @@ export interface Area {
 export const areas: Area[] = [
   {
     slug: "fair-oaks",
+    minutes: 3,
     name: "Fair Oaks",
     drive: "a few minutes",
     driveShort: "A few min",
@@ -33,6 +36,7 @@ export const areas: Area[] = [
   },
   {
     slug: "orangevale",
+    minutes: 10,
     name: "Orangevale",
     drive: "about 10 minutes",
     driveShort: "10 min",
@@ -44,6 +48,7 @@ export const areas: Area[] = [
   },
   {
     slug: "citrus-heights",
+    minutes: 15,
     name: "Citrus Heights",
     drive: "about 10 to 15 minutes",
     driveShort: "10–15 min",
@@ -54,6 +59,7 @@ export const areas: Area[] = [
   },
   {
     slug: "carmichael",
+    minutes: 10,
     name: "Carmichael",
     drive: "about 10 minutes",
     driveShort: "10 min",
@@ -68,6 +74,7 @@ export const areas: Area[] = [
   },
   {
     slug: "gold-river",
+    minutes: 15,
     name: "Gold River",
     drive: "about 10 to 15 minutes",
     driveShort: "10–15 min",
@@ -77,6 +84,7 @@ export const areas: Area[] = [
   },
   {
     slug: "rancho-cordova",
+    minutes: 15,
     name: "Rancho Cordova",
     drive: "about 10 to 15 minutes",
     driveShort: "10–15 min",
@@ -88,6 +96,7 @@ export const areas: Area[] = [
   },
   {
     slug: "folsom",
+    minutes: 15,
     name: "Folsom",
     drive: "about 15 minutes",
     driveShort: "15 min",
@@ -99,6 +108,7 @@ export const areas: Area[] = [
   },
   {
     slug: "granite-bay",
+    minutes: 25,
     name: "Granite Bay",
     drive: "about 20 to 25 minutes",
     driveShort: "20–25 min",
@@ -109,6 +119,7 @@ export const areas: Area[] = [
   },
   {
     slug: "roseville",
+    minutes: 25,
     name: "Roseville",
     drive: "about 20 to 25 minutes",
     driveShort: "20–25 min",
@@ -118,6 +129,7 @@ export const areas: Area[] = [
   },
   {
     slug: "sacramento",
+    minutes: 25,
     name: "Sacramento",
     drive: "about 25 minutes from downtown",
     driveShort: "25 min",

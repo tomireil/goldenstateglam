@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -6,6 +7,7 @@ import FaqList from '../../components/FaqList.astro';
 import { areas } from '../../data/areas';
 import { bookingMenuUrl } from '../../data/booking';
 import { faqJsonLd } from '../../data/faqs';
+import { images } from '../../data/images';
 import { serviceBySlug } from '../../data/facials';
 import { parking, site } from '../../data/site';
 
@@ -78,10 +80,36 @@ const jsonLd = [
             : `My studio is in Fair Oaks, ${area.drive} from ${area.name}. I do every facial myself.`
         }
       </p>
+{
+        !local && (
+          <div class="trip" role="img" aria-label={`${area.name} to Fair Oaks, ${area.drive} by car`}>
+            <span class="trip__end">
+              <span class="trip__dot" />
+              {area.name}
+            </span>
+            <span class="trip__line">
+              <span class="trip__time">{area.driveShort}</span>
+            </span>
+            <span class="trip__end trip__end--to">
+              <span class="trip__dot trip__dot--pin" />
+              Fair Oaks
+            </span>
+          </div>
+        )
+      }
       <ul class="afacts">
-        <li><strong>{area.driveShort}</strong><span>{local ? 'from anywhere in town' : `from ${area.name}`}</span></li>
-        <li><strong>Free</strong><span>parking on site</span></li>
-        <li><strong>4 days</strong><span>Mon, Wed, Fri, Sat</span></li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+          Free parking
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+          Mon, Wed, Fri, Sat
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+          One studio
+        </li>
       </ul>
       <div class="actions">
         <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
@@ -92,6 +120,7 @@ const jsonLd = [
 
   <section class="wrap abody">
     <div class="aroute">
+      <p class="eyebrow">{local ? 'In Fair Oaks Village' : `${area.drive}${area.miles ? ` · ${area.miles}` : ''}`}</p>
       <h2 class="display h-sub">{local ? 'Finding' : `Getting here from`} <em>{local ? 'the studio' : area.name}</em></h2>
       <p>{area.route}</p>
       <p>{area.note}</p>
@@ -105,12 +134,25 @@ const jsonLd = [
       <h2 class="display h-sub">Good places <em>to start</em></h2>
       <ul>
         {
-          picks.map((s) => (
+          picks.map((s, n) => (
             <li>
               <a href={`/services/${s.slug}/`}>
-                <span class="apicks__name">{s.name}</span>
-                <span class="apicks__meta">
-                  {s.price} · {s.time}
+                <span class="apicks__photo">
+                  <Image
+                    src={images[s.image].src}
+                    alt=""
+                    quality={images[s.image].quality}
+                    widths={[240, 480]}
+                    sizes="96px"
+                    style={`object-position: ${s.focus}`}
+                  />
+                </span>
+                <span class="apicks__text">
+                  {n === 0 && <span class="apicks__tag">Start here</span>}
+                  <span class="apicks__name">{s.name}</span>
+                  <span class="apicks__meta">
+                    {s.price} · {s.time}
+                  </span>
                 </span>
                 <Arrow />
               </a>
@@ -159,33 +201,99 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
-  .afacts {
+  /* the drive, drawn as a line between two places */
+  .trip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: auto minmax(60px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
     max-width: 560px;
+    padding: 16px 20px;
+    border-radius: 22px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.1;
+  }
+
+  .trip__end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .trip__dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--champagne);
+  }
+
+  .trip__dot--pin {
+    background: var(--champagne);
+    box-shadow: 0 0 0 5px rgb(232 207 166 / 0.22);
+  }
+
+  .trip__line {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 30px;
+  }
+
+  .trip__line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px dotted rgb(232 207 166 / 0.6);
+  }
+
+  .trip__time {
+    position: relative;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .afacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .afacts li {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 14px 14px 12px;
-    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px 0 8px;
+    border-radius: 999px;
     background: var(--ivory);
-    font-size: 13px;
-    line-height: 1.3;
-    color: var(--text-strong);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink);
   }
 
-  .afacts strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.1;
-    font-variant-numeric: lining-nums;
-    color: var(--ink);
-    white-space: nowrap;
+  .afacts svg {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--sand);
+    fill: none;
+    stroke: var(--bronze);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .abody {
@@ -197,6 +305,98 @@ const jsonLd = [
 
   .aroute,
   .apicks,
+  .afaq {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .aroute p {
+    max-width: 60ch;
+    color: var(--text-strong);
+  }
+
+  .aroute__addr {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--sand);
+    color: var(--ink) !important;
+  }
+
+  .apicks ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .apicks li a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 22px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .apicks li a:hover {
+    border-color: #e3d3b7;
+    background: #fff;
+  }
+
+  .apicks__photo {
+    position: relative;
+    flex: none;
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  .apicks__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .apicks__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .apicks__tag {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .apicks__name {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  .apicks__meta {
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+
   .afaq {
     display: flex;
     flex-direction: column;

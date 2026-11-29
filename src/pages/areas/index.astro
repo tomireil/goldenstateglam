@@ -5,6 +5,11 @@ import CtaBand from '../../components/CtaBand.astro';
 import { areas } from '../../data/areas';
 import { site } from '../../data/site';
 
+const others = areas.filter((a) => a.slug !== 'fair-oaks').sort((a, b) => a.minutes - b.minutes);
+const groups = [
+  { title: 'Under 15 minutes', items: others.filter((a) => a.minutes <= 15) },
+  { title: '20 to 25 minutes', items: others.filter((a) => a.minutes > 15) },
+];
 const path = '/areas/';
 const title = 'Areas I Serve | Facials near Fair Oaks, Folsom & Sacramento';
 const description =
@@ -35,28 +40,51 @@ const jsonLd = [
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
   <section class="ahero bg-sand">
     <div class="wrap ahero__in">
-      <h1 class="display h-page">Areas <em>I serve</em></h1>
-      <p class="ahero__sub">
-        One studio, in Fair Oaks. Most clients drive in from nearby towns, and nobody on this list is more than half
-        an hour away.
-      </p>
+      <div class="ahero__text">
+        <h1 class="display h-page">Areas <em>I serve</em></h1>
+        <p class="ahero__sub">One studio, in Fair Oaks. Nobody on this list is more than half an hour away.</p>
+      </div>
+      <a class="home" href="/areas/fair-oaks/">
+        <span class="home__pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+        </span>
+        <span class="home__text">
+          <span class="eyebrow">The studio is here</span>
+          <strong>Fair Oaks</strong>
+          <span>{site.street}</span>
+        </span>
+        <Arrow />
+      </a>
     </div>
   </section>
 
   <section class="wrap alist">
-    <ul>
-      {
-        areas.map((a) => (
-          <li>
-            <a href={`/areas/${a.slug}/`}>
-              <span class="alist__name">{a.name}</span>
-              <span class="alist__drive">{a.slug === 'fair-oaks' ? 'The studio is here' : `${a.driveShort} drive`}</span>
-              <Arrow />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      groups.map((g) => (
+        <div class="agroup">
+          <h2 class="agroup__title">
+            {g.title} <span>{g.items.length}</span>
+          </h2>
+          <ul>
+            {g.items.map((a) => (
+              <li>
+                <a href={`/areas/${a.slug}/`}>
+                  <span class="dial" style={`--p: ${Math.round((a.minutes / 30) * 100)}`}>
+                    <strong>{a.minutes}</strong>
+                    <span>min</span>
+                  </span>
+                  <span class="alist__text">
+                    <span class="alist__name">{a.name}</span>
+                    <span class="alist__drive">{a.driveShort} drive</span>
+                  </span>
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
     <p class="muted small">
       Drive times are typical, from the centre of each town to {site.fullAddress}. Traffic can add a few minutes.
     </p>
@@ -71,59 +99,194 @@ const jsonLd = [
 
   .ahero__in {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px clamp(32px, 6vw, 80px);
+    padding-block: clamp(22px, 3vw, 44px) clamp(24px, 3vw, 44px);
+  }
+
+  .ahero__text {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-block: clamp(22px, 3vw, 44px) clamp(24px, 3vw, 40px);
+    gap: 12px;
   }
 
   .ahero__sub {
-    max-width: 52ch;
+    max-width: 46ch;
     color: var(--text-strong);
+  }
+
+  /* the studio's own town, as a dark card */
+  .home {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: var(--ink);
+    color: var(--ivory);
+    text-decoration: none;
+  }
+
+  .home__pin {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--champagne);
+  }
+
+  .home__pin svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .home__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .home__text .eyebrow {
+    color: var(--champagne);
+    font-size: 11px;
+  }
+
+  .home__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--ivory);
   }
 
   .alist {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px);
+    gap: clamp(26px, 4vw, 40px);
+    padding-block: clamp(26px, 4vw, 48px) clamp(40px, 6vw, 72px);
   }
 
-  .alist ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: 12px;
+  .agroup {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
-  .alist li a {
+  .agroup__title {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 2px 14px;
-    min-height: 76px;
-    padding: 14px 22px;
-    border-radius: 20px;
+    gap: 12px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.1;
+  }
+
+  .agroup__title span {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+
+  .agroup ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 10px;
+  }
+
+  .agroup li a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px 12px 12px;
+    border-radius: 22px;
     background: var(--cream);
     border: 1px solid var(--line);
     color: var(--ink);
     text-decoration: none;
-    transition: border-color 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
   }
 
-  .alist li a:hover {
-    border-color: var(--bronze);
+  .agroup li a:hover {
+    border-color: #e3d3b7;
+    background: #fff;
+  }
+
+  /* a small dial: the gold arc is the drive time out of 30 minutes */
+  .dial {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--cream) 80%, transparent 81%),
+      conic-gradient(var(--bronze) calc(var(--p) * 1%), var(--sand) 0);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text-strong);
+  }
+
+  .agroup li a:hover .dial {
+    background:
+      radial-gradient(closest-side, #fff 80%, transparent 81%),
+      conic-gradient(var(--bronze) calc(var(--p) * 1%), var(--sand) 0);
+  }
+
+  .dial strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+
+  .alist__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .alist__name {
-    flex: 1 1 0;
-    min-width: 0;
     font-family: var(--serif);
     font-size: 26px;
     line-height: 1.1;
   }
 
   .alist__drive {
-    order: 3;
-    flex-basis: 100%;
     font-size: 14px;
     color: var(--text-strong);
   }
