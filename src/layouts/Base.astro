@@ -34,6 +34,15 @@ interface Props {
 
 const { path, jsonLd = [], noindex = false, postExtra, lang = 'en' } = Astro.props;
 const locale = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA' }[lang];
+// The homepage, the Russian page and the Ukrainian page are the same introduction in three languages.
+// Each one lists all three, so search engines can show the right one for the reader's language.
+const languagePages = { en: '/', ru: '/ru/', uk: '/uk/' };
+const alternates = Object.values(languagePages).includes(path)
+  ? [
+      ...Object.entries(languagePages).map(([code, p]) => ({ lang: code, href: new URL(p, site.url).href })),
+      { lang: 'x-default', href: new URL('/', site.url).href },
+    ]
+  : [];
 const entry = (seo as Record<string, any>)[path] ?? {};
 const title = Astro.props.title ?? entry.title ?? site.name;
 const description = Astro.props.description || entry.description || '';
@@ -193,6 +202,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {alternates.map((x) => <link rel="alternate" hreflang={x.lang} href={x.href} />)}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
