@@ -328,11 +328,15 @@ button {
   .actions:not(:has(> :not(.btn))) {
     flex-wrap: nowrap;
     gap: 10px;
+    /* take the full width, so the pair splits it evenly instead of shrinking to fit */
+    width: 100%;
+    flex: 1 1 100%;
   }
 
   .actions:not(:has(> :not(.btn))) > .btn {
     flex: 1 1 0;
     min-width: 0;
+    justify-content: center;
     padding-inline: 14px;
     gap: 8px;
     font-size: 15px;
