@@ -25,7 +25,7 @@ export const site = {
   hoursShort: 'Mon, Wed, Fri and Sat, 10 AM to 6 PM',
   hoursLong: 'Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM',
   rating: '5.0',
-  reviewCount: 18,
+  reviewCount: 19,
   // Google Analytics 4 measurement ID, like 'G-AB12CD34EF'. Leave it empty and no tracking code is added to the site.
   analyticsId: '',
 };
