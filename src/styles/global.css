@@ -825,26 +825,26 @@ button {
   color: var(--ink);
 }
 
-/* Links in running text: no hard underline. A soft gold highlight sits under the words and fills in on hover. */
+/* Links in running text use the site's gold italic serif, the same accent the headings use. No underline. */
 .prose a {
-  color: var(--ink);
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 500;
+  font-size: 1.14em;
+  line-height: 1;
   text-decoration: none;
-  padding: 0 2px;
-  margin: 0 -2px;
-  border-radius: 3px;
-  background-image: linear-gradient(rgb(214 176 112 / 0.5), rgb(214 176 112 / 0.5));
-  background-repeat: no-repeat;
-  background-size: 100% 0.42em;
-  background-position: 0 86%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.prose a:hover,
+.prose a:hover {
+  color: var(--ink);
+}
+
 .prose a:focus-visible {
-  background-size: 100% 100%;
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .prose strong {
