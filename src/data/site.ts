@@ -63,7 +63,10 @@ export const cities = [
 ];
 /** The one sentence about nearby towns. Use it everywhere so the list never differs from page to page. */
 // From Veronika. Used on the About page, the homepage, the FAQ and llms.txt.
-export const experience = 'I’ve worked as an esthetician for more than 15 years, in Europe and the United States.';
+// Years as an esthetician. Change it here and it changes on every English page. The Russian and Ukrainian pages
+// write it out in their own words, so update src/pages/ru.astro and src/pages/uk.astro too.
+export const years = '10+';
+export const experience = 'I’ve worked as an esthetician for more than 10 years, in Europe and the United States.';
 // Some clients and several Google reviews call Veronika "Nicole".
 export const alsoKnownAs = 'Some clients know me as Nicole, or Nikol.';
 export const training = 'I trained in Italy, France, Ukraine, Dubai and the United States.';

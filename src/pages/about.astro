@@ -5,11 +5,11 @@ import Arrow from '../components/Arrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { images } from '../data/images';
 import { services } from '../data/facials';
-import { alsoKnownAs, experience, hours, languages, reviews, site, visitFrom } from '../data/site';
+import { alsoKnownAs, experience, hours, languages, reviews, site, visitFrom, years } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
 
 const stats = [
-  { big: '15+', small: 'years as an esthetician' },
+  { big: years, small: 'years as an esthetician' },
   { big: site.rating, small: `on Google, ${site.reviewCount} reviews` },
   { big: '1', small: 'esthetician, every visit' },
 ];
@@ -76,7 +76,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
   <section class="aband aband--dark">
     <div class="wrap aband__in atrain">
       <div class="atrain__text">
-        <h2 class="display h-sub">15+ years, <em>two continents</em></h2>
+        <h2 class="display h-sub">{years} years, <em>two continents</em></h2>
         <p>{experience}</p>
       </div>
       <div class="atrain__where">

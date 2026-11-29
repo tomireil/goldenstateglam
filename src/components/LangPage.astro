@@ -13,7 +13,7 @@ import FaqList from './FaqList.astro';
 import { images } from '../data/images';
 import { serviceBySlug, services } from '../data/facials';
 import { faqJsonLd, type Faq } from '../data/faqs';
-import { cancellation, languages, parking, payment, site } from '../data/site';
+import { cancellation, languages, parking, payment, site, years } from '../data/site';
 
 export interface LangText {
   title: string;
@@ -56,7 +56,7 @@ interface Props {
 const { lang, t } = Astro.props;
 
 // These pages restate a few facts in translation: hours, parking, payment, the cancellation rule, the languages,
-// and how many facials include hydrodermabrasion. If one of them changes in English, the build stops here,
+// how many facials include hydrodermabrasion, and her years of experience. If one of them changes in English, the build stops here,
 // so the Russian and Ukrainian text can't quietly fall out of date. After updating both pages, update this list.
 const translatedFrom = [
   'Mon, Wed, Fri and Sat, 10 AM to 6 PM',
@@ -65,6 +65,7 @@ const translatedFrom = [
   'Please give me at least 24 hours’ notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.',
   'English, Russian, Ukrainian',
   '6',
+  '10+',
 ];
 const current = [
   site.hoursShort,
@@ -73,6 +74,7 @@ const current = [
   cancellation,
   languages.join(', '),
   String(services.filter((x) => x.category !== 'advanced' && x.includes.some((i) => /hydroderm/i.test(i))).length),
+  years,
 ];
 const changed = current.filter((fact, i) => fact !== translatedFrom[i]);
 if (changed.length) {
