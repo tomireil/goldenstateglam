@@ -4,6 +4,7 @@ description: "The Men’s Deep Clean Facial at Golden State Glam in Fair Oaks co
 pubDate: 2026-11-10
 updatedDate: 2026-11-10
 image: mensFacial
+town: carmichael
 ---
 
 The facial on my menu that takes shaving-related sensitivity into account is the [Men’s Deep Clean Facial](/services/mens-deep-clean/). I offer it at my Fair Oaks studio, and we talk through whether it suits your skin.
