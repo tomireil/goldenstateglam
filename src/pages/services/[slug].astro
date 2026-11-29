@@ -113,11 +113,6 @@ const jsonLd = [
 <Base path={path} jsonLd={jsonLd} title={title} description={description} ogImage={ogImage} ogImageAlt={images[s.image].alt}>
   <section class="wrap detail">
     <div class="detail__text stack" style="gap: 24px">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Facials</a><span aria-hidden="true"
-          >/</span
-        ><span>{s.short}</span>
-      </nav>
       <p class="eyebrow eyebrow--rule">{category.name}</p>
       <h1 class="display h-page">
         {s.name}{s.term ? ',' : ''}{' '}
