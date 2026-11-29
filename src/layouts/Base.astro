@@ -58,7 +58,73 @@ const business = {
     })),
   },
 };
-const blocks = [business, ...(entry.jsonld ?? []), ...jsonLd]
+// The business is part of Glam Glow Beauty, LLC.
+business.parentOrganization = { '@id': `${site.url}/#organization` };
+
+// Site-wide blocks: the website and the company behind it.
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: site.name,
+  description: 'Facials and skincare in Fair Oaks, California.',
+  inLanguage: 'en-US',
+  publisher: { '@id': `${site.url}/#business` },
+};
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.legalName,
+  url: `${site.url}/`,
+  logo: `${site.url}/apple-touch-icon.png`,
+  founder: { '@id': `${site.url}/#owner` },
+  subOrganization: { '@id': `${site.url}/#business` },
+};
+
+// One block describing this page, and where it sits in the site.
+const pageBlocks = [...(entry.jsonld ?? []), ...jsonLd].filter(Boolean);
+const pageTypes: Record<string, string> = {
+  '/about/': 'AboutPage',
+  '/contact/': 'ContactPage',
+  '/services/': 'CollectionPage',
+  '/blog/': 'CollectionPage',
+};
+const sectionNames: Record<string, string> = {
+  '/services/': 'Facials',
+  '/about/': 'About',
+  '/faq/': 'FAQ',
+  '/blog/': 'Journal',
+  '/contact/': 'Contact',
+};
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': pageTypes[path] ?? 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#business` },
+  primaryImageOfPage: ogImage,
+};
+// Breadcrumb data for pages that don't bring their own. The trail isn't shown on the page.
+const hasCrumbs = pageBlocks.some((b) => b['@type'] === 'BreadcrumbList');
+const crumbs =
+  !hasCrumbs && path !== '/' && sectionNames[path]
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: sectionNames[path], item: canonical },
+        ],
+      }
+    : undefined;
+
+const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), crumbs, ...pageBlocks]
   .filter(Boolean)
   // A post with its own preview image uses it in its structured data too.
   .map((b) => (customOg && b['@type'] === 'BlogPosting' ? { ...b, image: customOg } : b));
