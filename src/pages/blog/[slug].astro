@@ -576,8 +576,9 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   }
 
   .prose :global(h2) {
-    margin-top: 1.25em;
-    padding-top: 0.85em;
+    /* the same visible space above and below the rule */
+    margin-top: 26px;
+    padding-top: 30px;
     border-top: 1px solid var(--line);
     font-weight: 400;
     font-size: clamp(27px, 3vw, 34px);
