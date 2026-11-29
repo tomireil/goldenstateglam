@@ -2,7 +2,7 @@
 // Prices, lengths and deposits are read from facials.ts, which mirrors the GlossGenius booking menu,
 // so these answers can't drift from the menu. The FAQ structured data is generated from this file too.
 import { priceFrom, priceTo, serviceBySlug, services } from './facials';
-import { alsoKnownAs, cancellation, experience, parking, training, visitFrom } from './site';
+import { alsoKnownAs, cancellation, experience, languagesLine, parking, payment, training, visitFrom } from './site';
 
 export interface Faq {
   q: string;
@@ -61,6 +61,14 @@ export const faqs: Faq[] = [
   {
     q: 'Who will do my facial?',
     a: 'I will. I’m Veronika Reil, the owner and a licensed esthetician, and I do every treatment myself. ' + alsoKnownAs + ' ' + experience + ' ' + training,
+  },
+  {
+    q: 'What languages do you speak?',
+    a: `${languagesLine} We can talk through your visit in whichever one is easiest for you.`,
+  },
+  {
+    q: 'How can I pay?',
+    a: `${payment} Each service page shows its deposit.`,
   },
   {
     q: 'What is your cancellation policy?',

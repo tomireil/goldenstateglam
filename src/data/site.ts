@@ -68,6 +68,11 @@ export const experience = 'I’ve worked as an esthetician for more than 15 year
 export const alsoKnownAs = 'Some clients know me as Nicole, or Nikol.';
 export const training = 'I trained in Italy, France, Ukraine, Dubai and the United States.';
 
+// From Tomislav, November 2026.
+export const languages = ['English', 'Russian', 'Ukrainian'];
+export const languagesLine = 'I speak English, Russian and Ukrainian.';
+export const payment = 'I take cash and credit cards.';
+
 export const parking = 'Parking is free. There’s plenty on site, and street parking too.';
 export const cancellation =
   'Please give me at least 24 hours’ notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.';

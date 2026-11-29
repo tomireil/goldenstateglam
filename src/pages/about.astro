@@ -5,7 +5,7 @@ import Arrow from '../components/Arrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { images } from '../data/images';
 import { services } from '../data/facials';
-import { alsoKnownAs, experience, hours, reviews, site, visitFrom } from '../data/site';
+import { alsoKnownAs, experience, hours, languages, reviews, site, visitFrom } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
 
 const stats = [
@@ -82,6 +82,10 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
         <p class="atrain__label">Where I trained</p>
         <ul>
           {trained.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="atrain__label atrain__label--next">I speak</p>
+        <ul>
+          {languages.map((l) => <li>{l}</li>)}
         </ul>
       </div>
     </div>
@@ -305,6 +309,10 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 
   .atrain__where {
     flex: 1 1 320px;
+  }
+
+  .atrain__label--next {
+    margin-top: 22px;
   }
 
   .atrain__label {

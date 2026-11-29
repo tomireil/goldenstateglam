@@ -12,7 +12,7 @@ import {
 } from '../data/facials';
 import { faqs } from '../data/faqs';
 import { posts } from '../data/posts';
-import { cancellation, cities, parking, site } from '../data/site';
+import { cancellation, cities, languages, parking, payment, site } from '../data/site';
 import { areas } from '../data/areas';
 
 const url = (path: string) => `${site.url}${path}`;
@@ -46,6 +46,8 @@ export function GET() {
     '- Hours: Monday, Wednesday, Friday, and Saturday, 10 AM to 6 PM. Closed Tuesday, Thursday, and Sunday. An open day does not mean every hour is free.',
     '- Coordinates: 38.6418981, -121.2681382',
     `- Parking: ${parking}`,
+    `- Languages: Veronika speaks ${languages.slice(0, -1).join(', ')} and ${languages.at(-1)}.`,
+    `- Payment: ${payment}`,
     `- Cancellation: ${cancellation}`,
     `- Google reviews: ${site.rating} from ${site.reviewCount} reviews. ${site.reviewsUrl}`,
     `- One studio only, in Fair Oaks. Clients visit from Fair Oaks, ${cities.join(', ')}.`,
