@@ -1,9 +1,11 @@
 ---
 import { nav, site } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
+// On a page in another language, mark this English footer as English for screen readers.
+const { english = false } = Astro.props;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" lang={english ? 'en' : undefined}>
   <div class="wrap site-footer__inner">
     <div>
       <div class="site-footer__name">Golden State <em>Glam</em></div>

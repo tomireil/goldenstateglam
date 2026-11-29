@@ -1,6 +1,6 @@
 ---
 title: "Facial Massage or a Facial? How to Choose in Fair Oaks"
-description: "Not sure whether to book facial massage or a facial in Fair Oaks? Here's how to choose between Golden State Glam's massage rituals and skin facials."
+description: "Not sure whether to book facial massage or a facial in Fair Oaks? Here’s how to choose between Golden State Glam’s massage rituals and skin facials."
 pubDate: 2026-11-27
 updatedDate: 2026-11-28
 service: lymphatic-drainage-facial-massage

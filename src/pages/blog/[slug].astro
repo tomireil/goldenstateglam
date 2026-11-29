@@ -21,7 +21,10 @@ const svc = serviceBySlug(post.service);
 const heroPhoto = images[post.image ?? svc.image];
 // A post written for one town links to that town's page.
 const town = areas.find((x) => x.slug === post.town);
-const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+// "More from the journal": the next three posts in date order, wrapping round at the end.
+// That way every post is linked from three others, not only the newest ones.
+const at = posts.findIndex((p) => p.slug === post.slug);
+const more = [1, 2, 3].map((k) => posts[(at + k) % posts.length]);
 
 // Posts imported from the old site carry their original structured data in seo.json.
 // A new post gets the same two blocks generated here.
@@ -60,6 +63,10 @@ const serviceRef = (slug: string) => {
   return { '@type': 'Service', name: x.name, url: `${site.url}/services/${x.slug}/` };
 };
 const postExtra = {
+  headline: post.title,
+  description: post.description,
+  datePublished: post.pubDate.toISOString(),
+  dateModified: post.updatedDate.toISOString(),
   inLanguage: 'en-US',
   wordCount: post.words,
   isPartOf: { '@id': `${site.url}/blog/#blog` },
@@ -78,8 +85,8 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
 <Base
   path={path}
   postExtra={postExtra}
-  title={known?.title ?? post.title}
-  description={known?.description ?? post.description}
+  title={post.title}
+  description={post.description}
   jsonLd={jsonLd}
   ogImage={ogImage}
   ogType="article"
@@ -108,6 +115,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
           widths={[480, 800, 1200]}
           sizes="(min-width: 980px) 520px, 100vw"
           loading="eager"
+          fetchpriority="high"
         />
       </div>
     </div>
@@ -297,6 +305,10 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   }
 
   .bookcard__head h2 a {
+    /* tall enough to tap, even when the name is one short line */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--ivory);
     text-decoration: none;
   }

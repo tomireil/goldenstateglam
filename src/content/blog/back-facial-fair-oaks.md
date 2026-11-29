@@ -1,6 +1,6 @@
 ---
 title: "What Is a Back Facial? What to Expect in Fair Oaks"
-description: "A back facial is deep cleansing, extractions and a mask for your back. Here's what the Back Reset at Golden State Glam in Fair Oaks includes, costs and feels like."
+description: "A back facial is deep cleansing, extractions and a mask for your back. Here’s what the Back Reset at Golden State Glam in Fair Oaks includes, costs and feels like."
 pubDate: 2026-11-28
 updatedDate: 2026-11-28
 image: backReset

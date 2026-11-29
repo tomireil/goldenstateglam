@@ -18,7 +18,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Facials', item: `${site.url}/services/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services/` },
       { '@type': 'ListItem', position: 3, name: 'Which facial', item: `${site.url}${path}` },
     ],
   },
@@ -48,6 +48,8 @@ const jsonLd = [
                   quality={images[first.image].quality}
                   widths={[420, 640, 840]}
                   sizes="(min-width: 900px) 420px, 100vw"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
                   style={`object-position: ${first.focus}`}
                 />
                 <span class="concern__num">{String(i + 1).padStart(2, '0')}</span>

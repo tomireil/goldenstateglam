@@ -1,6 +1,6 @@
 ---
 title: "First Facial from Sacramento? Where to Start in Fair Oaks"
-description: "Visiting from Sacramento for a first facial? Start with the New Client Signature Facial at Golden State Glam in Fair Oaks. Here's why, and what to tell me."
+description: "Visiting from Sacramento for a first facial? Start with the New Client Signature Facial at Golden State Glam in Fair Oaks. Here’s why, and what to tell me."
 pubDate: 2026-11-24
 updatedDate: 2026-11-24
 image: hero

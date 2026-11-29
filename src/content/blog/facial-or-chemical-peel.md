@@ -1,6 +1,6 @@
 ---
 title: "Facial or Chemical Peel: Which One Does Your Skin Need?"
-description: "A facial cleans and hydrates with no downtime. A chemical peel resurfaces and means a few days of flaking. Here's how to choose at Golden State Glam in Fair Oaks."
+description: "A facial cleans and hydrates with no downtime. A chemical peel resurfaces and means a few days of flaking. Here’s how to choose at Golden State Glam in Fair Oaks."
 pubDate: 2026-11-28
 updatedDate: 2026-11-28
 image: chemicalPeel

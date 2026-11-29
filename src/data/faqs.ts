@@ -9,6 +9,12 @@ export interface Faq {
   a: string;
 }
 
+// How many facials include hydrodermabrasion, as a word. Read from the menu so it can't go stale.
+const hydroCount =
+  ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][
+    services.filter((x) => x.category !== 'advanced' && x.includes.some((i) => /hydroderm/i.test(i))).length
+  ];
+
 const s = serviceBySlug;
 const first = s('new-client-signature');
 const cleanse = s('signature-deep-cleanse');
@@ -80,7 +86,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Do you offer HydraFacial?',
-    a: 'I offer hydrodermabrasion with a Zemits machine. It’s the same kind of water-based treatment as a HydraFacial, from a different brand. It’s part of six facials on my menu.',
+    a: `I offer hydrodermabrasion with a Zemits machine. It’s the same kind of water-based treatment as a HydraFacial, from a different brand. It’s part of ${hydroCount} facials on my menu.`,
   },
   {
     q: 'Do you offer packages?',

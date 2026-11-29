@@ -160,7 +160,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Facials', item: `${site.url}/services/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services/` },
       { '@type': 'ListItem', position: 3, name: s.name, item: pageUrl },
     ],
   },
@@ -197,6 +197,7 @@ const jsonLd = [
           widths={[520, 800, 1040]}
           sizes="(min-width: 980px) 520px, 100vw"
           loading="eager"
+          fetchpriority="high"
           style={`object-position: ${s.focus}`}
         />
       </div>

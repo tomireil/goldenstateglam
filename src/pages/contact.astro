@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { parking, site, visitFrom } from '../data/site';
+import { languagesLine, parking, payment, site, visitFrom } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
 
 const ways = [
@@ -45,6 +45,9 @@ const ways = [
         <p>{site.cityLine}</p>
         <p>{site.hoursShort}</p>
         <p>{parking}</p>
+        <p>
+          {payment} {languagesLine}
+        </p>
         <p>{visitFrom}</p>
         <p class="actions">
           <a class="link" href={site.mapsUrl}>Open in Google Maps</a>

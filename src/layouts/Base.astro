@@ -150,7 +150,7 @@ const pageTypes: Record<string, string> = {
   '/blog/': 'CollectionPage',
 };
 const sectionNames: Record<string, string> = {
-  '/services/': 'Facials',
+  '/services/': 'Services',
   '/about/': 'About',
   '/faq/': 'FAQ',
   '/blog/': 'Journal',
@@ -203,7 +203,10 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {alternates.map((x) => <link rel="alternate" hreflang={x.lang} href={x.href} />)}
-    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -224,6 +227,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-language summary of Golden State Glam" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Golden State Glam journal" />
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
     {
       site.analyticsId && (
@@ -258,10 +262,10 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <Header path={path} />
+    <Header path={path} english={lang !== 'en'} />
     <main id="content">
       <slot />
     </main>
-    <Footer />
+    <Footer english={lang !== 'en'} />
   </body>
 </html>

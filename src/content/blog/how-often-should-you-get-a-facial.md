@@ -1,6 +1,6 @@
 ---
 title: "How Often Should You Get a Facial?"
-description: "Most clients at Golden State Glam in Fair Oaks come back every four to six weeks. Breakouts, peels and event prep follow a different schedule. Here's each one."
+description: "Most clients at Golden State Glam in Fair Oaks come back every four to six weeks. Breakouts, peels and event prep follow a different schedule. Here’s each one."
 pubDate: 2026-11-28
 updatedDate: 2026-11-28
 image: glowHands
