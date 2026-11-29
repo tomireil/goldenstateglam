@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { formatDate, posts } from '../../data/posts';
-import { site } from '../../data/site';
+import { experience, site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
 import { serviceBySlug } from '../../data/facials';
 
@@ -16,6 +16,8 @@ const { Content } = post;
 const path = `/blog/${post.slug}/`;
 // The facial this post features, for the booking strip and card.
 const svc = serviceBySlug(post.service);
+// The photo for the top of the post: its own, or the featured facial's.
+const heroPhoto = images[post.image ?? svc.image];
 const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 // Posts imported from the old site carry their original structured data in seo.json.
@@ -66,36 +68,39 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   ogType="article"
   ogImageAlt={photo?.alt}
 >
-  <article class="wrap article">
-    <header class="stack" style="gap: 22px">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Journal</a>
-      </nav>
-      <p class="eyebrow eyebrow--rule">Studio note</p>
-      <h1 class="display h-page">{post.title}</h1>
-      <p class="lede">{post.description}</p>
-      <p class="small muted">
-        <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time> · {site.owner}, {
-          site.ownerTitle.toLowerCase()
-        }
-      </p>
-    </header>
-
-    <a class="bookstrip" href={bookUrl(svc.slug)}>
-      <span class="bookstrip__text">
-        <strong>{svc.name}</strong>
-        <span>
-          {svc.price} · {svc.time}
-        </span>
-      </span>
-      <span class="bookstrip__go">
-        Book <Arrow />
-      </span>
-    </a>
-
-    <div class="prose">
-      <Content />
+  <header class="post-hero bg-sand">
+    <div class="wrap post-hero__in">
+      <div class="post-hero__text">
+        <a class="post-hero__back" href="/blog/"><span aria-hidden="true">←</span> Journal</a>
+        <h1 class="display h-page">{post.title}</h1>
+        <div class="byline">
+          <Image class="byline__face" src={images.studioCover.src} alt="" widths={[96]} sizes="44px" />
+          <p>
+            <a href="/about/">{site.owner}</a>, {site.ownerTitle.toLowerCase()}
+            <span>
+              <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time> · {post.minutes} min read
+            </span>
+          </p>
+        </div>
+      </div>
+      <div class="post-hero__photo">
+        <Image
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          quality={heroPhoto.quality}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 980px) 520px, 100vw"
+          loading="eager"
+        />
+      </div>
     </div>
+  </header>
+
+  <article class="wrap article">
+    <div class="article__main">
+      <div class="prose">
+        <Content />
+      </div>
 
     <aside class="bookcard" aria-label="Book this facial">
       <a class="bookcard__photo" href={`/services/${svc.slug}/`} tabindex="-1">
@@ -130,6 +135,46 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
         </p>
       </div>
     </aside>
+
+      <div class="author">
+        <Image class="author__face" src={images.studioCover.src} alt="" widths={[160, 320]} sizes="88px" />
+        <div>
+          <p class="eyebrow">Written by</p>
+          <p class="author__name">{site.owner}</p>
+          <p class="author__bio">
+            Licensed esthetician and owner of Golden State Glam in Fair Oaks. {experience} I do every facial myself.
+          </p>
+          <a class="link" href="/about/">About Veronika</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="article__side" aria-label="In this post">
+      {
+        post.headings.length > 1 && (
+          <details class="toc" data-toc>
+            <summary>In this post</summary>
+            <ol>
+              {post.headings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
+      <a class="sidebook" href={bookUrl(svc.slug)}>
+        <span class="eyebrow">In this post</span>
+        <strong>{svc.name}</strong>
+        <span class="sidebook__meta">
+          {svc.price} · {svc.time}
+        </span>
+        <span class="sidebook__go">
+          Book now <Arrow />
+        </span>
+      </a>
+    </aside>
   </article>
 
   <section class="bg-sand">
@@ -138,9 +183,20 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
       <div class="more">
         {
           more.map((p) => (
-            <a href={`/blog/${p.slug}/`}>
-              <span class="more__title">{p.title}</span>
-              <span class="more__desc">{p.description}</span>
+            <a class="mcard" href={`/blog/${p.slug}/`}>
+              <span class="mcard__photo">
+                <Image
+                  src={images[p.image ?? 'facialMask'].src}
+                  alt=""
+                  widths={[420, 800]}
+                  sizes="(min-width: 900px) 360px, 100vw"
+                  loading="lazy"
+                />
+              </span>
+              <span class="mcard__body">
+                <span class="mcard__meta">{p.minutes} min read</span>
+                <span class="mcard__title">{p.title}</span>
+              </span>
             </a>
           ))
         }
@@ -151,53 +207,14 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   <CtaBand service={svc.slug} />
 </Base>
 
+<script>
+  // The section list starts closed on phones, where it would push the text down, and open on desktop.
+  if (window.matchMedia('(min-width: 1040px)').matches) {
+    document.querySelectorAll<HTMLDetailsElement>('[data-toc]').forEach((d) => (d.open = true));
+  }
+</script>
+
 <style>
-  /* a slim strip under the title: the facial this post is about, one tap from its calendar */
-  .bookstrip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 12px 12px 22px;
-    border-radius: 999px;
-    background: var(--sand);
-    color: var(--ink);
-    text-decoration: none;
-    margin-top: -8px;
-  }
-
-  .bookstrip__text {
-    min-width: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 12px;
-    font-size: 15px;
-    color: var(--text-strong);
-  }
-
-  .bookstrip__text strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 21px;
-    line-height: 1.15;
-    color: var(--ink);
-  }
-
-  .bookstrip__go {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--ivory);
-    font-size: 15px;
-    font-weight: 500;
-  }
-
   /* the card at the end of the post */
   .bookcard {
     display: grid;
@@ -301,38 +318,450 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     }
   }
 
-  .article {
+  /* ---------- top band ---------- */
+  .post-hero {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  }
+
+  .post-hero__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px clamp(32px, 6vw, 80px);
+    padding-block: clamp(24px, 3vw, 44px) clamp(32px, 4vw, 56px);
+  }
+
+  .post-hero__text {
+    flex: 1 1 420px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: clamp(32px, 4vw, 48px);
-    max-width: 920px;
+    gap: 20px;
+  }
+
+  .post-hero__back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post-hero__photo {
+    position: relative;
+    flex: 1 1 360px;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+
+  .post-hero__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .byline :global(.byline__face) {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 62% 22%;
+  }
+
+  .byline a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .byline span {
+    display: block;
+    color: var(--text-strong);
+    font-size: 14px;
+  }
+
+  /* ---------- body ---------- */
+  .article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
     padding-block: clamp(28px, 4vw, 56px) var(--section);
   }
 
+  .article__main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 48px);
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  /* phones: the list of sections and the booking strip sit above the text */
+  .article__side {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toc {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--cream);
+  }
+
+  .toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 20px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc summary::after {
+    content: '+';
+    font-size: 22px;
+    letter-spacing: 0;
+    color: var(--bronze);
+  }
+
+  .toc[open] summary::after {
+    content: '–';
+  }
+
+  .toc ol {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px 14px;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    border-top: 1px solid var(--line);
+  }
+
+  .toc a {
+    display: flex;
+    gap: 12px;
+    padding: 11px 0;
+    font-size: 15.5px;
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    flex: none;
+    font-family: var(--serif);
+    font-variant-numeric: lining-nums;
+    color: var(--bronze);
+  }
+
+  .toc a:hover {
+    color: var(--bronze);
+  }
+
+  .sidebook {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 16px 16px 16px 20px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: var(--ivory);
+    text-decoration: none;
+  }
+
+  .sidebook .eyebrow {
+    display: none;
+    color: var(--champagne);
+  }
+
+  .sidebook strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  .sidebook__meta {
+    grid-column: 1;
+    font-size: 14px;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .sidebook__go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ---------- the text ---------- */
+  .prose {
+    max-width: none;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  /* the opening paragraph is the short answer, so it gets its own card */
+  .prose :global(> p:first-child) {
+    position: relative;
+    padding: 22px 24px 22px 28px;
+    border-radius: 20px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 26px);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .prose :global(> p:first-child)::before {
+    content: 'The short answer';
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  .prose :global(h2) {
+    margin-top: 2em;
+    padding-top: 1.1em;
+    border-top: 1px solid var(--line);
+    font-weight: 400;
+    font-size: clamp(27px, 3vw, 34px);
+    scroll-margin-top: 96px;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--sand);
+    list-style: none;
+  }
+
+  .prose :global(li) {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  .prose :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bronze);
+  }
+
+  .prose :global(ol) {
+    counter-reset: step;
+  }
+
+  .prose :global(ol > li) {
+    counter-increment: step;
+    padding-left: 38px;
+  }
+
+  .prose :global(ol > li)::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--champagne);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* ---------- author ---------- */
+  .author {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .author :global(.author__face) {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 62% 22%;
+  }
+
+  .author > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .author__name {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .author__bio {
+    font-size: 16px;
+    color: var(--text-strong);
+  }
+
+  /* ---------- more posts ---------- */
   .more {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 20px;
   }
 
-  .more a {
+  .mcard {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 28px;
-    background: var(--cream);
     border-radius: 24px;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--ink);
     text-decoration: none;
   }
 
-  .more__title {
-    font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1.1;
+  .mcard__photo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
 
-  .more__desc {
-    font-size: 15px;
-    color: var(--text);
+  .mcard__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .mcard:hover .mcard__photo :global(img) {
+    transform: scale(1.04);
+  }
+
+  .mcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px 24px;
+  }
+
+  .mcard__meta {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+  }
+
+  .mcard__title {
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  /* desktop: the text on the left, a sticky column on the right */
+  @media (min-width: 1040px) {
+    .article {
+      grid-template-columns: minmax(0, 720px) 300px;
+      justify-content: space-between;
+      gap: 64px;
+    }
+
+    .article__side {
+      order: 0;
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      gap: 16px;
+    }
+
+    .sidebook {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      padding: 24px;
+      border-radius: 24px;
+    }
+
+    .sidebook .eyebrow {
+      display: block;
+    }
+
+    .sidebook strong {
+      font-size: 26px;
+    }
+
+    .sidebook__go {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+      margin-top: 10px;
+    }
   }
 </style>

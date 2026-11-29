@@ -40,6 +40,10 @@ export interface Post {
   links: string[];
   /** Slug of the service shown in the post's booking card. */
   service: string;
+  /** The post's section headings, for the "In this post" list. */
+  headings: { slug: string; text: string }[];
+  /** Rounded reading time in minutes. */
+  minutes: number;
   Content: any;
 }
 
@@ -63,6 +67,16 @@ export const posts: Post[] = Object.entries(modules)
     service: bookable.has(mod.frontmatter.service)
       ? mod.frontmatter.service
       : (mostLinked(raw[file] ?? "") ?? FALLBACK),
+    headings: (mod.getHeadings?.() ?? [])
+      .filter((h: any) => h.depth === 2)
+      .map((h: any) => ({ slug: h.slug, text: h.text })),
+    minutes: Math.max(
+      1,
+      Math.round(
+        (raw[file] ?? "").replace(/^---[\s\S]*?---/, "").split(/\s+/).length /
+          220,
+      ),
+    ),
     Content: mod.Content,
   }))
   .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

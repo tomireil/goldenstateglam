@@ -10,71 +10,87 @@ const [latest, ...rest] = posts;
 ---
 
 <Base path="/blog/">
-  <section class="wrap journal stack" style="gap: clamp(32px, 4vw, 56px)">
-    <div class="journal__head">
-      <div class="stack">
-        <p class="eyebrow eyebrow--rule">Journal</p>
-        <h1 class="display h-page">Facial notes from my <em>Fair Oaks studio</em></h1>
-      </div>
-      <p class="lede">
-        Practical notes on choosing, timing and preparing for a facial. Nothing here is medical advice.
-      </p>
+  <section class="jhero bg-sand">
+    <div class="wrap jhero__in">
+      <h1 class="display h-page">Facial notes from my <em>Fair Oaks studio</em></h1>
+      <p class="jhero__sub">Short, practical answers on choosing, timing and preparing for a facial.</p>
     </div>
+  </section>
 
+  <section class="wrap journal">
     <a class="feature" href={`/blog/${latest.slug}/`}>
       <span class="feature__photo">
         <Image
-          src={images.facialMask.src}
-          alt={images.facialMask.alt}
+          src={images[latest.image ?? 'facialMask'].src}
+          alt={images[latest.image ?? 'facialMask'].alt}
           widths={[640, 1200]}
           sizes="(min-width: 980px) 640px, 100vw"
           loading="eager"
-          style="object-position: 30% 50%"
         />
       </span>
       <span class="feature__body">
-        <span class="feature__kicker">Latest · <time datetime={latest.pubDate.toISOString()}>{formatDate(latest.pubDate)}</time></span>
+        <span class="feature__kicker">
+          Latest · {latest.minutes} min read
+        </span>
         <span class="feature__title">{latest.title}</span>
         <span class="feature__desc">{latest.description}</span>
-        <span class="feature__more">Read the note <Arrow /></span>
+        <span class="feature__more">
+          Read it <Arrow />
+        </span>
       </span>
     </a>
 
     <div class="posts">
       {
         rest.map((p) => (
-          <a class="post" href={`/blog/${p.slug}/`}>
-            <time datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time>
-            <span class="post__text">
-              <span class="post__title">{p.title}</span>
-              <span class="post__desc">{p.description}</span>
+          <a class="pcard" href={`/blog/${p.slug}/`}>
+            <span class="pcard__photo">
+              <Image
+                src={images[p.image ?? 'facialMask'].src}
+                alt=""
+                widths={[420, 800]}
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw"
+                loading="lazy"
+              />
             </span>
-            <span class="post__go" aria-hidden="true">
-              <Arrow />
+            <span class="pcard__body">
+              <span class="pcard__meta">
+                <time datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time> · {p.minutes} min read
+              </span>
+              <span class="pcard__title">{p.title}</span>
+              <span class="pcard__desc">{p.description}</span>
             </span>
           </a>
         ))
       }
     </div>
+    <p class="muted small">Nothing here is medical advice.</p>
   </section>
   <CtaBand />
 </Base>
 
 <style>
-  .journal {
-    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  .jhero {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
   }
 
-  .journal__head {
+  .jhero__in {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px 64px;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 48px);
   }
 
-  .journal__head > p {
-    max-width: 400px;
+  .jhero__sub {
+    max-width: 52ch;
+    color: var(--text-strong);
+  }
+
+  .journal {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 48px);
+    padding-block: clamp(28px, 4vw, 56px) var(--section);
   }
 
   .feature {
@@ -147,69 +163,70 @@ const [latest, ...rest] = posts;
   }
 
   .posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: clamp(18px, 2.4vw, 28px);
+  }
+
+  .pcard {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
-
-  .post {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 40px;
-    padding-block: 30px;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-    transition: padding 0.25s ease;
-  }
-
-  .post:hover {
-    padding-left: 14px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--line);
     color: var(--ink);
+    text-decoration: none;
   }
 
-  .post time {
-    flex: 0 0 170px;
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .pcard__photo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--sand);
   }
 
-  .post__text {
-    flex: 1 1 380px;
-    min-width: 0;
+  .pcard__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .pcard:hover .pcard__photo :global(img) {
+    transform: scale(1.04);
+  }
+
+  .pcard__body {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    padding: 20px 22px 24px;
   }
 
-  .post__title {
+  .pcard__meta {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-strong);
+  }
+
+  .pcard__title {
     font-family: var(--serif);
-    font-size: clamp(26px, 2.8vw, 34px);
-    line-height: 1.08;
+    font-size: 26px;
+    line-height: 1.12;
   }
 
-  .post__desc {
-    color: var(--text);
-    max-width: 640px;
-  }
-
-  .post__go {
-    flex: none;
-    align-self: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1px solid var(--line-strong);
-    display: none;
-    align-items: center;
-    justify-content: center;
-  }
-
-  @media (min-width: 760px) {
-    .post__go {
-      display: flex;
-    }
+  .pcard__desc {
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--text-strong);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
