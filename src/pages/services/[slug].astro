@@ -96,6 +96,11 @@ const faqs: Faq[] = [
       : 'The booking menu does not list a deposit for this service. Whatever the booking screen shows is the one to follow.',
   },
 ];
+const panels = [
+  ...(s.bestFor ? [{ id: 'best', label: 'Best for' }] : []),
+  { id: 'includes', label: 'What’s included' },
+  { id: 'expect', label: 'What to expect' },
+];
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -189,18 +194,6 @@ const jsonLd = [
 
   <section class="wrap sbody">
     <div class="sabout">
-      {
-        bestFor.length > 0 && (
-          <div class="chipsrow">
-            <span class="eyebrow">Best for</span>
-            <ul>
-              {bestFor.map((b) => (
-                <li>{b}</li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
       {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
       {
         s.slug === 'signature-deep-cleanse' && (
@@ -218,33 +211,68 @@ const jsonLd = [
       }
     </div>
 
-    <div class="ssteps">
-      <h2 class="display h-sub">What’s <em>included</em></h2>
-      <ol>
+    <div class="stabs" data-tabs>
+      <div class="stabs__bar" role="tablist" aria-label="About this service">
         {
-          s.includes.map((item, i) => (
-            <li>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              {item}
-            </li>
+          panels.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-controls={`panel-${t.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {t.label}
+            </button>
           ))
         }
-      </ol>
-    </div>
+      </div>
 
-    <div class="spair">
-      <div class="scard scard--dark">
-        <h2>What to expect</h2>
-        <ul>
+      {
+        bestFor.length > 0 && (
+          <div class="stabs__panel" role="tabpanel" id="panel-best" aria-labelledby="tab-best">
+            <h2 class="sr-only">Best for</h2>
+            <ul class="pills">
+              {bestFor.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <div
+        class="stabs__panel"
+        role="tabpanel"
+        id="panel-includes"
+        aria-labelledby="tab-includes"
+        hidden={bestFor.length > 0}
+      >
+        <h2 class="sr-only">What’s included</h2>
+        <ol class="steps">
+          {
+            s.includes.map((item, i) => (
+              <li>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {item}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="stabs__panel" role="tabpanel" id="panel-expect" aria-labelledby="tab-expect" hidden>
+        <h2 class="sr-only">What to expect</h2>
+        <ul class="ticks">
           {s.expect.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <div class="scard">
-        <h2>Good to know</h2>
-        <ul>
-          {s.goodToKnow.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
+    </div>
+
+    <div class="scard">
+      <h2>Good to know</h2>
+      <ul>
+        {s.goodToKnow.map((item) => <li>{item}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -274,14 +302,14 @@ const jsonLd = [
     )
   }
 
-  <section class="sband bg-sand">
+  <section class="sband sband--round bg-sand">
     <div class="wrap sband__in sfaq">
       <h2 class="display h-sub">Common <em>questions</em></h2>
       <FaqList items={faqs} />
     </div>
   </section>
 
-  <section class="sband svisit">
+  <section class="sband sband--round svisit">
     <div class="wrap sband__in svisit__in">
       <div class="svisit__text">
         <h2 class="display h-sub">Visiting the <em>studio</em></h2>
@@ -337,29 +365,30 @@ const jsonLd = [
     )
   }
 
-  <section class="bg-sand">
-    <div class="wrap section stack" style="gap: 40px">
-      <div class="others__head">
-        <h2 class="display h-section">More from <em>the menu</em></h2>
-        <a class="link" href="/services/">The full menu</a>
+  <section class="sband sband--round bg-sand">
+    <div class="wrap sband__in">
+      <div class="smore__head">
+        <h2 class="display h-sub">More from <em>the menu</em></h2>
+        <a class="smore__all" href="/services/">
+          All {services.length} <Arrow />
+        </a>
       </div>
-      <div class="others">
+      <div class="smore">
         {
           others.map((o) => (
-            <a class="other" href={`/services/${o.slug}/`}>
-              <span class="other__photo">
-                <Image
-                  src={images[o.image].src}
-                  alt={images[o.image].alt}
-                  quality={images[o.image].quality}
-                  widths={[400, 800]}
-                  sizes="(min-width: 980px) 380px, 100vw"
-                  style={`object-position: ${o.focus}`}
-                />
-              </span>
-              <span class="other__row">
-                <span class="other__name">{o.name}</span>
-                <span class="other__meta">
+            <a class="mtile" href={`/services/${o.slug}/`}>
+              <Image
+                src={images[o.image].src}
+                alt=""
+                quality={images[o.image].quality}
+                widths={[400, 800]}
+                sizes="(min-width: 980px) 380px, 70vw"
+                loading="lazy"
+                style={`object-position: ${o.focus}`}
+              />
+              <span class="mtile__text">
+                <strong>{o.name}</strong>
+                <span>
                   {o.price} · {o.time}
                 </span>
               </span>
@@ -369,6 +398,7 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
   <p class="wrap sdisclaimer small muted">
     Services here are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see a
     qualified healthcare professional.
@@ -488,50 +518,94 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
-  .chipsrow {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .chipsrow ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .chipsrow li {
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: var(--champagne);
-    font-size: 15px;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-
-  .chipsrow li::first-letter {
-    text-transform: uppercase;
-  }
-
-  .ssteps {
+  /* three tabs on one line */
+  .stabs {
     display: flex;
     flex-direction: column;
     gap: 16px;
     min-width: 0;
   }
 
-  .ssteps ol {
+  .stabs__bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--sand);
+  }
+
+  .stabs__bar button {
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: clamp(13px, 3.5vw, 15.5px);
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--text-strong);
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .stabs__bar button[aria-selected='true'] {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .stabs__panel {
+    animation: stab-in 0.3s ease;
+  }
+
+  @keyframes stab-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stabs__panel {
+      animation: none;
+    }
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pills li {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .pills li::first-letter {
+    text-transform: uppercase;
+  }
+
+  .steps {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 8px;
   }
 
-  .ssteps li {
+  .steps li {
     display: flex;
     align-items: center;
     gap: 14px;
-    min-height: 60px;
-    padding: 10px 16px 10px 10px;
+    min-height: 56px;
+    padding: 8px 16px 8px 8px;
     border-radius: 18px;
     background: var(--cream);
     border: 1px solid var(--line);
@@ -539,7 +613,7 @@ const jsonLd = [
     color: var(--ink);
   }
 
-  .ssteps li span {
+  .steps li span {
     flex: none;
     display: grid;
     place-items: center;
@@ -553,10 +627,31 @@ const jsonLd = [
     color: #7a551d;
   }
 
-  .spair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 12px;
+  .ticks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ticks li {
+    position: relative;
+    padding: 16px 18px 16px 48px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: rgb(255 255 255 / 0.92);
+    line-height: 1.5;
+  }
+
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 1.35em;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--champagne);
+    border-bottom: 2px solid var(--champagne);
+    transform: rotate(-45deg);
   }
 
   .scard {
@@ -620,6 +715,115 @@ const jsonLd = [
     flex-direction: column;
     gap: 20px;
     padding-block: clamp(36px, 5vw, 64px);
+  }
+
+  /* coloured bands are rounded blocks, like the bands on the homepage */
+  .sband--round {
+    border-radius: clamp(28px, 4vw, 56px);
+  }
+
+  .sband--round + .sband--round {
+    margin-top: clamp(10px, 1.4vw, 16px);
+  }
+
+  .smore__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .smore__all {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  /* photo tiles: one swipe row on phones, three across on desktop */
+  .smore {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .smore::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mtile {
+    position: relative;
+    flex: 0 0 68%;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+
+  .mtile :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .mtile:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .mtile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(27 16 14 / 0.88) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
+  }
+
+  .mtile__text {
+    position: absolute;
+    inset: auto 20px 18px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  .mtile__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 900px) {
+    .smore {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .mtile {
+      aspect-ratio: 4 / 3.4;
+    }
   }
 
   .soptions {
@@ -798,7 +1002,7 @@ const jsonLd = [
       align-items: start;
     }
 
-    .spair {
+    .sbody > .scard {
       grid-column: 1 / -1;
     }
   }
