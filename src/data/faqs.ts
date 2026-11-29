@@ -2,7 +2,7 @@
 // Prices, lengths and deposits are read from facials.ts, which mirrors the GlossGenius booking menu,
 // so these answers can't drift from the menu. The FAQ structured data is generated from this file too.
 import { priceFrom, priceTo, serviceBySlug, services } from './facials';
-import { alsoKnownAs, cancellation, experience, parking, training } from './site';
+import { alsoKnownAs, cancellation, experience, parking, training, visitFrom } from './site';
 
 export interface Faq {
   q: string;
@@ -80,7 +80,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Where is Golden State Glam?',
-    a: 'My studio is at 7996 California Ave, Suite A, Fair Oaks, CA 95628. Every appointment happens here. Clients visit from Folsom, El Dorado Hills, Carmichael, Orangevale, Citrus Heights and Sacramento.',
+    a: `My studio is at 7996 California Ave, Suite A, Fair Oaks, CA 95628. Every appointment happens here. ${visitFrom}`,
   },
   {
     q: 'Is there parking?',

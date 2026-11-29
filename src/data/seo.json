@@ -20,7 +20,12 @@
       "@type": "Person",
       "@id": "https://goldenstateglam.com/#owner",
       "name": "Veronika Reil",
-      "alternateName": ["Nicole", "Nikol", "Nicole Reil", "Nikol Reil"],
+      "alternateName": [
+        "Nicole",
+        "Nikol",
+        "Nicole Reil",
+        "Nikol Reil"
+      ],
       "jobTitle": "Licensed esthetician",
       "description": "Owner of Golden State Glam. Licensed esthetician with more than 15 years of experience in Europe and the United States, trained in Italy, France, Ukraine, Dubai and the United States.",
       "worksFor": {
@@ -66,31 +71,7 @@
       },
       {
         "@type": "City",
-        "name": "Folsom",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "El Dorado Hills",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Carmichael",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Sacramento",
+        "name": "Citrus Heights",
         "containedInPlace": {
           "@type": "State",
           "name": "California"
@@ -106,7 +87,31 @@
       },
       {
         "@type": "City",
-        "name": "Citrus Heights",
+        "name": "Folsom",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "California"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Granite Bay",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "California"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Rancho Cordova",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "California"
+        }
+      },
+      {
+        "@type": "City",
+        "name": "Sacramento",
         "containedInPlace": {
           "@type": "State",
           "name": "California"

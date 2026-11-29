@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { areas } from '../../data/areas';
+import { site } from '../../data/site';
+
+const path = '/areas/';
+const title = 'Areas I Serve | Facials near Fair Oaks, Folsom & Sacramento';
+const description =
+  'Golden State Glam is one facial studio in Fair Oaks. Clients drive in from Citrus Heights, Orangevale, Folsom, Granite Bay, Rancho Cordova and Sacramento. See drive times.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Areas I serve', item: `${site.url}${path}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Areas served by Golden State Glam',
+    itemListElement: areas.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: a.name,
+      url: `${site.url}/areas/${a.slug}/`,
+    })),
+  },
+];
+---
+
+<Base path={path} title={title} description={description} jsonLd={jsonLd}>
+  <section class="ahero bg-sand">
+    <div class="wrap ahero__in">
+      <h1 class="display h-page">Areas <em>I serve</em></h1>
+      <p class="ahero__sub">
+        One studio, in Fair Oaks. Most clients drive in from nearby towns, and nobody on this list is more than half
+        an hour away.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap alist">
+    <ul>
+      {
+        areas.map((a) => (
+          <li>
+            <a href={`/areas/${a.slug}/`}>
+              <span class="alist__name">{a.name}</span>
+              <span class="alist__drive">{a.slug === 'fair-oaks' ? 'The studio is here' : `${a.driveShort} drive`}</span>
+              <Arrow />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted small">
+      Drive times are typical, from the centre of each town to {site.fullAddress}. Traffic can add a few minutes.
+    </p>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .ahero {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  }
+
+  .ahero__in {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: clamp(22px, 3vw, 44px) clamp(24px, 3vw, 40px);
+  }
+
+  .ahero__sub {
+    max-width: 52ch;
+    color: var(--text-strong);
+  }
+
+  .alist {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px);
+  }
+
+  .alist ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .alist li a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    min-height: 76px;
+    padding: 14px 22px;
+    border-radius: 20px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .alist li a:hover {
+    border-color: var(--bronze);
+  }
+
+  .alist__name {
+    flex: 1 1 0;
+    min-width: 0;
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .alist__drive {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+</style>
