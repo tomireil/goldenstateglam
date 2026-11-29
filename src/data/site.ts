@@ -76,6 +76,10 @@ export const visitFrom = `Clients visit from ${cities.slice(0, -1).join(', ')} a
 // Real Google reviews, quoted exactly. "…" marks a cut. Leave `name` off when I don't have the reviewer's name.
 export const reviews: { name?: string; text: string }[] = [
   {
+    name: 'Hannah',
+    text: 'I had an exceptional spa treatment here. Nicole did far better than what I expected of a hydration treatment. My skin was glowing, hydrated and plumped and I am definitely going back to Nicole again.',
+  },
+  {
     name: "Karen O'Connor",
     text: 'She genuinely cares about me and takes the time to understand my skin concerns.',
   },
@@ -102,10 +106,6 @@ export const reviews: { name?: string; text: string }[] = [
   {
     name: 'Arina Paramonova',
     text: 'Esthetician Nikol is a sweetheart that truly cares for your skin and results. Offers so many amazing procedures and she 100% knows what she’s doing. Her office is so cozy as well. 10/10 experience, absolutely love going to her!',
-  },
-  {
-    name: 'Hannah',
-    text: 'I had an exceptional spa treatment here. Nicole did far better than what I expected of a hydration treatment. My skin was glowing, hydrated and plumped and I am definitely going back to Nicole again.',
   },
   {
     text: 'The space is beautiful, cozy, and has such a calming, harmonious atmosphere. … My skin looked noticeably fresher and more radiant right away.',
