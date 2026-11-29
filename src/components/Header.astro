@@ -2,8 +2,11 @@
 import { nav, site } from '../data/site';
 import { bookUrl } from '../data/booking';
 const { path = '/' } = Astro.props;
-// On a service page, Book opens that service. Everywhere else it opens the booking service list.
-const bookHref = bookUrl(path.match(/^\/services\/([^/]+)\/$/)?.[1]);
+// Book goes to the menu, where people pick a service first.
+// On a service page the service is already picked, so Book opens that service's booking.
+// On the menu page itself, Book jumps to the list.
+const serviceSlug = path.match(/^\/services\/([^/]+)\/$/)?.[1];
+const bookHref = serviceSlug ? bookUrl(serviceSlug) : path === '/services/' ? '#menu' : '/services/';
 // The phone menu: every main page.
 const menuLinks = [
   { label: 'Services & prices', href: '/services/' },
