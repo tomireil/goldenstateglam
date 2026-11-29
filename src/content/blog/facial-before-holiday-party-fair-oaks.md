@@ -4,6 +4,7 @@ description: "Holiday party or family photos coming up? How to time a facial at 
 pubDate: 2026-11-19
 updatedDate: 2026-11-19
 image: glassSkin
+service: korean-glass-skin
 ---
 
 Book it with room to spare, not the day before. Holiday party or family photos coming up? Plan your facial at my Fair Oaks studio ahead of the date, and tell me the date when you book.

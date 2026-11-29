@@ -6,6 +6,7 @@ import { formatDate, posts } from '../../data/posts';
 import { experience, site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
 import { serviceBySlug } from '../../data/facials';
+import { areas } from '../../data/areas';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -18,6 +19,8 @@ const path = `/blog/${post.slug}/`;
 const svc = serviceBySlug(post.service);
 // The photo for the top of the post: its own, or the featured facial's.
 const heroPhoto = images[post.image ?? svc.image];
+// A post written for one town links to that town's page.
+const town = areas.find((x) => x.post?.slug === post.slug);
 const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 // Posts imported from the old site carry their original structured data in seo.json.
@@ -101,6 +104,13 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
       <div class="prose">
         <Content />
       </div>
+      {
+        town && (
+          <p class="townlink">
+            Coming from {town.name}? It’s {town.drive}. <a href={`/areas/${town.slug}/`}>Drive time and route from {town.name}</a>
+          </p>
+        )
+      }
 
     <aside class="bookcard" aria-label="Book this facial">
       <a class="bookcard__photo" href={`/services/${svc.slug}/`} tabindex="-1">
@@ -215,6 +225,14 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
 </script>
 
 <style>
+  .townlink {
+    margin-top: 22px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--sand);
+    color: var(--text-strong);
+  }
+
   /* the card at the end of the post */
   .bookcard {
     display: grid;
