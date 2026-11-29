@@ -45,14 +45,26 @@ const jsonLd = [
     <div class="wrap menu-hero__in">
       <h1 class="display h-page">Facials, peels <em>&amp;&nbsp;facial&nbsp;massage</em></h1>
       <p class="menu-hero__sub">The full menu, with prices. {services.length} services. Tap one for the details.</p>
-      <a class="qcard" href="/which-facial/">
-        <Image src={images.glassSkin.src} alt="" widths={[160]} sizes="72px" />
-        <span class="qcard__text">
-          <span class="eyebrow">Not sure?</span>
-          <strong>Find your facial by skin concern</strong>
-        </span>
-        <span class="qcard__go"><Arrow /></span>
-      </a>
+      <div class="qcards">
+        <a class="qcard" href="/which-facial/">
+          <Image src={images.glassSkin.src} alt="" widths={[160]} sizes="72px" />
+          <span class="qcard__text">
+            <span class="eyebrow">Not sure?</span>
+            <strong>Find your facial by skin concern</strong>
+          </span>
+          <span class="qcard__go"><Arrow /></span>
+        </a>
+        <a class="qcard qcard--slim" href="/hydrodermabrasion/">
+          <span class="qcard__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8Z" /></svg>
+          </span>
+          <span class="qcard__text">
+            <span class="eyebrow">Like a HydraFacial</span>
+            <strong>See hydrodermabrasion</strong>
+          </span>
+          <span class="qcard__go"><Arrow /></span>
+        </a>
+      </div>
       <div class="chips chips--row" role="group" aria-label="Filter the menu" data-filter>
         {
           filters.map((f, i) => (
@@ -201,13 +213,22 @@ const jsonLd = [
     padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 40px);
   }
 
+  /* the two cards under the title sit side by side when there's room */
+  .qcards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px 12px;
+    margin-top: 6px;
+  }
+
   /* the "Not sure?" card: small photo, text, gold arrow */
   .qcard {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex: 1 1 320px;
     max-width: 460px;
-    margin-top: 6px;
     padding: 10px 14px 10px 10px;
     border-radius: 22px;
     background: var(--ivory);
@@ -258,6 +279,32 @@ const jsonLd = [
 
   .qcard:hover .qcard__go {
     transform: translateX(3px);
+  }
+
+  /* the slimmer second card: a small icon in place of the photo */
+  .qcard--slim {
+    padding: 8px 12px 8px 8px;
+    border-radius: 20px;
+  }
+
+  .qcard__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--sand);
+    color: #7a551d;
+  }
+
+  .qcard--slim .qcard__text strong {
+    font-size: 19px;
+  }
+
+  .qcard--slim .qcard__go {
+    width: 34px;
+    height: 34px;
   }
 
   .menu-hero__sub {

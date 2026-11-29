@@ -944,6 +944,7 @@ html.menu-open {
 
 /* Every text link uses the site's gold italic serif, the same accent the headings use. No underline. */
 .link,
+.ilink,
 .menu__foot a,
 main :is(p, dd, small) a:not([class]),
 .prose a {
@@ -959,6 +960,7 @@ main :is(p, dd, small) a:not([class]),
 }
 
 .link:hover,
+.ilink:hover,
 .menu__foot a:hover,
 main :is(p, dd, small) a:not([class]):hover,
 .prose a:hover {
@@ -966,6 +968,7 @@ main :is(p, dd, small) a:not([class]):hover,
 }
 
 .link:focus-visible,
+.ilink:focus-visible,
 main :is(p, dd, small) a:not([class]):focus-visible,
 .prose a:focus-visible {
   outline: 2px solid var(--bronze);

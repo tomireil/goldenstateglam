@@ -256,7 +256,13 @@ const jsonLd = [
             s.includes.map((item, i) => (
               <li>
                 <span>{String(i + 1).padStart(2, '0')}</span>
-                {item}
+                {/hydroderm/i.test(item) ? (
+                  <a class="ilink" href="/hydrodermabrasion/">
+                    {item}
+                  </a>
+                ) : (
+                  item
+                )}
               </li>
             ))
           }

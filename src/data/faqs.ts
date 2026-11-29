@@ -71,6 +71,10 @@ export const faqs: Faq[] = [
     a: `Yes. The ${mens.name} is ${mens.price} and ${minutes(mens.slug)}, with extra attention to the beard and shaving areas. For breakouts and congestion there’s the ${clear.name}, at ${clear.price} and ${minutes(clear.slug)}.`,
   },
   {
+    q: 'Do you offer HydraFacial?',
+    a: 'I offer hydrodermabrasion with a Zemits machine. It’s the same kind of water-based treatment as a HydraFacial, from a different brand. It’s part of six facials on my menu.',
+  },
+  {
     q: 'Do you offer packages?',
     a: 'Yes. Signature Skin Refresh is three Signature Deep Cleanse Facials for $510, and Signature Skin Maintenance is six for $990. Package terms, expiration and cancellation rules are provided before purchase.',
   },

@@ -7,6 +7,9 @@ interface Props {
   openFirst?: boolean;
 }
 const { items, openFirst = true } = Astro.props;
+// An answer about hydrodermabrasion links to its page, everywhere except on that page itself.
+const onHydroPage = Astro.url.pathname.startsWith('/hydrodermabrasion');
+const linksToHydro = (f: Faq) => !onHydroPage && /hydroderm/i.test(f.q + f.a);
 ---
 
 <div class="faq" data-faq>
@@ -18,7 +21,15 @@ const { items, openFirst = true } = Astro.props;
           <span class="faq__icon" aria-hidden="true" />
         </summary>
         <div class="faq__a">
-          <p>{f.a}</p>
+          <p>
+            {f.a}
+            {linksToHydro(f) && (
+              <>
+                {' '}
+                <a href="/hydrodermabrasion/">More about hydrodermabrasion</a>
+              </>
+            )}
+          </p>
         </div>
       </details>
     ))
