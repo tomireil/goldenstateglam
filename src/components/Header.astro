@@ -4,6 +4,16 @@ import { bookUrl } from '../data/booking';
 const { path = '/' } = Astro.props;
 // On a service page, Book opens that service. Everywhere else it opens the booking service list.
 const bookHref = bookUrl(path.match(/^\/services\/([^/]+)\/$/)?.[1]);
+// The phone menu: every main page.
+const menuLinks = [
+  { label: 'Services & prices', href: '/services/' },
+  { label: 'Find your facial', href: '/which-facial/' },
+  { label: 'About Veronika', href: '/about/' },
+  { label: 'Journal', href: '/blog/' },
+  { label: 'FAQ', href: '/faq/' },
+  { label: 'Areas I serve', href: '/areas/' },
+  { label: 'Contact', href: '/contact/' },
+];
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 
@@ -23,12 +33,26 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <a class="btn site-header__book" href={bookHref}>Book</a>
     <details class="menu">
       <summary aria-label="Open menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14M3 13h14"></path></svg>
+        <svg class="menu__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="menu__bar menu__bar--a" d="M3 7h14"></path><path class="menu__bar menu__bar--b" d="M3 13h14"></path></svg>
       </summary>
-      <nav class="menu__panel" aria-label="Main, mobile">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
-      </nav>
+      <div class="menu__panel">
+        <nav class="menu__links" aria-label="Main, mobile">
+          {
+            menuLinks.map((n) => (
+              <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="menu__actions">
+          <a class="btn" href={bookHref}>Book now</a>
+          <a class="btn btn--outline" href={site.smsHref}>Text me</a>
+        </div>
+        <p class="menu__foot">
+          or call <a href={site.phoneHref}>{site.phoneDisplay}</a>
+        </p>
+      </div>
     </details>
   </div>
 </header>
@@ -44,5 +68,28 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
+  })();
+</script>
+
+<script is:inline>
+  // Phone menu: lock the page behind it while it's open, and close it on Escape or when a link is tapped.
+  (function () {
+    var menu = document.querySelector('details.menu');
+    if (!menu) return;
+    menu.addEventListener('toggle', function () {
+      var header = document.querySelector('[data-header]');
+      // The sheet starts where the header ends.
+      if (header) document.documentElement.style.setProperty('--header-h', header.getBoundingClientRect().bottom + 'px');
+      document.documentElement.classList.toggle('menu-open', menu.open);
+      menu.querySelector('summary').setAttribute('aria-label', menu.open ? 'Close menu' : 'Open menu');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') menu.open = false;
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.open = false;
+      });
+    });
   })();
 </script>

@@ -29,7 +29,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Facials', href: '/services/' },
+  { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'Journal', href: '/blog/' },

@@ -488,11 +488,9 @@ button {
   text-decoration: none;
 }
 
-.menu {
-  position: relative;
-}
-
 .menu summary {
+  position: relative;
+  z-index: 61;
   list-style: none;
   width: 44px;
   height: 44px;
@@ -502,41 +500,109 @@ button {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .menu summary::-webkit-details-marker {
   display: none;
 }
 
+/* the two bars cross into an X when the menu is open */
+.menu__bar {
+  transform-origin: 10px 10px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu[open] summary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.menu[open] .menu__bar--a {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu[open] .menu__bar--b {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* a full sheet under the header */
 .menu__panel {
-  position: absolute;
-  right: 0;
-  top: 54px;
-  z-index: 40;
-  min-width: 230px;
-  padding: 12px 22px 18px;
-  background: var(--cream);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
+  position: fixed;
+  inset: var(--header-h, 77px) 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px var(--gutter) max(22px, env(safe-area-inset-bottom));
+  background: var(--ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: menu-in 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__panel {
+    animation: none;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+.menu__links {
   display: flex;
   flex-direction: column;
 }
 
-.menu__panel a {
+.menu__links a {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  text-decoration: none;
-  font-family: var(--serif);
-  font-size: 24px;
+  min-height: 58px;
   border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.menu__panel a:last-child {
-  border-bottom: 0;
-  font-family: var(--sans);
+.menu__links a[aria-current='page'] {
+  font-style: italic;
+  color: #7a551d;
+}
+
+.menu__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.menu__actions .btn {
+  justify-content: center;
+  padding-inline: 12px;
+}
+
+.menu__foot {
+  text-align: center;
   font-size: 15px;
-  color: var(--text);
+  color: var(--text-strong);
+}
+
+.menu__foot a {
+  font-weight: 500;
+  color: var(--ink);
 }
 
 @media (min-width: 980px) {
