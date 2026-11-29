@@ -126,3 +126,4 @@ export const visitSteps = [
   { label: 'Treatment', text: 'Then a full facial built around what your skin needs that day.' },
   { label: 'Finish', text: 'We finish with hydration and SPF.' },
 ];
+// test
