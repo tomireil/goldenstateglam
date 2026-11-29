@@ -1,4 +1,6 @@
 ---
+// Questions and answers as native <details>, so they work with no script and every answer is in the HTML.
+// The script only adds the smooth open and close.
 import type { Faq } from '../data/faqs';
 interface Props {
   items: Faq[];
@@ -7,13 +9,62 @@ interface Props {
 const { items, openFirst = true } = Astro.props;
 ---
 
-<div class="faq">
+<div class="faq" data-faq>
   {
     items.map((f, i) => (
       <details open={openFirst && i === 0}>
-        <summary>{f.q}</summary>
-        <p>{f.a}</p>
+        <summary>
+          <span>{f.q}</span>
+          <span class="faq__icon" aria-hidden="true" />
+        </summary>
+        <div class="faq__a">
+          <p>{f.a}</p>
+        </div>
       </details>
     ))
   }
 </div>
+
+<script>
+  // Smooth open and close. The answer's height and opacity animate; <details> still holds the open state.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-faq] details').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector<HTMLElement>('.faq__a');
+    if (!summary || !answer) return;
+    let running: Animation | undefined;
+
+    const finish = (open: boolean) => {
+      item.open = open;
+      item.classList.remove('is-closing');
+      answer.style.height = '';
+      answer.style.overflow = '';
+      running = undefined;
+    };
+
+    summary.addEventListener('click', (event) => {
+      if (reduceMotion.matches) return; // let <details> toggle on its own
+      event.preventDefault();
+      const opening = !item.open || item.classList.contains('is-closing');
+      const from = running ? answer.offsetHeight : opening ? 0 : answer.offsetHeight;
+      running?.cancel();
+
+      item.open = true; // the answer has to be in the layout to measure and animate it
+      item.classList.toggle('is-closing', !opening);
+      answer.style.overflow = 'hidden';
+      const full = answer.scrollHeight;
+      const to = opening ? full : 0;
+
+      running = answer.animate(
+        { height: [`${from}px`, `${to}px`], opacity: opening ? [from ? 1 : 0, 1] : [1, 0] },
+        { duration: Math.min(520, 240 + full * 0.9), easing: EASE },
+      );
+      running.onfinish = () => finish(opening);
+      running.oncancel = () => {
+        answer.style.overflow = '';
+      };
+    });
+  });
+</script>
