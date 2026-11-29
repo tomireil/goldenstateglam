@@ -85,7 +85,12 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
         </ul>
         <p class="atrain__label atrain__label--next">I speak</p>
         <ul>
-          {languages.map((l) => <li>{l}</li>)}
+          {
+            languages.map((l) => {
+              const page = { Russian: '/ru/', Ukrainian: '/uk/' }[l];
+              return <li>{page ? <a href={page}>{l}</a> : l}</li>;
+            })
+          }
         </ul>
       </div>
     </div>
@@ -313,6 +318,14 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 
   .atrain__label--next {
     margin-top: 22px;
+  }
+
+  /* the Russian and Ukrainian pills open the page in that language */
+  .atrain li a {
+    color: var(--champagne);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
   }
 
   .atrain__label {

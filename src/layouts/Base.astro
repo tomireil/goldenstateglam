@@ -26,11 +26,14 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  /** Language of the page's text. English unless set. */
+  lang?: 'en' | 'ru' | 'uk';
   /** Extra facts to add to this page's BlogPosting block (what the post is about, its length). */
   postExtra?: object;
 }
 
-const { path, jsonLd = [], noindex = false, postExtra } = Astro.props;
+const { path, jsonLd = [], noindex = false, postExtra, lang = 'en' } = Astro.props;
+const locale = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA' }[lang];
 const entry = (seo as Record<string, any>)[path] ?? {};
 const title = Astro.props.title ?? entry.title ?? site.name;
 const description = Astro.props.description || entry.description || '';
@@ -151,7 +154,7 @@ const webPage = {
   url: canonical,
   name: title,
   description,
-  inLanguage: 'en-US',
+  inLanguage: lang === 'en' ? 'en-US' : lang,
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#business` },
   primaryImageOfPage: ogImage,
@@ -183,7 +186,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -200,7 +203,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

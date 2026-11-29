@@ -1,0 +1,474 @@
+---
+// One layout for the Russian and Ukrainian pages. All the words come in through `t`.
+// Prices, lengths, hours and the address are read from the same data as the rest of the site.
+import '@fontsource/cormorant-garamond/cyrillic-400.css';
+import '@fontsource/cormorant-garamond/cyrillic-400-italic.css';
+import '@fontsource/cormorant-garamond/cyrillic-500.css';
+import '@fontsource/jost/cyrillic-400.css';
+import '@fontsource/jost/cyrillic-500.css';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from './Arrow.astro';
+import FaqList from './FaqList.astro';
+import { images } from '../data/images';
+import { serviceBySlug, services } from '../data/facials';
+import { faqJsonLd, type Faq } from '../data/faqs';
+import { site } from '../data/site';
+
+export interface LangText {
+  title: string;
+  description: string;
+  crumb: string;
+  h1: string;
+  h1Accent: string;
+  lead: string;
+  stats: { big: string; small: string }[];
+  menuButton: string;
+  textButton: string;
+  startTitle: string;
+  startAccent: string;
+  minutes: string;
+  picks: { slug: string; tag: string; text: string }[];
+  allServices: string;
+  hydro: string;
+  hydroLink: string;
+  bookTitle: string;
+  bookAccent: string;
+  steps: { title: string; text: string }[];
+  visitTitle: string;
+  visitAccent: string;
+  facts: { label: string; text: string }[];
+  towns: string;
+  directions: string;
+  faqTitle: string;
+  faqAccent: string;
+  faqs: Faq[];
+  closing: string;
+  closingAccent: string;
+  note: string;
+  disclaimer: string;
+}
+
+interface Props {
+  lang: 'ru' | 'uk';
+  t: LangText;
+}
+const { lang, t } = Astro.props;
+const path = `/${lang}/`;
+const picks = t.picks.map((p) => ({ ...p, s: serviceBySlug(p.slug) }));
+const time = (s: string) => s.replace('min', t.minutes);
+
+const jsonLd = [
+  { ...faqJsonLd(t.faqs), inLanguage: lang },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: t.crumb, item: `${site.url}${path}` },
+    ],
+  },
+];
+---
+
+<Base path={path} title={t.title} description={t.description} jsonLd={jsonLd} lang={lang}>
+  <section class="lhero bg-sand">
+    <div class="wrap lhero__in">
+      <div class="lhero__text">
+        <h1 class="display h-page">{t.h1} <em>{t.h1Accent}</em></h1>
+        <p class="lhero__lead">{t.lead}</p>
+        <ul class="lstats">
+          {
+            t.stats.map((x) => (
+              <li>
+                <strong>{x.big}</strong>
+                <span>{x.small}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="actions">
+          <a class="btn" href="/services/">{t.menuButton}</a>
+          <a class="btn btn--outline" href={site.smsHref}>{t.textButton}</a>
+        </div>
+      </div>
+      <div class="lhero__photo">
+        <Image
+          src={images.studioCover.src}
+          alt={images.studioCover.alt}
+          widths={[480, 920]}
+          sizes="(min-width: 980px) 440px, 90vw"
+          loading="eager"
+          style="object-position: 78% 30%"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lband__in">
+    <h2 class="display h-sub">{t.startTitle} <em>{t.startAccent}</em></h2>
+    <div class="lpicks">
+      {
+        picks.map(({ s, tag, text }) => (
+          <a class="lpick" href={`/services/${s.slug}/`}>
+            <span class="lpick__photo">
+              <Image
+                src={images[s.image].src}
+                alt=""
+                quality={images[s.image].quality}
+                widths={[400, 800]}
+                sizes="(min-width: 980px) 360px, (min-width: 640px) 46vw, 92vw"
+                loading="lazy"
+                style={`object-position: ${s.focus}`}
+              />
+              <span class="lpick__tag">{tag}</span>
+            </span>
+            <span class="lpick__body">
+              <strong lang="en">{s.name}</strong>
+              <span class="lpick__meta">
+                {s.price} · {time(s.time)}
+              </span>
+              <span class="lpick__text">{text}</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="lhydro">
+      {t.hydro} <a href="/hydrodermabrasion/">{t.hydroLink}</a>
+    </p>
+    <a class="btn btn--outline lall" href="/services/">{t.allServices.replace('{n}', String(services.length))} <Arrow /></a>
+  </section>
+
+  <section class="lband lband--dark">
+    <div class="wrap lband__in">
+      <h2 class="display h-sub">{t.bookTitle} <em>{t.bookAccent}</em></h2>
+      <ol class="lsteps">
+        {
+          t.steps.map((x, i) => (
+            <li>
+              <span>{i + 1}</span>
+              <div>
+                <strong>{x.title}</strong>
+                <p>{x.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap lband__in">
+    <h2 class="display h-sub">{t.faqTitle} <em>{t.faqAccent}</em></h2>
+    <FaqList items={t.faqs} />
+  </section>
+
+  <section class="lband lband--sand">
+    <div class="wrap lband__in">
+      <h2 class="display h-sub">{t.visitTitle} <em>{t.visitAccent}</em></h2>
+      <dl class="lfacts">
+        {
+          t.facts.map((x) => (
+            <div>
+              <dt>{x.label}</dt>
+              <dd>{x.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="ltowns">
+        {t.towns} <a href="/areas/">{t.directions}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap lclose">
+    <div class="lclose__card">
+      <h2 class="display h-sub">{t.closing} <em>{t.closingAccent}</em></h2>
+      <div class="actions">
+        <a class="btn" href="/services/">{t.menuButton}</a>
+        <a class="btn btn--outline" href={site.smsHref}>{t.textButton}</a>
+      </div>
+    </div>
+    <p class="small muted">{t.note}</p>
+    <p class="small muted">{t.disclaimer}</p>
+  </section>
+</Base>
+
+<style>
+  .lhero {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  }
+
+  .lhero__in {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 22px clamp(32px, 6vw, 80px);
+    padding-block: clamp(20px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
+  }
+
+  .lhero__text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lhero__lead {
+    max-width: 46ch;
+    font-size: 18px;
+    color: var(--text-strong);
+  }
+
+  .lhero__photo {
+    flex: 0 1 440px;
+    margin-inline: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3.3;
+    border-radius: 28px;
+    overflow: hidden;
+  }
+
+  .lhero__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lstats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lstats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 12px 14px;
+    border-radius: 18px;
+    background: var(--ivory);
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+
+  .lstats strong {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: #7a551d;
+  }
+
+  .lband {
+    border-radius: clamp(28px, 4vw, 56px);
+  }
+
+  .lband__in {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-block: clamp(40px, 5.5vw, 76px);
+  }
+
+  .lband--dark {
+    background: var(--ink);
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .lband--dark h2 {
+    color: var(--ivory);
+  }
+
+  .lband--dark h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .lband--sand {
+    background: var(--sand);
+  }
+
+  /* service cards: photo on top, then name, price and one line */
+  .lpicks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 14px;
+  }
+
+  .lpick {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .lpick__photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .lpick__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .lpick:hover .lpick__photo :global(img) {
+    transform: scale(1.04);
+  }
+
+  .lpick__tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .lpick__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px 18px;
+  }
+
+  .lpick__body strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .lpick__meta {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: #7a551d;
+  }
+
+  .lpick__text {
+    margin-top: 4px;
+    font-size: 15.5px;
+    color: var(--text-strong);
+  }
+
+  .lhydro {
+    max-width: 62ch;
+    color: var(--text-strong);
+  }
+
+  .lall {
+    align-self: flex-start;
+  }
+
+  /* how to book: three numbered steps on the dark band */
+  .lsteps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .lsteps li {
+    display: flex;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .lsteps span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--champagne);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .lsteps strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 23px;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+
+  .lfacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  .lfacts div {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--ivory);
+  }
+
+  .lfacts dt {
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7a551d;
+  }
+
+  .lfacts dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .ltowns {
+    max-width: 62ch;
+    color: var(--text-strong);
+  }
+
+  .lclose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: clamp(36px, 5vw, 64px) var(--section);
+  }
+
+  .lclose__card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+    margin-bottom: 10px;
+    padding: clamp(24px, 4vw, 44px);
+    border-radius: 28px;
+    background: var(--sand);
+  }
+
+  @media (max-width: 560px) {
+    .lall {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+</style>

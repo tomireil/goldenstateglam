@@ -48,6 +48,8 @@ export function GET() {
     `- Parking: ${parking}`,
     `- Languages: Veronika speaks ${languages.slice(0, -1).join(', ')} and ${languages.at(-1)}.`,
     `- Payment: ${payment}`,
+    `- This summary in Russian: ${url('/ru/')}`,
+    `- This summary in Ukrainian: ${url('/uk/')}`,
     `- Cancellation: ${cancellation}`,
     `- Google reviews: ${site.rating} from ${site.reviewCount} reviews. ${site.reviewsUrl}`,
     `- One studio only, in Fair Oaks. Clients visit from Fair Oaks, ${cities.join(', ')}.`,
