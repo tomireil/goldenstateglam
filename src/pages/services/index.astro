@@ -593,6 +593,14 @@ const jsonLd = [
     }
   }
 
+  /* while a category is being switched, bands snap shut with no animation */
+  :global(.is-resetting) .svc,
+  :global(.is-resetting) .svc__body,
+  :global(.is-resetting) .svc__tab,
+  :global(.is-resetting) .svc__photo::after {
+    transition: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .svc,
     .svc__body,
@@ -734,6 +742,7 @@ const jsonLd = [
         );
       }
     };
+    let pending = 0;
     menu.dataset.js = '';
     items.forEach((item) => item.querySelector('[data-svc-tab]')?.addEventListener('click', () => open(item, true)));
     if (items[0]) open(items[0], false);
@@ -742,7 +751,18 @@ const jsonLd = [
       chip.addEventListener('click', () => {
         const goal = chip.dataset.goal;
         const first = items.find((item) => goal === 'all' || item.closest<HTMLElement>('[data-group]')?.dataset.group === goal);
-        if (first) open(first, false);
+        if (!first) return;
+        // Start with every band closed, with no animation, so the first one can be seen opening.
+        window.clearTimeout(pending);
+        menu.classList.add('is-resetting');
+        items.forEach((item) => {
+          item.classList.remove('is-open');
+          item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', 'false');
+        });
+        void menu.offsetHeight;
+        menu.classList.remove('is-resetting');
+        // A short beat after the list changes, then the same opening as a tap.
+        pending = window.setTimeout(() => open(first, false), 140);
       }),
     );
   });
