@@ -28,23 +28,8 @@ const jsonLd = [
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
   <section class="which-hero bg-sand">
     <div class="wrap which-hero__in">
-      <div class="which-hero__text stack">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span>/</span><a href="/services/">Facials</a><span>/</span><span>Which facial</span>
-        </nav>
-        <h1 class="display h-page">Which facial is right <em>for your skin?</em></h1>
-        <p class="lede">
-          Find what’s bothering your skin and see the facial I’d point you to, with its price and length. Still not
-          sure? <a href={site.smsHref}>Text me</a> and I’ll help you choose.
-        </p>
-      </div>
-      <div class="which-hero__photos" aria-hidden="true">
-        {
-          ['glassSkin', 'facialMask', 'sculptDrain'].map((k) => (
-            <Image src={images[k].src} alt="" widths={[240, 480]} sizes="(min-width: 900px) 200px, 30vw" loading="eager" />
-          ))
-        }
-      </div>
+      <h1 class="display h-page">Which facial is right <em>for your skin?</em></h1>
+      <p class="which-hero__sub">Find what’s bothering your skin and see the facial I’d pick.</p>
     </div>
   </section>
 
@@ -108,54 +93,14 @@ const jsonLd = [
 
   .which-hero__in {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 28px clamp(32px, 6vw, 88px);
-    padding-block: clamp(16px, 2.5vw, 32px) clamp(36px, 5vw, 64px);
+    flex-direction: column;
+    gap: 14px;
+    padding-block: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 48px);
   }
 
-  .which-hero__text {
-    flex: 1 1 420px;
-    min-width: 0;
-    gap: 18px;
-  }
-
-  .which-hero__photos {
-    flex: 1 1 380px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(10px, 1.4vw, 18px);
-    align-items: center;
-  }
-
-  .which-hero__photos :global(img) {
-    width: 100%;
-    aspect-ratio: 3 / 4.4;
-    object-fit: cover;
-    border-radius: 999px;
-  }
-
-  .which-hero__photos :global(img:nth-child(2)) {
-    margin-top: clamp(24px, 4vw, 56px);
-  }
-
-  .crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text);
-  }
-
-  .crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .crumbs span {
-    display: inline-flex;
-    align-items: center;
+  .which-hero__sub {
+    max-width: 52ch;
+    color: var(--text-strong);
   }
 
   .which {
@@ -295,22 +240,5 @@ const jsonLd = [
 
   .which__note {
     max-width: 60ch;
-  }
-
-  @media (max-width: 700px) {
-    .which-hero__photos {
-      order: -1;
-      flex-basis: 100%;
-      max-width: 340px;
-      margin-inline: auto;
-    }
-
-    .which-hero__photos :global(img) {
-      aspect-ratio: 3 / 3.6;
-    }
-
-    .which-hero__in {
-      padding-top: 20px;
-    }
   }
 </style>
