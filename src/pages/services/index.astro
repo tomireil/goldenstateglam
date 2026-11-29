@@ -737,5 +737,13 @@ const jsonLd = [
     menu.dataset.js = '';
     items.forEach((item) => item.querySelector('[data-svc-tab]')?.addEventListener('click', () => open(item, true)));
     if (items[0]) open(items[0], false);
+    // Picking a category opens the first service in it.
+    document.querySelectorAll<HTMLButtonElement>('[data-filter] [data-goal]').forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const goal = chip.dataset.goal;
+        const first = items.find((item) => goal === 'all' || item.closest<HTMLElement>('[data-group]')?.dataset.group === goal);
+        if (first) open(first, false);
+      }),
+    );
   });
 </script>

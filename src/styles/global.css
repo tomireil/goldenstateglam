@@ -316,6 +316,7 @@ button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
 }
 
 .actions {
@@ -432,9 +433,11 @@ button {
 }
 
 .site-nav a[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.14em;
+  color: #7a551d;
 }
 
 .site-header__cta {
@@ -931,7 +934,10 @@ html.menu-open {
   color: var(--ink);
 }
 
-/* Links in running text use the site's gold italic serif, the same accent the headings use. No underline. */
+/* Every text link uses the site's gold italic serif, the same accent the headings use. No underline. */
+.link,
+.menu__foot a,
+main :is(p, dd, small) a:not([class]),
 .prose a {
   /* a shade deeper than the site's bronze, so it stays readable on the tinted list cards too */
   color: #7a551d;
@@ -944,10 +950,15 @@ html.menu-open {
   transition: color 0.2s ease;
 }
 
+.link:hover,
+.menu__foot a:hover,
+main :is(p, dd, small) a:not([class]):hover,
 .prose a:hover {
   color: var(--ink);
 }
 
+.link:focus-visible,
+main :is(p, dd, small) a:not([class]):focus-visible,
 .prose a:focus-visible {
   outline: 2px solid var(--bronze);
   outline-offset: 2px;
@@ -970,4 +981,18 @@ html.menu-open {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* The same link style on the dark footer, in champagne. */
+.site-footer a:not([class]) {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.14em;
+  color: var(--champagne);
+  text-decoration: none;
+}
+
+.site-footer a:not([class]):hover {
+  color: #fff;
 }
