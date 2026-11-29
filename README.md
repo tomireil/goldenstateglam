@@ -64,5 +64,6 @@ The post page, the journal list, the sitemap and the post's structured data are 
 ## Journal post extras
 
 - Add `image: <key>` to a post's frontmatter to give it its own preview image when shared. Keys are in `src/data/images.ts`. Without it, the post uses the site-wide image.
+- `service:` (optional) is the slug of the service the post's booking strip and card should feature, for example `service: back-reset`. Without it the post features the service it links to most, or the New Client Signature Facial if it links to none.
 - A post that links to a service page (`/services/<slug>/`) is listed on that service page automatically, under "From the journal".
 - The sitemap takes each post's date from `updatedDate` (or `pubDate`). Menu pages use the "Last synced with GlossGenius" date in `src/data/facials.ts`.

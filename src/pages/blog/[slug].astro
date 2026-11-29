@@ -4,7 +4,8 @@ import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { formatDate, posts } from '../../data/posts';
 import { site } from '../../data/site';
-import { bookingMenuUrl } from '../../data/booking';
+import { bookUrl } from '../../data/booking';
+import { serviceBySlug } from '../../data/facials';
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -13,6 +14,8 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = post;
 const path = `/blog/${post.slug}/`;
+// The facial this post features, for the booking strip and card.
+const svc = serviceBySlug(post.service);
 const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 // Posts imported from the old site carry their original structured data in seo.json.
@@ -47,7 +50,7 @@ const jsonLd = known
     ];
 
 // Preview image for sharing and search: the post's own photo, cropped to 1200x630.
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { images } from '../../data/images';
 const photo = post.image ? images[post.image] : undefined;
 const og = photo ? await getImage({ src: photo.src, width: 1200, height: 630, format: 'jpg', quality: 82 }) : undefined;
@@ -78,14 +81,55 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
       </p>
     </header>
 
+    <a class="bookstrip" href={bookUrl(svc.slug)}>
+      <span class="bookstrip__text">
+        <strong>{svc.name}</strong>
+        <span>
+          {svc.price} · {svc.time}
+        </span>
+      </span>
+      <span class="bookstrip__go">
+        Book <Arrow />
+      </span>
+    </a>
+
     <div class="prose">
       <Content />
     </div>
 
-    <div class="actions">
-      <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-      <a class="btn btn--outline" href="/services/">Facial menu</a>
-    </div>
+    <aside class="bookcard" aria-label="Book this facial">
+      <a class="bookcard__photo" href={`/services/${svc.slug}/`} tabindex="-1">
+        <Image
+          src={images[svc.image].src}
+          alt={images[svc.image].alt}
+          quality={images[svc.image].quality}
+          widths={[420, 800]}
+          sizes="(min-width: 740px) 300px, 100vw"
+          style={`object-position: ${svc.focus}`}
+        />
+      </a>
+      <div class="bookcard__body">
+        <p class="eyebrow">Book this facial</p>
+        <div class="bookcard__head">
+          <h2>
+            <a href={`/services/${svc.slug}/`}>{svc.name}</a>
+          </h2>
+          <span class="bookcard__price">{svc.price}</span>
+        </div>
+        <p class="bookcard__meta">
+          {svc.time}
+          {svc.deposit && ` · ${svc.deposit}`}
+        </p>
+        <p class="bookcard__lead">{svc.lead}</p>
+        <div class="actions">
+          <a class="btn" href={bookUrl(svc.slug)}>Book now <Arrow /></a>
+          <a class="btn btn--outline" href={`/services/${svc.slug}/`}>Details</a>
+        </div>
+        <p class="small bookcard__more">
+          Not the right one? <a href="/services/">See the full menu</a>.
+        </p>
+      </div>
+    </aside>
   </article>
 
   <section class="bg-sand">
@@ -104,10 +148,159 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     </div>
   </section>
   <div style="height: var(--section)"></div>
-  <CtaBand />
+  <CtaBand service={svc.slug} />
 </Base>
 
 <style>
+  /* a slim strip under the title: the facial this post is about, one tap from its calendar */
+  .bookstrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 12px 22px;
+    border-radius: 999px;
+    background: var(--sand);
+    color: var(--ink);
+    text-decoration: none;
+    margin-top: -8px;
+  }
+
+  .bookstrip__text {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    font-size: 15px;
+    color: var(--text-strong);
+  }
+
+  .bookstrip__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .bookstrip__go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* the card at the end of the post */
+  .bookcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .bookcard__photo {
+    position: relative;
+    display: block;
+    min-height: 220px;
+  }
+
+  .bookcard__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bookcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .bookcard .eyebrow {
+    color: var(--champagne);
+  }
+
+  .bookcard__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bookcard__head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.1;
+  }
+
+  .bookcard__head h2 a {
+    color: var(--ivory);
+    text-decoration: none;
+  }
+
+  .bookcard__price {
+    flex: none;
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1;
+    color: var(--champagne);
+  }
+
+  .bookcard__meta {
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .bookcard__lead {
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .bookcard .actions {
+    margin-top: 8px;
+  }
+
+  .bookcard .btn {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: var(--ink);
+  }
+
+  .bookcard .btn--outline {
+    background: transparent;
+    border-color: rgb(255 255 255 / 0.5);
+    color: var(--ivory);
+  }
+
+  .bookcard__more {
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .bookcard__more a {
+    color: var(--ivory);
+  }
+
+  @media (min-width: 740px) {
+    .bookcard {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+  }
+
   .article {
     display: flex;
     flex-direction: column;

@@ -3,6 +3,7 @@ title: "What to Do Before and After a Facial"
 description: "How to prepare for a facial or peel at Golden State Glam in Fair Oaks, and what to do afterward: retinol, shaving, makeup, workouts, sun and what's normal."
 pubDate: 2026-11-28
 updatedDate: 2026-11-28
+service: new-client-signature
 image: newClient
 ---
 
