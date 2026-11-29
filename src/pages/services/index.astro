@@ -44,7 +44,7 @@ const filters = [
     </div>
   </section>
 
-  <section class="wrap page-top stack" style="gap: clamp(36px, 5vw, 56px)">
+  <section class="wrap page-top stack" data-menu style="gap: clamp(36px, 5vw, 56px)">
     {
       groups.map((g) => (
         <section class="group" id={g.id} data-group={g.id}>
@@ -54,7 +54,10 @@ const filters = [
           {g.note && <p class="group__note muted">{g.note}</p>}
           <div class="cards">
             {g.items.map((s) => (
-              <article class="svc">
+              <article class="svc" data-svc>
+                <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${s.slug}`}>
+                  <span class="sr-only">Show {s.name}</span>
+                </button>
                 <a class="svc__photo" href={`/services/${s.slug}/`} tabindex="-1">
                   <Image
                     src={images[s.image].src}
@@ -65,7 +68,7 @@ const filters = [
                     style={`object-position: ${s.focus}`}
                   />
                 </a>
-                <div class="svc__body">
+                <div class="svc__body" id={`svc-${s.slug}`}>
                   <div class="svc__head">
                     <h3>
                       <a href={`/services/${s.slug}/`}>{s.name}</a>
@@ -100,7 +103,10 @@ const filters = [
       <div class="cards">
         {
           packages.map((p) => (
-            <article class="svc" id={p.id}>
+            <article class="svc" id={p.id} data-svc>
+              <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${p.id}`}>
+                <span class="sr-only">Show {p.name}</span>
+              </button>
               <div class="svc__photo">
                 <Image
                   src={images[p.image].src}
@@ -110,7 +116,7 @@ const filters = [
                   sizes="(min-width: 1100px) 400px, (min-width: 740px) 50vw, 100vw"
                 />
               </div>
-              <div class="svc__body">
+              <div class="svc__body" id={`svc-${p.id}`}>
                 <div class="svc__head">
                   <h3>
                     <a href={bookUrl(p.id)}>{p.name}</a>
@@ -358,23 +364,18 @@ const filters = [
     font-size: 15px;
   }
 
+  .svc__tab {
+    display: none;
+  }
+
+  /* phones: photo bands, like the facial picker on the homepage. Tap one to open it in place. */
   @media (max-width: 739.98px) {
-    .svc {
-      position: relative;
-    }
-
-    .svc__head h3 a::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
-
-    /* photo bands, like the facial picker on the homepage. The whole band opens the service's page. */
     .cards {
       gap: 10px;
     }
 
     .svc {
+      position: relative;
       display: block;
       height: 96px;
       border: 0;
@@ -392,6 +393,7 @@ const filters = [
       position: absolute;
       inset: 0;
       background: linear-gradient(90deg, rgb(27 16 14 / 0.82) 0%, rgb(27 16 14 / 0.5) 60%, rgb(27 16 14 / 0.6) 100%);
+      transition: opacity 0.3s ease;
     }
 
     .svc__body {
@@ -405,16 +407,13 @@ const filters = [
 
     .svc__head h3 a {
       pointer-events: auto;
+      color: #fff;
     }
 
     .svc__head h3,
     .svc__price {
       color: #fff;
       font-size: 24px;
-    }
-
-    .svc__head h3 a {
-      color: #fff;
     }
 
     .svc__time {
@@ -427,6 +426,101 @@ const filters = [
       display: none;
     }
 
+    /* Without the script, the whole band is a link to the service's page. */
+    [data-menu]:not([data-js]) .svc__head h3 a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    /* With the script, the band is a button that opens it. */
+    [data-js] .svc__tab {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* open */
+    [data-js] .svc.is-open {
+      height: auto;
+      padding-top: 190px;
+    }
+
+    [data-js] .svc.is-open .svc__tab {
+      inset: 0 0 auto;
+      height: 150px;
+    }
+
+    [data-js] .svc.is-open .svc__photo::after {
+      opacity: 0;
+    }
+
+    [data-js] .svc.is-open .svc__body {
+      z-index: 1;
+      height: auto;
+      margin: -44px 12px 12px;
+      padding: 20px 20px 22px;
+      gap: 10px;
+      border-radius: 18px;
+      background: var(--cream);
+      pointer-events: auto;
+      animation: svc-in 0.3s ease;
+    }
+
+    [data-js] .svc.is-open .svc__head h3,
+    [data-js] .svc.is-open .svc__head h3 a {
+      color: var(--ink);
+    }
+
+    [data-js] .svc.is-open .svc__head h3 {
+      font-size: 26px;
+    }
+
+    [data-js] .svc.is-open .svc__price {
+      color: var(--bronze);
+      font-size: 26px;
+    }
+
+    [data-js] .svc.is-open .svc__time {
+      color: var(--muted);
+    }
+
+    [data-js] .svc.is-open .svc__dep {
+      display: inline;
+    }
+
+    [data-js] .svc.is-open .svc__desc {
+      display: block;
+      overflow: visible;
+      font-size: 16px;
+    }
+
+    [data-js] .svc.is-open .svc__value {
+      display: block;
+    }
+
+    [data-js] .svc.is-open .actions {
+      display: flex;
+      margin-top: 6px;
+    }
+
+    [data-js] .svc.is-open .actions .btn {
+      min-height: 46px;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+  }
+
+  @keyframes svc-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 
   /* tablets and desktop: photo cards */
@@ -539,5 +633,24 @@ const filters = [
         groups.forEach((g) => g.classList.toggle('is-dim', goal !== 'all' && g.dataset.group !== goal));
       }),
     );
+  });
+
+  // Phones: tap a band to open it in place, one at a time. Without this, each band links to its service page.
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
+    const items = Array.from(menu.querySelectorAll<HTMLElement>('[data-svc]'));
+    const set = (item: HTMLElement, open: boolean) => {
+      item.classList.toggle('is-open', open);
+      item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', String(open));
+    };
+    menu.dataset.js = '';
+    items.forEach((item) =>
+      item.querySelector('[data-svc-tab]')?.addEventListener('click', () => {
+        const open = !item.classList.contains('is-open');
+        items.forEach((other) => set(other, false));
+        set(item, open);
+        if (open) requestAnimationFrame(() => item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      }),
+    );
+    if (items[0]) set(items[0], true);
   });
 </script>
