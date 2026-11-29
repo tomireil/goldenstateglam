@@ -827,7 +827,8 @@ button {
 
 /* Links in running text use the site's gold italic serif, the same accent the headings use. No underline. */
 .prose a {
-  color: var(--bronze);
+  /* a shade deeper than the site's bronze, so it stays readable on the tinted list cards too */
+  color: #7a551d;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
