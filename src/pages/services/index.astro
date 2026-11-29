@@ -56,7 +56,9 @@ const filters = [
             {g.items.map((s) => (
               <article class="svc" data-svc>
                 <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${s.slug}`}>
-                  <span class="sr-only">Show {s.name}</span>
+                  <span class="svc__tab-name">{s.name}</span>
+                  <span class="svc__tab-price">{s.price}</span>
+                  <span class="svc__tab-time">{s.time}</span>
                 </button>
                 <a class="svc__photo" href={`/services/${s.slug}/`} tabindex="-1">
                   <Image
@@ -105,7 +107,9 @@ const filters = [
           packages.map((p) => (
             <article class="svc" id={p.id} data-svc>
               <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${p.id}`}>
-                <span class="sr-only">Show {p.name}</span>
+                <span class="svc__tab-name">{p.name}</span>
+                <span class="svc__tab-price">{p.price}</span>
+                <span class="svc__tab-time">{p.sessions}</span>
               </button>
               <div class="svc__photo">
                 <Image
@@ -368,7 +372,7 @@ const filters = [
     display: none;
   }
 
-  /* phones: photo bands, like the facial picker on the homepage. Tap one to open it in place. */
+  /* phones: photo bands that open in place. Same sizes and timing as the facial picker on the homepage. */
   @media (max-width: 739.98px) {
     .cards {
       gap: 10px;
@@ -381,6 +385,12 @@ const filters = [
       border: 0;
       border-radius: 20px;
       background: var(--ink);
+      transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      scroll-margin: 16px 0 24px;
+    }
+
+    .svc.is-open {
+      height: min(540px, max(430px, calc(100svh - 200px)));
     }
 
     .svc__photo {
@@ -388,138 +398,127 @@ const filters = [
       inset: 0;
     }
 
+    .svc:hover .svc__photo :global(img) {
+      transform: none;
+    }
+
     .svc__photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgb(27 16 14 / 0.82) 0%, rgb(27 16 14 / 0.5) 60%, rgb(27 16 14 / 0.6) 100%);
+      background: rgba(43, 26, 23, 0.58);
+      transition: opacity 0.4s ease;
+    }
+
+    .svc.is-open .svc__photo::after {
+      opacity: 0;
+    }
+
+    /* the band's label: name, price and length */
+    .svc__tab {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 1;
+      width: 100%;
+      height: 96px;
+      padding: 0 22px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      gap: 4px 14px;
+      text-align: left;
+      cursor: pointer;
       transition: opacity 0.3s ease;
     }
 
-    .svc__body {
-      position: relative;
-      height: 100%;
-      justify-content: center;
-      padding: 0 22px;
-      gap: 4px;
+    .svc.is-open .svc__tab {
+      opacity: 0;
       pointer-events: none;
     }
 
-    .svc__head h3 a {
-      pointer-events: auto;
-      color: #fff;
+    .svc__tab-name,
+    .svc__tab-price {
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .svc__tab-time {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgb(255 255 255 / 0.85);
+    }
+
+    /* the card that fades in once the band has opened */
+    .svc__body {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 1;
+      padding: 22px;
+      gap: 10px;
+      border-radius: 18px;
+      background: var(--cream);
+      box-shadow: 0 24px 50px -24px rgba(43, 26, 23, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
+    }
+
+    .svc.is-open .svc__body {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.35s ease 0.3s,
+        visibility 0s linear 0s;
     }
 
     .svc__head h3,
     .svc__price {
-      color: #fff;
-      font-size: 24px;
-    }
-
-    .svc__time {
-      color: rgb(255 255 255 / 0.85);
-    }
-
-    .svc__desc,
-    .svc .actions,
-    .svc__value {
-      display: none;
-    }
-
-    /* Without the script, the whole band is a link to the service's page. */
-    [data-menu]:not([data-js]) .svc__head h3 a::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
-
-    /* With the script, the band is a button that opens it. */
-    [data-js] .svc__tab {
-      display: block;
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      width: 100%;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-
-    /* open */
-    [data-js] .svc.is-open {
-      height: auto;
-      padding-top: 190px;
-    }
-
-    [data-js] .svc.is-open .svc__tab {
-      inset: 0 0 auto;
-      height: 150px;
-    }
-
-    [data-js] .svc.is-open .svc__photo::after {
-      opacity: 0;
-    }
-
-    [data-js] .svc.is-open .svc__body {
-      z-index: 1;
-      height: auto;
-      margin: -44px 12px 12px;
-      padding: 20px 20px 22px;
-      gap: 10px;
-      border-radius: 18px;
-      background: var(--cream);
-      pointer-events: auto;
-      animation: svc-in 0.3s ease;
-    }
-
-    [data-js] .svc.is-open .svc__head h3,
-    [data-js] .svc.is-open .svc__head h3 a {
-      color: var(--ink);
-    }
-
-    [data-js] .svc.is-open .svc__head h3 {
       font-size: 26px;
     }
 
-    [data-js] .svc.is-open .svc__price {
-      color: var(--bronze);
-      font-size: 26px;
-    }
-
-    [data-js] .svc.is-open .svc__time {
-      color: var(--muted);
-    }
-
-    [data-js] .svc.is-open .svc__dep {
+    .svc__dep {
       display: inline;
     }
 
-    [data-js] .svc.is-open .svc__desc {
+    .svc__desc {
       display: block;
       overflow: visible;
       font-size: 16px;
     }
 
-    [data-js] .svc.is-open .svc__value {
-      display: block;
-    }
-
-    [data-js] .svc.is-open .actions {
-      display: flex;
+    .svc .actions {
       margin-top: 6px;
     }
 
-    [data-js] .svc.is-open .actions .btn {
+    .svc .actions .btn {
       min-height: 46px;
       padding: 0 22px;
       font-size: 15px;
     }
+
+    /* Without the script nothing opens, so the band is a plain link to the service's page. */
+    [data-menu]:not([data-js]) .svc__tab {
+      pointer-events: none;
+    }
   }
 
-  @keyframes svc-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
+  @media (prefers-reduced-motion: reduce) {
+    .svc,
+    .svc__body,
+    .svc__tab,
+    .svc__photo::after {
+      transition: none !important;
     }
   }
 
@@ -635,22 +634,28 @@ const filters = [
     );
   });
 
-  // Phones: tap a band to open it in place, one at a time. Without this, each band links to its service page.
+  // Phones: tap a band to open it in place, one at a time, the same way the homepage picker does.
+  // Without this, each band links to its service page.
   document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
     const items = Array.from(menu.querySelectorAll<HTMLElement>('[data-svc]'));
-    const set = (item: HTMLElement, open: boolean) => {
-      item.classList.toggle('is-open', open);
-      item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', String(open));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const open = (target: HTMLElement, scroll: boolean) => {
+      const already = target.classList.contains('is-open');
+      items.forEach((item) => {
+        const on = item === target;
+        item.classList.toggle('is-open', on);
+        item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', String(on));
+      });
+      // The band may shift as the one above it closes, so bring it back into view once it has opened.
+      if (scroll && !already) {
+        window.setTimeout(
+          () => target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' }),
+          600,
+        );
+      }
     };
     menu.dataset.js = '';
-    items.forEach((item) =>
-      item.querySelector('[data-svc-tab]')?.addEventListener('click', () => {
-        const open = !item.classList.contains('is-open');
-        items.forEach((other) => set(other, false));
-        set(item, open);
-        if (open) requestAnimationFrame(() => item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
-      }),
-    );
-    if (items[0]) set(items[0], true);
+    items.forEach((item) => item.querySelector('[data-svc-tab]')?.addEventListener('click', () => open(item, true)));
+    if (items[0]) open(items[0], false);
   });
 </script>
