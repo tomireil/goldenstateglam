@@ -1,6 +1,6 @@
 // Pages for the towns most clients come from. One studio, in Fair Oaks; these pages say how to get to it.
 // Drive times are typical, town centre to the studio, and rounded. Routes are the main roads people use.
-// Veronika should confirm both. Nothing here claims a location in any town but Fair Oaks.
+// Nothing here claims a location in any town but Fair Oaks.
 
 export interface Area {
   slug: string;
