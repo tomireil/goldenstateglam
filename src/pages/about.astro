@@ -4,141 +4,509 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { images } from '../data/images';
-import { alsoKnownAs, experience, hours, site, training, visitFrom } from '../data/site';
+import { services } from '../data/facials';
+import { alsoKnownAs, experience, hours, reviews, site, visitFrom } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
+
+const stats = [
+  { big: '15+', small: 'years as an esthetician' },
+  { big: site.rating, small: `on Google, ${site.reviewCount} reviews` },
+  { big: '1', small: 'esthetician, every visit' },
+];
+const trained = ['Italy', 'France', 'Ukraine', 'Dubai', 'United States'];
+const start = [
+  { slug: 'new-client-signature', why: 'First visit' },
+  { slug: 'signature-deep-cleanse', why: 'A thorough cleanse' },
+  { slug: 'korean-glass-skin', why: 'Hydration' },
+].map((x) => ({ ...x, s: services.find((s) => s.slug === x.slug)! }));
+// Reviews that talk about Veronika herself.
+const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) => reviews.find((r) => r.name === n)!);
 ---
 
 <Base path="/about/">
-  <section class="wrap about split">
-    <div class="about__photo framed arch">
-      <Image
-        src={images.studioCover.src}
-        alt={images.studioCover.alt}
-        widths={[480, 920]}
-        sizes="(min-width: 980px) 460px, 90vw"
-        loading="eager"
-        style="object-position: 78% 50%"
-      />
-    </div>
-    <div class="stack" style="gap: 24px">
-      <p class="eyebrow eyebrow--rule">About</p>
-      <h1 class="display h-page">A facial and skincare studio in <em>Fair Oaks</em></h1>
-      <p class="pull">You don’t need to know the treatment name before you ask me about it.</p>
-      <p class="lede">
-        I’m Veronika Reil, licensed esthetician and owner of Golden State Glam. {alsoKnownAs} {experience} {training}
-      </p>
-      <p class="lede">
-        Maybe this would be your first facial. Or maybe you’ve had one before and want something different this time.
-      </p>
-      <p class="lede">
-        New here? Start with the <a href="/services/new-client-signature/">New Client Signature Facial</a>. Want a
-        thorough cleanse? My <a href="/services/signature-deep-cleanse/">Signature Deep Cleanse Facial</a> combines
-        exfoliation and hydration. Is moisture what matters most? The{' '}
-        <a href="/services/korean-glass-skin/">Korean Glass Skin Facial</a> is the hydration visit. Each one is on the
-        menu for a reason.
-      </p>
-      <p class="lede">
-        Weighing the trip? Ask me about a facial before you choose a time. Bring the question you’re still thinking
-        about and we’ll begin there.
-      </p>
-      <div class="actions">
-        <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-        <a class="btn btn--outline" href="/services/">See the facials</a>
+  <section class="ahero bg-sand">
+    <div class="wrap ahero__in">
+      <div class="ahero__text">
+        <h1 class="display h-page">Veronika Reil, <em>licensed esthetician</em></h1>
+        <p class="ahero__lead">
+          I own Golden State Glam, a facial and skincare studio in Fair Oaks. {alsoKnownAs}
+        </p>
+        <ul class="astats">
+          {
+            stats.map((x) => (
+              <li>
+                <strong>{x.big}</strong>
+                <span>{x.small}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="actions">
+          <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
+          <a class="btn btn--outline" href={site.smsHref}>Text me</a>
+        </div>
+      </div>
+      <div class="ahero__photo">
+        <Image
+          src={images.studioCover.src}
+          alt={images.studioCover.alt}
+          widths={[480, 920]}
+          sizes="(min-width: 980px) 440px, 90vw"
+          loading="eager"
+          style="object-position: 78% 30%"
+        />
       </div>
     </div>
   </section>
 
-  <section class="bg-sand">
-    <div class="wrap section split" style="align-items: flex-start">
-      <div class="stack" style="gap: 18px">
-        <h2 class="display h-section">One studio, <em>four days a week</em></h2>
-        <p style="color: var(--text-strong); max-width: 460px">
-          Every visit happens at my studio at {site.fullAddress}. {visitFrom} Current appointment times are on my
-          booking site.
-        </p>
-        <p class="actions">
-          <a class="link" href={site.reviewsUrl}>Read my Google reviews</a>
-          <a class="link" href={site.instagramUrl}>Instagram</a>
-          <a class="link" href="/contact/">Contact and map</a>
-        </p>
-      </div>
-      <dl class="hours card">
-        <div class="hours__who">
-          <dt>Owner</dt>
-          <dd>{site.owner}, {site.ownerTitle.toLowerCase()}</dd>
-        </div>
-        <div class="hours__who">
-          <dt>Also known as</dt>
-          <dd>Nicole, Nikol</dd>
-        </div>
-        <div class="hours__who">
-          <dt>Experience</dt>
-          <dd>15+ years, Europe and USA</dd>
-        </div>
-        <div class="hours__who">
-          <dt>Training</dt>
-          <dd>Italy, France, Ukraine, Dubai, USA</dd>
-        </div>
-        {
-          hours.map((h) => (
-            <div class:list={{ 'is-closed': h.time === 'Closed' }}>
-              <dt>{h.day}</dt>
-              <dd>{h.time}</dd>
-            </div>
-          ))
-        }
-      </dl>
+  <section class="wrap astory">
+    <p class="astory__quote">
+      <span aria-hidden="true">“</span>You don’t need to know the treatment name before you ask me about it.
+    </p>
+    <div class="astory__text">
+      <p>Maybe this would be your first facial. Or maybe you’ve had one before and want something different this time.</p>
+      <p>
+        Ask me about a facial before you choose a time. Bring the question you’re still thinking about and we’ll begin
+        there.
+      </p>
     </div>
   </section>
-  <div style="height: var(--section)"></div>
+
+  <section class="aband aband--dark">
+    <div class="wrap aband__in atrain">
+      <div class="atrain__text">
+        <h2 class="display h-sub">15+ years, <em>two continents</em></h2>
+        <p>{experience}</p>
+      </div>
+      <div class="atrain__where">
+        <p class="atrain__label">Where I trained</p>
+        <ul>
+          {trained.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap aband__in astart">
+    <h2 class="display h-sub">Where to <em>start</em></h2>
+    <div class="astart__row">
+      {
+        start.map(({ s, why }) => (
+          <a class="atile" href={`/services/${s.slug}/`}>
+            <Image
+              src={images[s.image].src}
+              alt=""
+              quality={images[s.image].quality}
+              widths={[400, 800]}
+              sizes="(min-width: 980px) 380px, 70vw"
+              loading="lazy"
+              style={`object-position: ${s.focus}`}
+            />
+            <span class="atile__why">{why}</span>
+            <span class="atile__text">
+              <strong>{s.name}</strong>
+              <span>
+                {s.price} · {s.time}
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <a class="btn btn--outline astart__all" href="/services/">See all {services.length} services <Arrow /></a>
+  </section>
+
+  <section class="aband aband--sand">
+    <div class="wrap aband__in">
+      <h2 class="display h-sub">What clients <em>say about me</em></h2>
+      <div class="asaid">
+        {
+          said.map((r) => (
+            <figure>
+              <span class="asaid__stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>{r.text}</blockquote>
+              <figcaption>{r.name}, on Google</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p><a class="link" href={site.reviewsUrl}>Read all {site.reviewCount} reviews on Google</a></p>
+    </div>
+  </section>
+
+  <section class="wrap aband__in astudio">
+    <div class="astudio__text">
+      <h2 class="display h-sub">One studio, <em>four days a week</em></h2>
+      <p>Every visit happens at my studio at {site.fullAddress}. {visitFrom}</p>
+      <p class="actions">
+        <a class="link" href="/contact/">Contact and map</a>
+        <a class="link" href="/areas/">Drive times</a>
+        <a class="link" href={site.instagramUrl}>Instagram</a>
+      </p>
+    </div>
+    <dl class="ahours">
+      {
+        hours.map((h) => (
+          <div class:list={{ 'is-closed': h.time === 'Closed' }}>
+            <dt>{h.day}</dt>
+            <dd>{h.time}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
   <CtaBand />
 </Base>
 
 <style>
-  .about {
-    align-items: flex-start;
-    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  .ahero,
+  .aband {
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
   }
 
-  .about__photo {
-    flex: 0 1 460px;
-    height: clamp(420px, 52vw, 620px);
+  .aband {
+    border-radius: clamp(28px, 4vw, 56px);
+  }
+
+  .ahero__in {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 22px clamp(32px, 6vw, 80px);
+    padding-block: clamp(20px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
+  }
+
+  .ahero__text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ahero__lead {
+    max-width: 44ch;
+    font-size: 18px;
+    color: var(--text-strong);
+  }
+
+  .ahero__photo {
+    flex: 0 1 440px;
     margin-inline: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3.3;
+    border-radius: 28px;
+    overflow: hidden;
   }
 
-  .hours {
-    max-width: 520px;
+  .ahero__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .astats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .astats li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 12px 14px;
+    border-radius: 18px;
+    background: var(--ivory);
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--text-strong);
+  }
+
+  .astats strong {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: #7a551d;
+  }
+
+  .aband__in {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-block: clamp(40px, 5.5vw, 76px);
+  }
+
+  .astory {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px clamp(32px, 6vw, 80px);
+    padding-block: clamp(36px, 5vw, 68px);
+  }
+
+  .astory__quote {
+    flex: 1 1 380px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  .astory__quote span {
+    display: block;
+    height: 0.5em;
+    font-size: 2em;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .astory__text {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 18px;
+    color: var(--text-strong);
+  }
+
+  .aband--dark {
+    background: var(--ink);
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  .aband--dark h2 {
+    color: var(--ivory);
+  }
+
+  .aband--dark h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .aband--sand {
+    background: var(--sand);
+  }
+
+  .atrain {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px clamp(32px, 6vw, 88px);
+  }
+
+  .atrain__text {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .atrain__where {
+    flex: 1 1 320px;
+  }
+
+  .atrain__label {
+    margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--champagne);
+  }
+
+  .atrain ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .atrain li {
+    padding: 9px 18px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--ivory);
+  }
+
+  .astart__row {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter, 20px) * -1);
+    padding-inline: var(--gutter, 20px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .astart__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atile {
+    position: relative;
+    flex: 0 0 68%;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+
+  .atile :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .atile:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .atile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(27 16 14 / 0.88) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
+  }
+
+  .atile__why {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 1;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--champagne);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .atile__text {
+    position: absolute;
+    inset: auto 20px 18px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  .atile__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  .astart__all {
+    align-self: flex-start;
+  }
+
+  .asaid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .asaid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     margin: 0;
-    padding: 22px 34px 26px;
-    box-shadow: none;
+    padding: 22px 22px 20px;
+    border-radius: 22px;
+    background: var(--ivory);
   }
 
-  .hours div {
+  .asaid__stars {
+    letter-spacing: 3px;
+    color: #7a551d;
+  }
+
+  .asaid blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .asaid figcaption {
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+
+  .astudio {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px clamp(32px, 6vw, 88px);
+  }
+
+  .astudio__text {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text-strong);
+  }
+
+  .ahours {
+    flex: 1 1 320px;
+    margin: 0;
+    padding: 8px 22px;
+    border-radius: 22px;
+    background: var(--sand);
+  }
+
+  .ahours div {
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    padding-block: 12px;
+    padding-block: 11px;
     border-bottom: 1px solid var(--line);
   }
 
-  .hours div:last-child {
+  .ahours div:last-child {
     border-bottom: 0;
   }
 
-  .hours dd {
+  .ahours dd {
     margin: 0;
     text-align: right;
   }
 
-  .hours .is-closed {
-    color: var(--muted);
+  .ahours .is-closed {
+    color: var(--text);
   }
 
-  .hours__who dt {
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    align-self: center;
+  @media (max-width: 560px) {
+    .astart__all {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .astart__row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+
+    .atile {
+      aspect-ratio: 4 / 3.4;
+    }
   }
 </style>
