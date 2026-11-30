@@ -222,8 +222,11 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#faf5ef" />
+    <!-- The site icon. Google's results want a square image; the two PNGs are there for that. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-language summary of Golden State Glam" />
     <link rel="sitemap" href="/sitemap-index.xml" />
