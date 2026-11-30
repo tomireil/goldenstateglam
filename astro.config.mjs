@@ -1,6 +1,8 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 // Real "last changed" dates for the sitemap, so search engines can tell what is new.
 // Journal posts use their own dates. The menu pages use the date the menu was last matched to GlossGenius.
@@ -25,10 +27,35 @@ Object.assign(lastmod, {
 const menuSynced = read('./src/data/facials.ts').match(/Last synced with GlossGenius: (\d{4}-\d{2}-\d{2})/)?.[1];
 
 // Static site, deployed to Cloudflare Pages. Build output: dist/
+// The booking site is a separate website that Google also indexes. This site is the one that should rank,
+// so every link from here to the booking site is marked nofollow once the pages are built.
+// It's done in one place, here, so a new Book button can't be missed.
+const bookingLinksNofollow = {
+  name: 'booking-links-nofollow',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const walk = (folder) =>
+        readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+          const full = path.join(folder, entry.name);
+          return entry.isDirectory() ? walk(full) : full.endsWith('.html') ? [full] : [];
+        });
+      for (const file of walk(fileURLToPath(dir))) {
+        const html = readFileSync(file, 'utf8');
+        const out = html.replace(
+          /<a\b([^>]*\bhref="https:\/\/goldenstateglam\.glossgenius\.com[^"]*"[^>]*)>/g,
+          (tag, attrs) => (/\brel=/.test(attrs) ? tag : `<a${attrs} rel="nofollow">`),
+        );
+        if (out !== html) writeFileSync(file, out);
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://goldenstateglam.com',
   trailingSlash: 'always',
   integrations: [
+    bookingLinksNofollow,
     sitemap({
       serialize(item) {
         const path = new URL(item.url).pathname;
