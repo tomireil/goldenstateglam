@@ -235,12 +235,11 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
     {
       site.analyticsId && (
         <>
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`} />
-          <script is:inline define:vars={{ id: site.analyticsId }}>
+          <script async src={`https://www.googletagmanager.com/gtm.js?id=${site.analyticsId}`} />
+          <script is:inline define:vars={{ property: site.analyticsProperty }}>
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
-            gtag('config', id);
             // Count the clicks that matter: Book, Call, Text and Directions.
             document.addEventListener('click', function (e) {
               var a = e.target.closest && e.target.closest('a[href]');
@@ -256,6 +255,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
                 page_path: location.pathname,
                 link_text: (a.textContent || '').trim().slice(0, 60),
                 link_url: href,
+                send_to: property,
               });
             });
           </script>

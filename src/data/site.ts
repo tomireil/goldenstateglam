@@ -26,8 +26,11 @@ export const site = {
   hoursLong: 'Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM',
   rating: '5.0',
   reviewCount: 24,
-  // Google Analytics 4 measurement ID, like 'G-AB12CD34EF'. Leave it empty and no tracking code is added to the site.
-  analyticsId: '',
+  // Google Tag Manager container, from Tomislav, November 2026. It holds the Google Analytics tag below.
+  // Empty the container ID and no tracking code is added to the site.
+  analyticsId: 'GTM-M5XJ2D36',
+  // The Google Analytics property inside that container. Click events are sent to it.
+  analyticsProperty: 'G-JZPCNHVWM1',
 };
 
 export const nav = [
