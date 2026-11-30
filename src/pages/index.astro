@@ -321,9 +321,10 @@ const moreTiles = [
     .hero__art {
       order: -1;
       flex: none;
-      width: auto;
+      /* exactly the screen's width, so it can't land a fraction of a pixel past the edge */
+      width: 100vw;
       max-width: none;
-      margin-inline: calc(-1 * var(--gutter));
+      margin-inline: calc(50% - 50vw);
       aspect-ratio: auto;
       /* Sized so the rating, headline and button all fit on the first screen. */
       height: 300px;
