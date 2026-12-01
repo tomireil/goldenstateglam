@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Arrow from '../components/Arrow.astro';
-import { concerns } from '../data/concerns';
+import { concernFaqs, concerns } from '../data/concerns';
+import FaqList from '../components/FaqList.astro';
+import { faqJsonLd } from '../data/faqs';
 import { serviceBySlug } from '../data/facials';
 import { images } from '../data/images';
 import { site } from '../data/site';
@@ -22,6 +24,7 @@ const jsonLd = [
       { '@type': 'ListItem', position: 3, name: 'Which facial', item: `${site.url}${path}` },
     ],
   },
+  faqJsonLd(concernFaqs),
 ];
 ---
 
@@ -85,10 +88,28 @@ const jsonLd = [
       a mole or spot that’s changing is best seen by a dermatologist first.
     </p>
   </section>
+
+  <section class="which-faq bg-sand">
+    <div class="wrap which-faq__in">
+      <h2 class="display h-sub">Quick <em>answers</em></h2>
+      <FaqList items={concernFaqs} openFirst={false} />
+    </div>
+  </section>
   <CtaBand />
 </Base>
 
 <style>
+  .which-faq {
+    border-radius: clamp(28px, 4vw, 56px);
+  }
+
+  .which-faq__in {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-block: clamp(40px, 5.5vw, 76px);
+  }
+
   .which-hero {
     border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
   }

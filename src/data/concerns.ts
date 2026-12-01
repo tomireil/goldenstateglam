@@ -5,6 +5,8 @@
 
 export interface Concern {
   id: string;
+  /** How the concern reads inside a question: "Which facial do you recommend for ...?" Left off the catch-all entry. */
+  ask?: string;
   /** The concern in the visitor's words. */
   title: string;
   /** One or two plain sentences. */
@@ -16,54 +18,63 @@ export interface Concern {
 export const concerns: Concern[] = [
   {
     id: 'clogged-pores',
+    ask: 'clogged pores and blackheads',
     title: 'Clogged pores and blackheads',
     text: 'The Signature Deep Cleanse is my most thorough clean. Exfoliation loosens what’s sitting in your pores, extractions clear it out, and a mask calms everything down.',
     services: ['signature-deep-cleanse'],
   },
   {
     id: 'breakouts',
+    ask: 'breakouts',
     title: 'Breakouts and congested skin',
     text: 'The Clear Skin Facial is built for skin that breaks out. It’s gentler than the deep cleanse and works best as a series.',
     services: ['clear-skin-facial'],
   },
   {
     id: 'back-breakouts',
+    ask: 'breakouts on my back',
     title: 'Breakouts on your back',
     text: 'The Back Reset is a back facial: deep cleansing, extractions and a purifying mask for a spot that’s hard to reach yourself.',
     services: ['back-reset'],
   },
   {
     id: 'dull-dry',
+    ask: 'dull, dry or dehydrated skin',
     title: 'Dull, dry or dehydrated skin',
     text: 'The Korean Glass Skin Facial layers hydrating serums for smooth, dewy skin. For dry or mature skin that needs moisture put back, look at Facial Sculpting Therapy.',
     services: ['korean-glass-skin', 'facial-sculpting-therapy'],
   },
   {
     id: 'fine-lines',
+    ask: 'fine lines',
     title: 'Fine lines and skin that’s lost some bounce',
     text: 'The Lift & Firm Facial pairs peptides and a firming mask with sculpting massage and LED light. No needles, no downtime.',
     services: ['lift-firm-facial'],
   },
   {
     id: 'puffiness',
+    ask: 'a puffy face',
     title: 'A puffy face or facial tension',
     text: 'Two massage-led options. The Lymphatic Drainage Facial Massage is hands only. The Sculpt & Drain Facial adds gua sha tools and shoulder massage.',
     services: ['lymphatic-drainage-facial-massage', 'sculpt-drain-facial'],
   },
   {
     id: 'razor-irritation',
+    ask: 'razor irritation',
     title: 'Razor irritation and men’s skin',
     text: 'The Men’s Deep Clean Facial clears clogged pores and gives extra care to the beard and shaving areas. It’s an easy first facial.',
     services: ['mens-deep-clean'],
   },
   {
     id: 'uneven-tone',
+    ask: 'uneven tone or marks left by breakouts',
     title: 'Uneven tone, dullness or marks left by breakouts',
     text: 'A Chemical Peel lifts away dull surface skin. New to peels? Start there. For stubborn dark spots or texture, the Advanced Italian Skin Renewal and Exopeel go further.',
     services: ['chemical-peel', 'advanced-italian-skin-renewal', 'exopeel-premium-skin-renewal'],
   },
   {
     id: 'stress',
+    ask: 'stress',
     title: 'Stress, and trouble switching off',
     text: 'The Deep Relax & Sleep Ritual is a relaxation facial with face, scalp, neck and shoulder massage and a guided sleep meditation.',
     services: ['deep-relax-sleep-ritual'],
@@ -75,3 +86,31 @@ export const concerns: Concern[] = [
     services: ['new-client-signature'],
   },
 ];
+
+// The same answers as short questions, for the page's FAQ and for search engines and AI assistants.
+// Names, prices and lengths are read from the menu, so they can't go out of date.
+import { serviceBySlug } from './facials';
+import type { Faq } from './faqs';
+
+const offer = (slug: string) => {
+  const s = serviceBySlug(slug);
+  return `${s.name} (${s.price}, ${s.time.replace(' min', ' minutes')})`;
+};
+
+const cost = (slug: string) => {
+  const s = serviceBySlug(slug);
+  return `The ${s.name.replace(/^The /, '')} is ${s.price} and ${s.time.replace(' min', ' minutes')}.`;
+};
+
+export const concernFaqs: Faq[] = concerns
+  .filter((c) => c.ask)
+  .map((c) => ({
+    q: `Which facial do you recommend for ${c.ask}?`,
+    a: `${c.text} ${c.services.map(cost).join(' ')}`,
+  }));
+
+/** One line per concern for llms.txt. */
+export const concernLines = (siteUrl: string) =>
+  concerns
+    .filter((c) => c.ask)
+    .map((c) => `- ${c.title}: ${c.services.map((slug) => `${offer(slug)} ${siteUrl}/services/${slug}/`).join(' or ')}`);
