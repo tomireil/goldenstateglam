@@ -28,12 +28,9 @@ const STATIC_ROUTES = new Set([
   "/areas/",
 ]);
 
-const bookable = new Set(
-  services.filter((s) => s.category !== "advanced").map((s) => s.slug),
-);
-const advanced = new Set(
-  services.filter((s) => s.category === "advanced").map((s) => s.slug),
-);
+// Every service on the menu, microneedling included. Veronika confirmed those in November 2026.
+const bookable = new Set(services.map((s) => s.slug));
+const advanced = new Set<string>();
 const towns = new Set(areas.map((a) => a.slug));
 
 // Every regular price and deposit on the menu. Promo prices are left out on purpose.
@@ -107,11 +104,6 @@ export function checkPost(
   // ---- house rules
   if (/[—–]/.test(text)) {
     problems.push("contains an em dash or en dash. Rewrite the sentence");
-  }
-  if (/microneedl|exosome/i.test(text)) {
-    problems.push(
-      "mentions microneedling or exosome therapy. Those are on hold",
-    );
   }
   for (const amount of new Set(body.match(DOLLARS) ?? [])) {
     if (!menuPrices.has(amount)) {

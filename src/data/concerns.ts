@@ -1,7 +1,7 @@
 // "Which facial for my skin concern": one entry per concern, each pointing at services on the menu.
 // The wording comes from each service's own "Best for" line and description in facials.ts.
 // Prices and lengths are read from facials.ts on the page, so they can't drift from the menu.
-// The two microneedling services are left out on purpose.
+// Microneedling was added in November 2026, once Veronika confirmed it.
 
 export interface Concern {
   id: string;
@@ -73,6 +73,13 @@ export const concerns: Concern[] = [
     services: ['chemical-peel', 'advanced-italian-skin-renewal', 'exopeel-premium-skin-renewal'],
   },
   {
+    id: 'texture-scars',
+    ask: 'rough texture, enlarged pores or acne scars',
+    title: 'Rough texture, enlarged pores or acne scars',
+    text: 'Microneedling is my full two-hour session, with numbing first, for rough texture, enlarged pores and acne scars. Exosome Therapy + Microneedling is the shorter visit, for fine lines, dull or tired-looking skin and uneven texture or tone.',
+    services: ['microneedling', 'exosome-therapy-microneedling'],
+  },
+  {
     id: 'stress',
     ask: 'stress',
     title: 'Stress, and trouble switching off',
@@ -99,7 +106,7 @@ const offer = (slug: string) => {
 
 const cost = (slug: string) => {
   const s = serviceBySlug(slug);
-  return `The ${s.name.replace(/^The /, '')} is ${s.price} and ${s.time.replace(' min', ' minutes')}.`;
+  return `${s.name} is ${s.price} and ${s.time.replace(' min', ' minutes')}.`;
 };
 
 export const concernFaqs: Faq[] = concerns

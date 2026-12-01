@@ -8,10 +8,8 @@
 import { services, type ImageKey } from "./facials";
 import { checkPost } from "./postRules";
 
-// Services a post's booking card may feature. The two advanced (microneedling) services are left out.
-const bookable = new Set(
-  services.filter((s) => s.category !== "advanced").map((s) => s.slug),
-);
+// Services a post's booking card may feature: everything on the menu.
+const bookable = new Set(services.map((s) => s.slug));
 const FALLBACK = "new-client-signature";
 
 /** The service a post talks about most: most links wins, first mentioned breaks a tie. */
