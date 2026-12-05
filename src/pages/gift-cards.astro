@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+import { giftCardsUrl } from '../data/booking';
+import { priceFrom, serviceBySlug } from '../data/facials';
+
+const minutes = (time: string) => time.replace(/\bmin\b/, 'minutes');
+
+const path = '/gift-cards/';
+const first = serviceBySlug('new-client-signature');
+const glass = serviceBySlug('korean-glass-skin');
+const relax = serviceBySlug('deep-relax-sleep-ritual');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Gift cards', item: `${site.url}${path}` },
+    ],
+  },
+];
+---
+
+<Base path={path} jsonLd={jsonLd}>
+  <section class="wrap gift">
+    <div class="gift__copy stack" style="gap: 22px">
+      <p class="eyebrow eyebrow--rule">Gift cards</p>
+      <h1 class="display h-page">A facial gift card in <em>Fair Oaks</em></h1>
+      <p class="lede">
+        Want to give a facial? You can buy a gift card online and send it by email, today or on a day you choose.
+      </p>
+      <p>
+        I’m Veronika Reil, and they’ll see me at the studio in Fair Oaks. The card can be used toward any facial on
+        the menu.
+      </p>
+      <p>
+        A <a href={`/services/${first.slug}/`}>{first.name}</a> is {first.price} for {minutes(first.time)}, and a good gift if
+        they haven’t been in before. The <a href={`/services/${glass.slug}/`}>{glass.name}</a> is {glass.price}, and
+        the <a href={`/services/${relax.slug}/`}>{relax.name}</a> is {relax.price}. The full menu starts at {priceFrom}.
+      </p>
+      <p class="actions">
+        <a class="btn" href={giftCardsUrl}>Buy a gift card <Arrow /></a>
+        <a class="btn btn--outline" href="/services/">See the menu</a>
+      </p>
+      <p class="small muted">You’ll choose the amount on the next page, from $50 to $1,500. Gift card sales are final.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .gift {
+    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  }
+
+  .gift__copy {
+    max-width: 40rem;
+    color: var(--text-strong);
+  }
+
+  .gift__copy p {
+    max-width: 38rem;
+  }
+</style>

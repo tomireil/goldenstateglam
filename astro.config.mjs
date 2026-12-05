@@ -21,6 +21,7 @@ Object.assign(lastmod, {
   '/about/': '2026-11-28',
   '/contact/': '2026-11-28',
   '/faq/': '2026-11-28',
+  '/gift-cards/': '2026-12-04',
   '/ru/': '2026-11-28',
   '/uk/': '2026-11-28',
 });
@@ -42,7 +43,7 @@ const bookingLinksNofollow = {
       for (const file of walk(fileURLToPath(dir))) {
         const html = readFileSync(file, 'utf8');
         const out = html.replace(
-          /<a\b([^>]*\bhref="https:\/\/goldenstateglam\.glossgenius\.com[^"]*"[^>]*)>/g,
+          /<a\b([^>]*\bhref="https:\\/\\/goldenstateglam\\.glossgenius\\.com[^"]*"[^>]*)>/g,
           (tag, attrs) => (/\brel=/.test(attrs) ? tag : `<a${attrs} rel="nofollow">`),
         );
         if (out !== html) writeFileSync(file, out);

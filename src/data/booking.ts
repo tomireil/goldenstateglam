@@ -38,6 +38,9 @@ const needsOption = new Set(['chemical-peel', 'facial-sculpting-therapy', 'sculp
 /** The booking service list. Used by every Book button that isn't about one service. */
 export const bookingMenuUrl = `${site.bookingUrl}/services`;
 
+/** The GlossGenius page where clients buy a gift card. */
+export const giftCardsUrl = `${site.bookingUrl}/shop/gift-cards`;
+
 /** Where a Book button should go. Pass a service slug or package id to open that service's date picker. */
 export function bookUrl(key?: string): string {
   const token = key ? tokens[key] : undefined;
