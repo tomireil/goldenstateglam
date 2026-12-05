@@ -30,6 +30,9 @@ Object.assign(lastmod, {
   '/areas/gold-river/': '2026-12-05',
   '/areas/rancho-cordova/': '2026-12-05',
   '/areas/sacramento/': '2026-12-05',
+  '/areas/folsom/': '2026-12-05',
+  '/areas/granite-bay/': '2026-12-05',
+  '/areas/roseville/': '2026-12-05',
   '/ru/': '2026-11-28',
   '/uk/': '2026-11-28',
 });

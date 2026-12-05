@@ -11,6 +11,7 @@ import { images } from '../../data/images';
 import { serviceBySlug } from '../../data/facials';
 import { parking, site } from '../../data/site';
 import { posts } from '../../data/posts';
+import { areaCopy, renderAreaCopy } from '../../data/areaCopy';
 
 export function getStaticPaths() {
   return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
@@ -178,6 +179,8 @@ const jsonLd = [
         )}
       </p>
     </div>
+
+    <div class="acopy" set:html={renderAreaCopy(areaCopy(area.slug))} />
 
     <div class="afaq">
       <h2 class="display h-sub">Common <em>questions</em></h2>
@@ -489,12 +492,59 @@ const jsonLd = [
     text-decoration: none;
   }
 
+
+  .acopy {
+    max-width: 42rem;
+    color: var(--text-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .acopy h2 {
+    margin-top: 10px;
+  }
+
+  .acopy h2:first-child {
+    margin-top: 0;
+  }
+
+  .acopy p,
+  .acopy li {
+    max-width: 60ch;
+  }
+
+  .acopy ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .acopy li {
+    position: relative;
+    padding-left: 1.15em;
+  }
+
+  .acopy li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
   @media (min-width: 900px) {
     .abody {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: clamp(40px, 6vw, 88px);
     }
 
+    .acopy,
     .afaq,
     .aothers {
       grid-column: 1 / -1;
