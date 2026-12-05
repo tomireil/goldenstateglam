@@ -544,5 +544,11 @@
     "description": "Buy a facial gift card in Fair Oaks for Golden State Glam. Choose an amount on GlossGenius and send it by email. The New Client Signature Facial is $150 for 80 minutes.",
     "ogType": "website",
     "jsonld": []
+  },
+  "/reviews/": {
+    "title": "Client Reviews in Fair Oaks | Golden State Glam",
+    "description": "Google reviews of Golden State Glam in Fair Oaks, quoted word for word. 5.0 on Google from 24 reviews (as of Dec 2026).",
+    "ogType": "website",
+    "jsonld": []
   }
 }

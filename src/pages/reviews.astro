@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { googleReviews } from '../data/googleReviews';
+
+const path = '/reviews/';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Reviews', item: `${site.url}${path}` },
+    ],
+  },
+];
+---
+
+<Base path={path} jsonLd={jsonLd}>
+  <section class="wrap reviews-page">
+    <div class="reviews-page__intro stack" style="gap: 22px">
+      <p class="eyebrow eyebrow--rule">Reviews</p>
+      <h1 class="display h-page">What clients have said</h1>
+      <p class="lede">
+        These are Google reviews of my Fair Oaks studio, quoted as they were written. Golden State Glam is 5.0 on
+        Google from 24 reviews (as of Dec 2026).
+      </p>
+      <p>
+        <a class="link" href={site.reviewsUrl}>Read them on Google too</a>
+      </p>
+    </div>
+
+    <div class="reviews-page__list">
+      {
+        googleReviews.map((r, i) => (
+          <figure class:list={['review', { 'review--dark': i % 2 === 1 }]}>
+            <div class="review__mark" aria-hidden="true">
+              “
+            </div>
+            <blockquote>{r.text}</blockquote>
+            <figcaption>{r.name} · Google review</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .reviews-page {
+    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  }
+
+  .reviews-page__intro {
+    max-width: 40rem;
+    margin-inline: auto;
+    text-align: center;
+    color: var(--text-strong);
+    margin-bottom: clamp(36px, 5vw, 72px);
+  }
+
+  .reviews-page__intro .lede {
+    margin-inline: auto;
+  }
+
+  .reviews-page__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  @media (min-width: 800px) {
+    .reviews-page__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+  }
+
+  .review {
+    padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px);
+    background: var(--cream);
+    border: 1px solid #e6dccd;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .review--dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ivory);
+    box-shadow: 0 30px 60px -30px rgba(43, 26, 23, 0.7);
+  }
+
+  .review__mark {
+    font-family: var(--serif);
+    font-size: 84px;
+    line-height: 0.6;
+    padding-top: 22px;
+    color: var(--gold);
+  }
+
+  .review--dark .review__mark {
+    color: #f1d9b0;
+  }
+
+  .review blockquote {
+    flex: 1;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.35;
+    white-space: pre-wrap;
+  }
+
+  .review figcaption {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .review--dark figcaption {
+    color: var(--champagne);
+  }
+</style>

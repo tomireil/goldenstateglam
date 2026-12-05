@@ -53,7 +53,7 @@ export function GET() {
     `- This summary in Russian: ${url('/ru/')}`,
     `- This summary in Ukrainian: ${url('/uk/')}`,
     `- Cancellation: ${cancellation}`,
-    `- Google reviews: ${site.rating} from ${site.reviewCount} reviews. ${site.reviewsUrl}`,
+    `- Google reviews: ${site.rating} from ${site.reviewCount} reviews (as of Dec 2026). Word-for-word quotes: ${url('/reviews/')}. All reviews: ${site.reviewsUrl}`,
     `- One studio only, in Fair Oaks. Clients visit from Fair Oaks, ${cities.join(', ')}.`,
     ...areas.filter((a) => a.slug !== 'fair-oaks').map((a) => `- From ${a.name}: ${a.drive} by car. ${site.url}/areas/${a.slug}/`),
     `- Hydrodermabrasion (a water-based exfoliation, the same kind of treatment as a HydraFacial) is done with a Zemits machine and is part of six facials: New Client Signature Facial, Signature Deep Cleanse, Clear Skin Facial, Men’s Deep Clean Facial, Korean Glass Skin Facial and Lift & Firm Facial. The studio does not use the HydraFacial brand. ${site.url}/hydrodermabrasion/`,

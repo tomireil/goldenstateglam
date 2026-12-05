@@ -24,9 +24,14 @@ const path = `/areas/${area.slug}/`;
 const title = local
   ? 'Facials in Fair Oaks, CA | Golden State Glam'
   : `Facials near ${area.name} | Golden State Glam, Fair Oaks`;
+// Sacramento's drive already says "from downtown", so don't add "from Sacramento" or "away".
+const driveFrom = area.drive.includes('from downtown')
+  ? `${area.drive} ${area.name}`
+  : `${area.drive} from ${area.name}`;
+const driveAway = area.drive.includes('from downtown') ? area.drive : `${area.drive} away`;
 const description = local
-  ? 'Facials, peels and facial massage in Fair Oaks Village by licensed esthetician Veronika Reil. Free parking. See the menu, prices and how to book.'
-  : `Looking for a facial near ${area.name}? Golden State Glam is ${area.drive} away in Fair Oaks. Facials, peels and facial massage, with free parking.`;
+  ? 'Facials, peels and facial massage in Fair Oaks by licensed esthetician Veronika Reil. Free parking. See the menu, prices and how to book.'
+  : `Looking for a facial near ${area.name}? Golden State Glam is ${driveAway} in Fair Oaks. Facials, peels and facial massage, with free parking.`;
 
 const picks = ['new-client-signature', 'signature-deep-cleanse', area.alsoSlug].map(serviceBySlug);
 const others = areas.filter((a) => a.slug !== area.slug);
@@ -35,7 +40,7 @@ const faqs = [
   local
     ? {
         q: 'Where in Fair Oaks is the studio?',
-        a: `At ${site.fullAddress}, in Fair Oaks Village. ${parking}`,
+        a: `At ${site.fullAddress}. ${parking}`,
       }
     : {
         q: `How far is Golden State Glam from ${area.name}?`,
@@ -79,8 +84,8 @@ const jsonLd = [
       <p class="ahero__sub">
         {
           local
-            ? 'Facials, peels and facial massage at my studio in Fair Oaks Village.'
-            : `My studio is in Fair Oaks, ${area.drive} from ${area.name}. I do every facial myself.`
+            ? 'Facials, peels and facial massage at my studio on California Avenue in Fair Oaks.'
+            : `My studio is in Fair Oaks, ${driveFrom}. I do every facial myself.`
         }
       </p>
 {
@@ -123,7 +128,7 @@ const jsonLd = [
 
   <section class="wrap abody">
     <div class="aroute">
-      <p class="eyebrow">{local ? 'In Fair Oaks Village' : `${area.drive}${area.miles ? ` · ${area.miles}` : ''}`}</p>
+      <p class="eyebrow">{local ? 'In Fair Oaks' : `${area.drive}${area.miles ? ` · ${area.miles}` : ''}`}</p>
       <h2 class="display h-sub">{local ? 'Finding' : `Getting here from`} <em>{local ? 'the studio' : area.name}</em></h2>
       <p>{area.route}</p>
       <p>{area.note}</p>

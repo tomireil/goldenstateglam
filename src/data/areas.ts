@@ -28,7 +28,7 @@ export const areas: Area[] = [
     drive: "a few minutes",
     driveShort: "A few min",
     route:
-      "The studio is on California Avenue in Fair Oaks Village, a short drive from anywhere in Fair Oaks.",
+      "The studio is on California Avenue in Fair Oaks, a short drive from anywhere in Fair Oaks.",
     note: "This is where the studio is, so it’s the easiest visit of all.",
     alsoSlug: "chemical-peel",
   },
@@ -40,7 +40,7 @@ export const areas: Area[] = [
     driveShort: "10 min",
     miles: "about 3 miles",
     route:
-      "Most people come down Hazel Avenue, or take Madison Avenue or Greenback Lane west, then Fair Oaks Boulevard into Fair Oaks Village.",
+      "Most people come down Hazel Avenue, or take Madison Avenue or Greenback Lane west, then Fair Oaks Boulevard to the studio.",
     note: "Orangevale is right next door, so a facial fits into a lunch break or a school run.",
     alsoSlug: "clear-skin-facial",
   },
@@ -51,7 +51,7 @@ export const areas: Area[] = [
     drive: "about 10 to 15 minutes",
     driveShort: "10-15 min",
     route:
-      "Head south on Sunrise Boulevard or Fair Oaks Boulevard. Both lead straight toward Fair Oaks Village.",
+      "Head south on Sunrise Boulevard or Fair Oaks Boulevard. Both lead straight toward Fair Oaks.",
     note: "Citrus Heights borders Fair Oaks to the north, so there’s no freeway involved.",
     alsoSlug: "mens-deep-clean",
   },
@@ -62,7 +62,7 @@ export const areas: Area[] = [
     drive: "about 10 minutes",
     driveShort: "10 min",
     miles: "about 5 miles",
-    route: "Take Fair Oaks Boulevard east. It runs from Carmichael straight into Fair Oaks Village.",
+    route: "Take Fair Oaks Boulevard east. It runs from Carmichael straight to the studio.",
     note: "From Carmichael it’s one road most of the way.",
     alsoSlug: "mens-deep-clean",
   },
@@ -72,7 +72,7 @@ export const areas: Area[] = [
     name: "Gold River",
     drive: "about 10 to 15 minutes",
     driveShort: "10-15 min",
-    route: "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks Village.",
+    route: "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks.",
     note: "Gold River sits just across the river from Fair Oaks.",
     alsoSlug: "facial-sculpting-therapy",
   },
@@ -84,7 +84,7 @@ export const areas: Area[] = [
     driveShort: "10-15 min",
     miles: "about 4 miles",
     route:
-      "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks Village.",
+      "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks.",
     note: "Rancho Cordova is just across the river, so the drive is mostly one road.",
     alsoSlug: "back-reset",
   },
