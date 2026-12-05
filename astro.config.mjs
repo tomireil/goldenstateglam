@@ -43,7 +43,7 @@ const bookingLinksNofollow = {
       for (const file of walk(fileURLToPath(dir))) {
         const html = readFileSync(file, 'utf8');
         const out = html.replace(
-          /<a\b([^>]*\bhref="https:\\/\\/goldenstateglam\\.glossgenius\\.com[^"]*"[^>]*)>/g,
+          /<a\b([^>]*\bhref="https:\/\/goldenstateglam\.glossgenius\.com[^"]*"[^>]*)>/g,
           (tag, attrs) => (/\brel=/.test(attrs) ? tag : `<a${attrs} rel="nofollow">`),
         );
         if (out !== html) writeFileSync(file, out);
