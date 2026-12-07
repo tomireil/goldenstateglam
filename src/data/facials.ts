@@ -722,10 +722,10 @@ export const services: Service[] = [
     deposit: '$80 deposit for new clients',
     image: 'microneedling',
     focus: '45% 45%',
-    lead: 'A two-hour microneedling treatment with numbing, an exosome infusion and LED light, for texture, pores and acne scars.',
+    lead: 'A two-hour cosmetic session with numbing, an exosome infusion and LED light, for rough texture, enlarged pores and fine lines.',
     intro: [
-      'Microneedling uses very fine needles to make tiny channels in the skin. That prompts the skin to renew itself and helps serums sink in.',
-      'This is the full session. Numbing comes first, then a treatment tailored to your skin with exosome, collagen or peptide therapy. A calming mask, facial massage and LED light finish the visit.',
+      'It is a two-hour cosmetic skincare session I do after I look at your skin. It is skincare, not medical care, and results vary.',
+      'This is the full session. Numbing comes first, then a microneedling treatment tailored to your skin, with an exosome infusion and LED light. A calming mask and facial massage finish the visit.',
     ],
     includes: [
       'Cleansing and skin preparation',
@@ -739,7 +739,7 @@ export const services: Service[] = [
       'Finishing skincare',
     ],
     expect: [
-      'Smoother texture, smaller-looking pores, a more even tone, and softer-looking fine lines and acne scars.',
+      'Smoother texture, smaller-looking pores, a more even tone, and softer-looking fine lines.',
       'A healthy glow once the skin settles.',
     ],
     goodToKnow: [
@@ -747,7 +747,7 @@ export const services: Service[] = [
       'Numbing is applied first to keep you comfortable.',
       'Tell us about any recent skin treatments, prescriptions or allergies when you book.',
     ],
-    bestFor: 'rough texture, enlarged pores, acne scars, and fine lines',
+    bestFor: 'rough texture, enlarged pores, and fine lines',
   },
 ];
 

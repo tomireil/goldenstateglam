@@ -74,9 +74,9 @@ export const concerns: Concern[] = [
   },
   {
     id: 'texture-scars',
-    ask: 'rough texture, enlarged pores or acne scars',
-    title: 'Rough texture, enlarged pores or acne scars',
-    text: 'Microneedling is my full two-hour session, with numbing first, for rough texture, enlarged pores and acne scars. Exosome Therapy + Microneedling is the shorter visit, for fine lines, dull or tired-looking skin and uneven texture or tone.',
+    ask: 'rough texture, enlarged pores or fine lines',
+    title: 'Rough texture, enlarged pores or fine lines',
+    text: 'Microneedling is my full two-hour cosmetic session, with numbing first, for rough texture, enlarged pores and fine lines. Exosome Therapy + Microneedling is the shorter visit, for fine lines, dull or tired-looking skin and uneven texture or tone.',
     services: ['microneedling', 'exosome-therapy-microneedling'],
   },
   {
