@@ -1,7 +1,8 @@
 ---
 title: "Microneedling in Fair Oaks: Price, the 2-Hour Visit and Who It Suits"
-description: "Thinking about microneedling in Fair Oaks? What my $320, 120-minute session includes, how it differs from Exosome Therapy + Microneedling, and how to book."
+description: "Microneedling at Golden State Glam in Fair Oaks: what my $320, 120-minute session includes, how it differs from the shorter visit, and how to book."
 pubDate: 2026-12-04
+updatedDate: 2026-12-07
 service: new-client-signature
 image: microneedling
 ---
@@ -10,7 +11,7 @@ My [Microneedling](/services/microneedling/) session is $320 and 120 minutes, wi
 
 ## What is microneedling?
 
-It is a cosmetic skin treatment that uses very fine needles to make tiny channels in the skin. That prompts the skin to renew itself and helps serums sink in. It is skincare, not medical care, and results vary.
+It is a two-hour cosmetic skincare session I do after I look at your skin. Numbing comes first, then a microneedling treatment tailored to what I see, with an exosome infusion and LED light. It is skincare, not medical care, and results vary.
 
 ## What happens in the two-hour session?
 
@@ -26,13 +27,13 @@ It is the full session, and numbing comes first so you stay comfortable. Here is
 - LED therapy
 - Finishing skincare
 
-The treatment is tailored to your skin, with exosome, collagen or peptide therapy. It is suitable for all skin types.
+The treatment is tailored to your skin. It is suitable for all skin types.
 
 ## What is it for?
 
-My service page lists rough texture, enlarged pores, acne scars and fine lines. My page describes the hoped-for look as smoother texture, smaller-looking pores, a more even tone and softer-looking fine lines and acne scars, then a glow once the skin settles. Results vary, and I can't promise one for your skin.
+It's offered for cosmetic concerns such as rough texture, enlarged pores and fine lines. Results vary, and I can't promise a result for your skin.
 
-My [which facial page](/which-facial/#texture-scars) lines this up with the rest of the menu if you are comparing options.
+My [which facial page](/which-facial/) lines this up with the rest of the menu if you are comparing options.
 
 ## How is Exosome Therapy + Microneedling different?
 
@@ -48,7 +49,7 @@ Tell me about any recent skin treatments, prescriptions or allergies when you bo
 
 You can. If you are new to me, or not sure what your skin needs, the [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. It is a consultation and a full custom facial in one visit.
 
-For a medical skin concern, including scarring you are worried about, see a qualified healthcare professional first.
+For a medical skin concern, see a qualified healthcare professional first.
 
 ## Can I come from outside Fair Oaks?
 
