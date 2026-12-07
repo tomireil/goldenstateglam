@@ -1,8 +1,8 @@
 ---
 title: "Korean Glass Skin Facial: Whose Skin Does It Suit?"
-description: "Is a Korean glass skin facial right for your skin? Who it suits, when to book a different facial, and what the visit at Golden State Glam in Fair Oaks includes."
+description: "Is a Korean glass skin treatment right for your skin? Who it suits, when to book another facial, and what the visit at Golden State Glam in Fair Oaks includes."
 pubDate: 2026-11-30
-updatedDate: 2026-11-30
+updatedDate: 2026-12-07
 service: korean-glass-skin
 image: glassSkin
 ---

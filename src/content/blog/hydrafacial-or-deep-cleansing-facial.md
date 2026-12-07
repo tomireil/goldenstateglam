@@ -1,8 +1,8 @@
 ---
 title: "Looking for a HydraFacial in Fair Oaks? Read This First"
-description: "Golden State Glam in Fair Oaks offers hydrodermabrasion with a Zemits machine, the same kind of treatment as a HydraFacial, in six facials."
+description: "Golden State Glam in Fair Oaks offers hydrodermabrasion with a Zemits machine, the same kind of treatment as a HydraFacial, in six facials. Book online."
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-12-07
 image: facialMask
 ---
 
