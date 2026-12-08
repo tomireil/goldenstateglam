@@ -17,6 +17,29 @@ import { images } from '../../data/images';
 import { site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
 
+// On phones an open card shows only the top strip of its photo. These set how far down each photo is
+// shown there, so the face (or the hands at work) sits in that strip and not behind the text.
+const openFocus: Record<string, number> = {
+  'new-client-signature': 85,
+  'signature-deep-cleanse': 25,
+  'clear-skin-facial': 55,
+  'mens-deep-clean': 30,
+  'korean-glass-skin': 25,
+  'lift-firm-facial': 15,
+  'lymphatic-drainage-facial-massage': 25,
+  'deep-relax-sleep-ritual': 55,
+  'facial-sculpting-therapy': 45,
+  'sculpt-drain-facial': 25,
+  'back-reset': 60,
+  'chemical-peel': 60,
+  'advanced-italian-skin-renewal': 90,
+  'exopeel-premium-skin-renewal': 25,
+  'exosome-therapy-microneedling': 60,
+  microneedling: 25,
+  'signature-skin-refresh': 60,
+  'signature-skin-maintenance': 40,
+};
+
 const groups = categories.map((c) => ({ ...c, items: services.filter((s) => s.category === c.id) }));
 const filters = [
   { id: 'all', label: 'All' },
@@ -45,10 +68,13 @@ const jsonLd = [
   <section class="menu-hero bg-sand">
     <div class="wrap menu-hero__in">
       <h1 class="display h-page">Facials, peels <em>&amp;&nbsp;facial&nbsp;massage</em></h1>
-      <a class="qline" href="/which-facial/">
-        <span>Not sure which one?</span>
-        <strong>Find your facial by skin concern</strong>
-        <Arrow />
+      <a class="qcard" href="/which-facial/">
+        <Image src={images.glassSkin.src} alt="" widths={[160]} sizes="72px" />
+        <span class="qcard__text">
+          <span class="eyebrow">Not sure?</span>
+          <strong>Find your facial by skin concern</strong>
+        </span>
+        <span class="qcard__go"><Arrow /></span>
       </a>
       <div class="chips chips--row" role="group" aria-label="Filter the menu" data-filter>
         {
@@ -87,7 +113,7 @@ const jsonLd = [
                     sizes="(min-width: 1100px) 400px, (min-width: 740px) 50vw, 100vw"
                     loading={gi === 0 && si === 0 ? 'eager' : 'lazy'}
                     fetchpriority={gi === 0 && si === 0 ? 'high' : undefined}
-                    style={`object-position: ${s.focus}`}
+                    style={`--f: ${s.focus}; --fo: 50% ${openFocus[s.slug] ?? 30}%`}
                   />
                 </a>
                 <div class="svc__body" id={`svc-${s.slug}`}>
@@ -138,6 +164,7 @@ const jsonLd = [
                   quality={images[p.image].quality}
                   widths={[420, 800]}
                   sizes="(min-width: 1100px) 400px, (min-width: 740px) 50vw, 100vw"
+                  style={`--fo: 50% ${openFocus[p.id] ?? 40}%`}
                 />
               </div>
               <div class="svc__body" id={`svc-${p.id}`}>
@@ -203,34 +230,16 @@ const jsonLd = [
     padding-block: clamp(16px, 2.4vw, 32px) clamp(16px, 2vw, 28px);
   }
 
+  /* the card sits straight in the column now, so it keeps its own height */
+  .menu-hero__in > .qcard {
+    flex: none;
+    width: 100%;
+    margin-top: 0;
+  }
+
   /* a smaller title than other pages, so the services start higher */
   .menu-hero h1 {
     font-size: clamp(30px, 4.2vw, 48px);
-  }
-
-  /* one slim line to the skin-concern page */
-  .qline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 8px;
-    min-height: 44px;
-    align-self: flex-start;
-    font-size: 15px;
-    color: var(--text-strong);
-    text-decoration: none;
-  }
-
-  .qline strong {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 19px;
-    color: #7a551d;
-  }
-
-  .qline :global(svg) {
-    color: #7a551d;
   }
 
   /* the two cards under the title sit side by side when there's room */
@@ -430,6 +439,7 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--f, 50% 40%);
     transition: transform 0.6s ease;
   }
 
@@ -564,6 +574,17 @@ const jsonLd = [
 
     .svc.is-open .svc__photo::after {
       opacity: 0;
+    }
+
+    /* When a card opens, its photo keeps to the top part of the card, above the text. A face that was
+       hidden behind the text card now shows. The rest of the card is the dark background. */
+    .svc__photo :global(img) {
+      transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .svc.is-open .svc__photo :global(img) {
+      height: 200px;
+      object-position: var(--fo, var(--f, 50% 40%));
     }
 
     /* the band's label: name, price and length */
