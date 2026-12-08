@@ -30,7 +30,12 @@ interface Props {
 
 const { service: s, others } = Astro.props;
 // Journal posts that mention this service.
-const related = posts.filter((p) => p.links.includes(s.slug)).slice(0, 3);
+// Posts whose front matter names this service go first, newest first; the other posts that link
+// here fill the remaining slots in the same newest-first order as before.
+const related = posts
+  .filter((p) => p.links.includes(s.slug))
+  .sort((a, b) => Number(b.frontMatterService === s.slug) - Number(a.frontMatterService === s.slug))
+  .slice(0, 3);
 const path = `/services/${s.slug}/`;
 const pageUrl = `${site.url}${path}`;
 const category = categories.find((c) => c.id === s.category)!;

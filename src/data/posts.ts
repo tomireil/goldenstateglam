@@ -41,6 +41,8 @@ export interface Post {
   links: string[];
   /** Slug of the service shown in the post's booking card. */
   service: string;
+  /** The service: line in the post's front matter, only when the post has one. */
+  frontMatterService?: string;
   /** Slug of the town page this post was written for, if any. */
   town?: string;
   /** The post's section headings, for the "In this post" list. */
@@ -91,6 +93,9 @@ export const posts: Post[] = Object.entries(modules)
     service: bookable.has(mod.frontmatter.service)
       ? mod.frontmatter.service
       : (mostLinked(raw[file] ?? "") ?? FALLBACK),
+    frontMatterService: bookable.has(mod.frontmatter.service)
+      ? mod.frontmatter.service
+      : undefined,
     headings: (mod.getHeadings?.() ?? [])
       .filter((h: any) => h.depth === 2)
       .map((h: any) => ({ slug: h.slug, text: h.text })),
