@@ -22,8 +22,11 @@ export const areaCopy = (slug: string) => {
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Curly apostrophes, to match the rest of the site.
+const curly = (s: string) => s.replace(/(\w)'(?=\w|\s)/g, '$1’');
+
 const inline = (s: string) =>
-  escape(s).replace(
+  escape(curly(s)).replace(
     /\[([^\]]+)\]\(([^)]+)\)/g,
     (_m, text, href) => `<a class="link" href="${href}">${text}</a>`,
   );
