@@ -240,24 +240,99 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
-            // Count the clicks that matter: Book, Call, Text and Directions.
-            document.addEventListener('click', function (e) {
-              var a = e.target.closest && e.target.closest('a[href]');
-              if (!a) return;
-              var href = a.getAttribute('href');
-              var name =
-                href.indexOf('glossgenius.com') > -1 ? 'book_click' :
-                href.indexOf('tel:') === 0 ? 'call_click' :
-                href.indexOf('sms:') === 0 ? 'text_click' :
-                href.indexOf('google.com/maps') > -1 ? 'directions_click' : '';
-              if (!name) return;
-              gtag('event', name, {
-                page_path: location.pathname,
-                link_text: (a.textContent || '').trim().slice(0, 60),
-                link_url: href,
-                send_to: property,
-              });
-            });
+            // Click tracking for GA4. One delegated listener on the document, so every page is covered,
+            // including the Russian and Ukrainian pages. Each click sends exactly one custom event:
+            //   gift_card_click      links to /gift-cards/ and the GlossGenius gift card shop
+            //   book_click           every other GlossGenius link
+            //   phone_click          tel: links (was call_click before December 2026)
+            //   text_click           sms: links
+            //   email_click          mailto: links
+            //   directions_click     Google Maps and OpenStreetMap links
+            //   social_click         Instagram, Facebook and Nextdoor links
+            //   internal_button_click  every other button, FAQ or menu toggle, and button-style or card link
+            // Params: page_path, button_location, button_text (100 chars), link_url. No personal data.
+            (function () {
+              var CARD = 'article.svc, .pcard, .jcard, .mcard, .scard, .panel, .panel__card, .more__tile, .more__quiz, .atile, .mtile, .qcard, .gstrip, .hstrip, .bookcard, .sidebook, article.concern, .gidea, .lpick';
+              var CTA_LINK = '.more__full, .gallery__all, .smore__all';
+              var HERO = '.hero, .menu-hero, .shero, .ghero, .which-hero, .lhero, .post-hero, .ahero, .hd-hero, .jhero';
+              function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+              // Visible text, with a space between neighbouring elements (screen-reader-only text left out).
+              function visibleText(node) {
+                var out = '';
+                for (var i = 0; i < node.childNodes.length; i++) {
+                  var c = node.childNodes[i];
+                  if (c.nodeType === 3) out += ' ' + c.nodeValue;
+                  else if (c.nodeType === 1 && !c.classList.contains('sr-only') && c.getAttribute('aria-hidden') !== 'true') out += ' ' + visibleText(c);
+                }
+                return out;
+              }
+              function textOf(el) {
+                var t = clean(visibleText(el)) || clean(el.getAttribute('aria-label'));
+                if (!t) {
+                  var img = el.querySelector && el.querySelector('img[alt]');
+                  if (img) t = clean(img.getAttribute('alt'));
+                }
+                return t.slice(0, 100);
+              }
+              function locationOf(el) {
+                if (el.closest('header.site-header')) {
+                  if (el.closest('details.menu')) return 'mobile_menu';
+                  if (el.closest('nav.site-nav')) return 'nav';
+                  return 'header';
+                }
+                if (el.closest('footer.site-footer')) return 'footer';
+                if (el.closest('.cta, .gclose, .lclose')) return 'closing_band';
+                if (el.closest(CARD)) return 'card';
+                if (el.closest(HERO)) return 'hero';
+                if (el.tagName === 'SUMMARY' && el.closest('details')) return 'faq';
+                var sec = el.closest('section[id]');
+                if (sec && sec.id) return sec.id;
+                return 'content';
+              }
+              function pathOf(href) {
+                try { var u = new URL(href, location.href); return u.origin === location.origin ? u.pathname : ''; } catch (e) { return ''; }
+              }
+              function isGift(href) {
+                if (href.charAt(0) === '#') return false;
+                if (href.indexOf('glossgenius.com/shop/gift-cards') > -1) return true;
+                return /^\/gift-cards\/?$/.test(pathOf(href));
+              }
+              function isCta(el) {
+                if (el.classList.contains('skip')) return false;
+                if (el.tagName === 'BUTTON' || el.tagName === 'SUMMARY') return true;
+                if (el.classList.contains('btn') || el.classList.contains('logo')) return true;
+                if (el.closest('header.site-header, footer.site-footer')) return true;
+                if (el.closest(CARD)) return true;
+                if (el.matches(CTA_LINK)) return true;
+                return false;
+              }
+              // Capture phase: runs before any page script, and also sees the summary clicks that
+              // browsers do not bubble.
+              document.addEventListener('click', function (e) {
+                var t = e.target;
+                if (!t || !t.closest) return;
+                var el = t.closest('a[href], button, summary');
+                if (!el) return;
+                var href = el.tagName === 'A' ? (el.getAttribute('href') || '') : '';
+                var name = '';
+                if (href && isGift(href)) name = 'gift_card_click';
+                else if (href.indexOf('glossgenius.com') > -1) name = 'book_click';
+                else if (href.indexOf('tel:') === 0) name = 'phone_click';
+                else if (href.indexOf('sms:') === 0) name = 'text_click';
+                else if (href.indexOf('mailto:') === 0) name = 'email_click';
+                else if (/google\.com\/maps|maps\.google\.|maps\.app\.goo\.gl|openstreetmap\.org/i.test(href)) name = 'directions_click';
+                else if (/instagram\.com|facebook\.com|nextdoor\.com/i.test(href)) name = 'social_click';
+                else if (isCta(el)) name = 'internal_button_click';
+                if (!name) return;
+                gtag('event', name, {
+                  page_path: location.pathname,
+                  button_location: locationOf(el),
+                  button_text: textOf(el),
+                  link_url: href,
+                  send_to: property,
+                });
+              }, true);
+            })();
           </script>
         </>
       )
