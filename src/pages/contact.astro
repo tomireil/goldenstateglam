@@ -1,7 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import { languagesLine, parking, payment, site, visitFrom } from '../data/site';
+import FaqList from '../components/FaqList.astro';
+import { faqs } from '../data/faqs';
+import { hours, languagesLine, parking, payment, site, visitFrom } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
+
+// The questions people ask right before they book, taken from the FAQ so the answers can't differ.
+const before = [
+  'How do I book a facial?',
+  'Is a deposit required?',
+  'What is your cancellation policy?',
+  'How can I pay?',
+  'What should I share before a facial?',
+].map((q) => {
+  const f = faqs.find((x) => x.q === q);
+  if (!f) throw new Error(`contact.astro: no FAQ called "${q}"`);
+  return f;
+});
 
 const ways = [
   { kicker: 'Fastest', title: 'Book online', note: 'Pick a facial and a time', href: bookingMenuUrl, dark: true },
@@ -55,6 +70,33 @@ const ways = [
         </p>
         <p class="small">Map data © OpenStreetMap contributors.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap know">
+    <div class="know__hours">
+      <p class="eyebrow eyebrow--rule">Hours</p>
+      <h2 class="display h-section">When I’m <em>open</em></h2>
+      <dl class="khours">
+        {
+          hours.map((h) => (
+            <div class:list={{ 'is-closed': h.time === 'Closed' }}>
+              <dt>{h.day}</dt>
+              <dd>{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="muted small">
+        By appointment. An open day doesn’t mean every hour is free, so{' '}
+        <a href={bookingMenuUrl}>check online booking</a> for current times.
+      </p>
+    </div>
+    <div class="know__faq">
+      <p class="eyebrow eyebrow--rule">Before you book</p>
+      <h2 class="display h-section">Good to <em>know</em></h2>
+      <FaqList items={before} />
+      <p><a class="link" href="/faq/">All questions and answers</a></p>
     </div>
   </section>
 </Base>
@@ -156,6 +198,50 @@ const ways = [
     flex-direction: column;
     gap: 6px;
     color: var(--text);
+  }
+
+  .know {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px clamp(36px, 5vw, 72px);
+    padding-bottom: var(--section);
+  }
+
+  .know__hours {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .know__faq {
+    flex: 2 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .khours > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .khours dt {
+    font-weight: 500;
+  }
+
+  .khours .is-closed {
+    color: var(--muted);
+  }
+
+  .khours .is-closed dt {
+    font-weight: 400;
   }
 
   .place__body h2 {

@@ -3,7 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { areas } from '../../data/areas';
-import { site } from '../../data/site';
+import { serviceBySlug } from '../../data/facials';
+import { languagesLine, parking, payment, site } from '../../data/site';
+
+const first = serviceBySlug('new-client-signature');
+// What's the same whichever town you drive in from. Every line comes from the shared business facts.
+const facts = [
+  {
+    title: 'One studio',
+    text: `Every appointment happens at ${site.fullAddress}. I’m ${site.owner}, and I’m the esthetician you’ll see at every visit.`,
+  },
+  { title: 'Free parking', text: parking },
+  { title: 'Open four days', text: `${site.hoursLong}, by appointment.` },
+  { title: 'Easy to talk to', text: `${languagesLine} ${payment}` },
+];
 
 const others = areas.filter((a) => a.slug !== 'fair-oaks').sort((a, b) => a.minutes - b.minutes);
 const groups = [
@@ -89,10 +102,79 @@ const jsonLd = [
       Drive times are typical, from the centre of each town to {site.fullAddress}. Traffic can add a few minutes.
     </p>
   </section>
+
+  <section class="wrap aknow">
+    <div class="aknow__head">
+      <p class="eyebrow eyebrow--rule">Before you drive over</p>
+      <h2 class="display h-section">The same visit, <em>wherever you start</em></h2>
+    </div>
+    <ul class="aknow__grid">
+      {
+        facts.map((f) => (
+          <li>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="aknow__start">
+      First visit? Start with the{' '}
+      <a href={`/services/${first.slug}/`}>{first.name}</a>, {first.price} and {first.time.replace(' min', ' minutes')}.
+      Or <a href="/which-facial/">find the facial that fits your skin</a>.
+    </p>
+  </section>
   <CtaBand />
 </Base>
 
 <style>
+  .aknow {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-bottom: var(--section);
+  }
+
+  .aknow__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .aknow__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 14px;
+  }
+
+  .aknow__grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 26px;
+    border-radius: 24px;
+    background: var(--sand);
+  }
+
+  .aknow__grid h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .aknow__grid p {
+    color: var(--text-strong);
+  }
+
+  .aknow__start {
+    max-width: 62ch;
+  }
+
   .ahero {
     border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
   }

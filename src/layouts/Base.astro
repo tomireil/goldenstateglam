@@ -248,7 +248,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
             //   text_click           sms: links
             //   email_click          mailto: links
             //   directions_click     Google Maps and OpenStreetMap links
-            //   social_click         Instagram, Facebook and Nextdoor links
+            //   social_click         Instagram, TikTok, Facebook and Nextdoor links
             //   internal_button_click  every other button, FAQ or menu toggle, and button-style or card link
             // Params: page_path, button_location, button_text (100 chars), link_url. No personal data.
             (function () {
@@ -321,7 +321,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
                 else if (href.indexOf('sms:') === 0) name = 'text_click';
                 else if (href.indexOf('mailto:') === 0) name = 'email_click';
                 else if (/google\.com\/maps|maps\.google\.|maps\.app\.goo\.gl|openstreetmap\.org/i.test(href)) name = 'directions_click';
-                else if (/instagram\.com|facebook\.com|nextdoor\.com/i.test(href)) name = 'social_click';
+                else if (/instagram\.com|tiktok\.com|facebook\.com|nextdoor\.com/i.test(href)) name = 'social_click';
                 else if (isCta(el)) name = 'internal_button_click';
                 if (!name) return;
                 gtag('event', name, {

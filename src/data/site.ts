@@ -12,6 +12,8 @@ export const site = {
   smsHref: 'sms:+19163043810',
   instagramUrl: 'https://www.instagram.com/goldenstateglam_',
   instagramHandle: '@goldenstateglam_',
+  tiktokUrl: 'https://www.tiktok.com/@goldenstateglam.ca',
+  tiktokHandle: '@goldenstateglam.ca',
   reviewsUrl: 'https://share.google/g26GFPJJW9PTZ9sUn',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=7996%20California%20Ave%2C%20Suite%20A%2C%20Fair%20Oaks%2C%20CA%2095628',
