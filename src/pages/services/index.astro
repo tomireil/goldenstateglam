@@ -17,27 +17,27 @@ import { images } from '../../data/images';
 import { site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
 
-// On phones an open card shows only the top strip of its photo. These set how far down each photo is
-// shown there, so the face (or the hands at work) sits in that strip and not behind the text.
+// On phones an open card is all photo with the text tile over its lower part. These slide each photo
+// up as far as it will go where the face sits low, so more of it shows above the tile.
 const openFocus: Record<string, number> = {
-  'new-client-signature': 85,
-  'signature-deep-cleanse': 25,
-  'clear-skin-facial': 55,
-  'mens-deep-clean': 30,
-  'korean-glass-skin': 25,
-  'lift-firm-facial': 15,
-  'lymphatic-drainage-facial-massage': 25,
-  'deep-relax-sleep-ritual': 55,
-  'facial-sculpting-therapy': 45,
-  'sculpt-drain-facial': 25,
-  'back-reset': 60,
-  'chemical-peel': 60,
-  'advanced-italian-skin-renewal': 90,
-  'exopeel-premium-skin-renewal': 25,
-  'exosome-therapy-microneedling': 60,
-  microneedling: 25,
-  'signature-skin-refresh': 60,
-  'signature-skin-maintenance': 40,
+  'new-client-signature': 100,
+  'signature-deep-cleanse': 100,
+  'clear-skin-facial': 100,
+  'mens-deep-clean': 85,
+  'korean-glass-skin': 60,
+  'lift-firm-facial': 60,
+  'lymphatic-drainage-facial-massage': 70,
+  'deep-relax-sleep-ritual': 100,
+  'facial-sculpting-therapy': 100,
+  'sculpt-drain-facial': 60,
+  'back-reset': 100,
+  'chemical-peel': 100,
+  'advanced-italian-skin-renewal': 100,
+  'exopeel-premium-skin-renewal': 50,
+  'exosome-therapy-microneedling': 70,
+  microneedling: 60,
+  'signature-skin-refresh': 100,
+  'signature-skin-maintenance': 50,
 };
 
 const groups = categories.map((c) => ({ ...c, items: services.filter((s) => s.category === c.id) }));
@@ -547,7 +547,7 @@ const jsonLd = [
     }
 
     .svc.is-open {
-      height: min(430px, max(380px, calc(100svh - 330px)));
+      height: min(480px, max(420px, calc(100svh - 270px)));
     }
 
     /* packages carry more text, so their open card keeps the taller size */
@@ -576,14 +576,13 @@ const jsonLd = [
       opacity: 0;
     }
 
-    /* When a card opens, its photo keeps to the top part of the card, above the text. A face that was
-       hidden behind the text card now shows. The rest of the card is the dark background. */
+    /* An open card is all photo, with the text as a tile inside it. Each photo is nudged so the face
+       sits in the part above the tile. */
     .svc__photo :global(img) {
-      transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: object-position 0.55s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .svc.is-open .svc__photo :global(img) {
-      height: 200px;
       object-position: var(--fo, var(--f, 50% 40%));
     }
 
