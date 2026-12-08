@@ -2,7 +2,7 @@
 title: "Planning a Facial Before a Holiday Party in Fair Oaks"
 description: "Holiday party or family photos coming up? How to time a facial at Golden State Glam in Fair Oaks, which facial to consider and what to tell me first."
 pubDate: 2026-11-19
-updatedDate: 2026-11-19
+updatedDate: 2026-12-07
 image: glassSkin
 service: korean-glass-skin
 ---
@@ -24,6 +24,8 @@ Start with your goal and how much time you have.
 If you want hydration, read about my [Korean Glass Skin Facial](/services/korean-glass-skin/). It is $165 and 75 minutes. If you’re planning around an event, ask me about timing before you book.
 
 If a thorough cleanse is what you’re after, look at my [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/). It can include extractions, but only when they’re appropriate for your skin that day. [Are facial extractions automatic?](/blog/facial-extractions-fair-oaks/) explains why. Your event date belongs in that conversation, so say it up front.
+
+If fine lines or tired-looking skin is your concern, look at my [Lift & Firm Facial](/services/lift-firm-facial/). It is $185 and 75 minutes. Ask me about timing before you book.
 
 ## Is the week before a party a good time to try new skincare?
 

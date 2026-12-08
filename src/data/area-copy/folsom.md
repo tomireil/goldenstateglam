@@ -10,6 +10,10 @@ Take Greenback Lane or Madison Avenue west. Or take Highway 50 to Sunrise Boulev
 
 Book the [Korean Glass Skin Facial](/services/korean-glass-skin/). It’s $165 and 75 minutes. It layers lightweight hydrating serums, and I don’t use strong exfoliants. Choose it when your skin feels tight, flaky or tired. It’s gentle enough for sensitive skin, and it’s a good choice in winter, after travel, or before photos. I explain more in [what’s in a hydrating facial](/blog/hydration-focused-facials/).
 
+## What should I book for fine lines?
+
+Book the [Lift & Firm Facial](/services/lift-firm-facial/). It’s $185 and 75 minutes. It’s a firming facial with peptides, sculpting massage and LED light, for skin that’s lost some bounce. Plan on 75 minutes at the studio, plus the drive of about 15 minutes.
+
 ## Is the drive worth it for a first visit?
 
 I think so, because one visit gives you a plan. The [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. It’s a skin consultation and a full custom facial. You leave with a clear recommendation for which facial to book next, and how often to come.

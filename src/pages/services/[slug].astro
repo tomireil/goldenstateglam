@@ -47,7 +47,7 @@ const priceAnswer = s.price.startsWith('from')
   : `The published price is ${s.price} and the visit is ${s.time}.`;
 // Questions about the treatment itself, written from this service's own steps and notes on the menu.
 // The two microneedling services keep only their own questions for now.
-const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+const lower = (x: string) => (/^[A-Z]{2,}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1));
 const list = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
 const own = s.questions ?? [];
@@ -204,11 +204,32 @@ const jsonLd = [
 
   <section class="wrap sbody">
     <div class="sabout">
+      {
+        s.slug === 'lift-firm-facial' && (
+          <p class="sabout__p">The Lift &amp; Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.</p>
+        )
+      }
       {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
+      {
+        s.slug === 'lift-firm-facial' && (
+          <p class="sabout__p">
+            I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and
+            Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.
+          </p>
+        )
+      }
       {
         s.slug === 'signature-deep-cleanse' && (
           <p class="muted">
             Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
+          </p>
+        )
+      }
+      {
+        s.slug === 'lift-firm-facial' && (
+          <p class="muted">
+            Coming from Folsom? See <a href="/areas/folsom/">the drive from Folsom</a>, or read{' '}
+            <a href="/blog/best-facial-near-folsom/">Best Facial near Folsom, CA? Which One Fits You</a>.
           </p>
         )
       }

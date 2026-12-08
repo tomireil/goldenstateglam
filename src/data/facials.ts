@@ -302,6 +302,18 @@ export const services: Service[] = [
   {
     slug: 'lift-firm-facial',
     questions: [
+      {
+        q: 'Is the Lift & Firm Facial a firming facial for fine lines?',
+        a: 'Yes. It’s a firming facial with peptides, sculpting massage and LED light, for fine lines and skin that’s lost some bounce. An enzyme exfoliation clears the surface, then a peptide step and a firming mask do the skincare work. A lifting facial massage and LED light finish the visit. It’s cosmetic skincare, and results vary.',
+      },
+      {
+        q: 'Is LED light part of the Lift & Firm Facial?',
+        a: 'Yes. LED light is part of the Lift & Firm Facial, along with hydrodermabrasion, a lifting facial massage and a firming mask. I also add LED light to the Clear Skin Facial when it fits your skin.',
+      },
+      {
+        q: 'How far is the studio from Folsom, Carmichael and Orangevale?',
+        a: 'The studio is at 7996 California Ave, Suite A, in Fair Oaks. By car it’s about 15 minutes from Folsom, about 10 minutes from Carmichael and about 10 minutes from Orangevale. The Lift & Firm Facial is 75 minutes, and parking is free.',
+      },
       { q: 'How far ahead of an event should I book?', a: 'Three to five days ahead.' },
       { q: 'Does it use needles?', a: 'No. There are no needles and no downtime.' },
     ],
