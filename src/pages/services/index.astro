@@ -45,27 +45,11 @@ const jsonLd = [
   <section class="menu-hero bg-sand">
     <div class="wrap menu-hero__in">
       <h1 class="display h-page">Facials, peels <em>&amp;&nbsp;facial&nbsp;massage</em></h1>
-      <p class="menu-hero__sub">The full menu, with prices. {services.length} services. Tap one for the details.</p>
-      <div class="qcards">
-        <a class="qcard" href="/which-facial/">
-          <Image src={images.glassSkin.src} alt="" widths={[160]} sizes="72px" />
-          <span class="qcard__text">
-            <span class="eyebrow">Not sure?</span>
-            <strong>Find your facial by skin concern</strong>
-          </span>
-          <span class="qcard__go"><Arrow /></span>
-        </a>
-        <a class="qcard qcard--slim" href="/hydrodermabrasion/">
-          <span class="qcard__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.2 5.5-9.8Z" /></svg>
-          </span>
-          <span class="qcard__text">
-            <span class="eyebrow">Like a HydraFacial</span>
-            <strong>See hydrodermabrasion</strong>
-          </span>
-          <span class="qcard__go"><Arrow /></span>
-        </a>
-      </div>
+      <a class="qline" href="/which-facial/">
+        <span>Not sure which one?</span>
+        <strong>Find your facial by skin concern</strong>
+        <Arrow />
+      </a>
       <div class="chips chips--row" role="group" aria-label="Filter the menu" data-filter>
         {
           filters.map((f, i) => (
@@ -200,7 +184,8 @@ const jsonLd = [
 
     <p class="muted small" style="max-width: 640px">
       Book opens my booking site, where you pick a time. The booking screen has the final price and deposit. Questions
-      about a first visit are on the <a href="/faq/">FAQ</a>.
+      about a first visit are on the <a href="/faq/">FAQ</a>. Looking for a HydraFacial? See
+      <a href="/hydrodermabrasion/">hydrodermabrasion</a>.
     </p>
   </section>
   <CtaBand />
@@ -214,8 +199,38 @@ const jsonLd = [
   .menu-hero__in {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 40px);
+    gap: 12px;
+    padding-block: clamp(16px, 2.4vw, 32px) clamp(16px, 2vw, 28px);
+  }
+
+  /* a smaller title than other pages, so the services start higher */
+  .menu-hero h1 {
+    font-size: clamp(30px, 4.2vw, 48px);
+  }
+
+  /* one slim line to the skin-concern page */
+  .qline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    min-height: 44px;
+    align-self: flex-start;
+    font-size: 15px;
+    color: var(--text-strong);
+    text-decoration: none;
+  }
+
+  .qline strong {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 19px;
+    color: #7a551d;
+  }
+
+  .qline :global(svg) {
+    color: #7a551d;
   }
 
   /* the two cards under the title sit side by side when there's room */
@@ -318,7 +333,7 @@ const jsonLd = [
   }
 
   .page-top {
-    padding-block: clamp(32px, 4vw, 56px) var(--section);
+    padding-block: clamp(20px, 3vw, 40px) var(--section);
   }
 
   .chips--row {
@@ -522,7 +537,12 @@ const jsonLd = [
     }
 
     .svc.is-open {
-      height: min(540px, max(430px, calc(100svh - 200px)));
+      height: min(430px, max(380px, calc(100svh - 330px)));
+    }
+
+    /* packages carry more text, so their open card keeps the taller size */
+    #packages .svc.is-open {
+      height: min(540px, max(470px, calc(100svh - 200px)));
     }
 
     .svc__photo {
