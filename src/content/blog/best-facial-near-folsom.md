@@ -1,6 +1,6 @@
 ---
 title: "Best Facial near Folsom, CA? Which One Fits You"
-description: "Looking for the best facial near Folsom, CA? Golden State Glam in Fair Oaks is about 15 minutes away. Here's how to tell which facial fits your skin."
+description: "Looking for the best facial near Folsom, CA? Golden State Glam in Fair Oaks is about 15 minutes away. Here’s how to tell which facial fits your skin."
 pubDate: 2026-12-01
 image: newClient
 service: new-client-signature

@@ -1,6 +1,6 @@
 ---
 title: "Coming from Gold River? How Long a Facial Visit Takes"
-description: "From Gold River, Golden State Glam in Fair Oaks is about 10 to 15 minutes away. How long a first facial takes, which days I'm open, and how to plan it."
+description: "From Gold River, Golden State Glam in Fair Oaks is about 10 to 15 minutes away. How long a first facial takes, which days I’m open, and how to plan it."
 pubDate: 2026-12-07
 image: package3
 service: new-client-signature

@@ -1,16 +1,16 @@
 ## Where is the studio?
 
-It's at 7996 California Ave, Suite A, Fair Oaks, CA 95628. I have one studio, and this is it. From anywhere in Fair Oaks it's a short drive. Parking is free. There's plenty on site, and street parking too.
+It’s at 7996 California Ave, Suite A, Fair Oaks, CA 95628. I have one studio, and this is it. From anywhere in Fair Oaks it’s a short drive. Parking is free. There’s plenty on site, and street parking too.
 
 ## When can I come in?
 
-I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. I'm closed Tuesday, Thursday and Sunday. An open day doesn't mean every hour is free, so choose your time on the booking screen and that's the final word.
+I’m open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. I’m closed Tuesday, Thursday and Sunday. An open day doesn’t mean every hour is free, so choose your time on the booking screen and that’s the final word.
 
 ## What should I book first?
 
-Start with the [New Client Signature Facial](/services/new-client-signature/). It's $150 and 80 minutes. We talk, I look closely at your skin, and I build a full facial around what I find. You leave with a simple home plan and a clear idea of what to book next.
+Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. We talk, I look closely at your skin, and I build a full facial around what I find. You leave with a simple home plan and a clear idea of what to book next.
 
-Not sure it's the right place to start? The [which facial page](/which-facial/) matches skin concerns to facials.
+Not sure it’s the right place to start? The [which facial page](/which-facial/) matches skin concerns to facials.
 
 ## What else is on the menu?
 
@@ -25,7 +25,7 @@ Planning to compare prices? Read [what a facial costs in Fair Oaks](/blog/facial
 
 ## Who will do my facial?
 
-I will. I'm Veronika Reil, a licensed esthetician, and I do every facial myself. I have more than 10 years of experience as an esthetician, in Europe and the United States. I trained in Italy, France, Ukraine, Dubai and the United States. Some clients know me as Nicole or Nikol. That's me too. You can read more [about me](/about/), or browse the [questions I hear most](/faq/).
+I will. I’m Veronika Reil, a licensed esthetician, and I do every facial myself. I have more than 10 years of experience as an esthetician, in Europe and the United States. I trained in Italy, France, Ukraine, Dubai and the United States. Some clients know me as Nicole or Nikol. That’s me too. You can read more [about me](/about/), or browse the [questions I hear most](/faq/).
 
 ## Who else visits?
 

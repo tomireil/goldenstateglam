@@ -2,7 +2,7 @@
 
 About 25 minutes from downtown by car, about 15 miles. From East Sacramento or Arden the drive is shorter than from downtown. The studio is at 7996 California Ave, Suite A, Fair Oaks.
 
-## What's the route?
+## What’s the route?
 
 Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks. Parking is free, with plenty on site and street parking too.
 
@@ -12,18 +12,18 @@ If you want one thorough visit, yes. I have one studio, and I do every facial my
 
 ## What should I book if I need to switch off?
 
-Book the [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/). It's $180 and 90 minutes. Slow massage moves from your face to your scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you throughout. A guided sleep meditation and soft sound therapy play while you rest under a firming mask. It's fine to fall asleep. That's the idea.
+Book the [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/). It’s $180 and 90 minutes. Slow massage moves from your face to your scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you throughout. A guided sleep meditation and soft sound therapy play while you rest under a firming mask. It’s fine to fall asleep. That’s the idea.
 
-It's a relaxation ritual first and skincare second. It isn't medical care for stress, anxiety or sleep problems.
+It’s a relaxation ritual first and skincare second. It isn’t medical care for stress, anxiety or sleep problems.
 
 ## What if I want a deeper clean?
 
-The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. It's for clogged pores, blackheads and dull skin. Extractions happen where needed. My post on [what a facial costs in Fair Oaks](/blog/facial-cost-fair-oaks/) lays out the whole menu, and the [which facial page](/which-facial/) matches skin concerns to facials.
+The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. It’s for clogged pores, blackheads and dull skin. Extractions happen where needed. My post on [what a facial costs in Fair Oaks](/blog/facial-cost-fair-oaks/) lays out the whole menu, and the [which facial page](/which-facial/) matches skin concerns to facials.
 
 ## Who will do my facial?
 
-I will. I'm Veronika Reil, a licensed esthetician, and some clients know me as Nicole or Nikol. That's still me. More is [on the about page](/about/).
+I will. I’m Veronika Reil, a licensed esthetician, and some clients know me as Nicole or Nikol. That’s still me. More is [on the about page](/about/).
 
 ## Before you come
 
-I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. Please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies. Text me at (916) 304-3810 with any question, or see the [FAQ](/faq/).
+I’m open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. Please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies. Text me at (916) 304-3810 with any question, or see the [FAQ](/faq/).
