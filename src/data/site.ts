@@ -38,6 +38,7 @@ export const nav = [
   { label: 'About', href: '/about/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'Journal', href: '/blog/' },
+  { label: 'Gift cards', href: '/gift-cards/' },
   { label: 'Contact', href: '/contact/' },
 ];
 

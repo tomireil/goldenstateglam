@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import GiftStrip from '../components/GiftStrip.astro';
 import Arrow from '../components/Arrow.astro';
 import Stars from '../components/Stars.astro';
 import FacialGallery from '../components/FacialGallery.astro';
@@ -105,6 +106,7 @@ const moreTiles = [
         </a>
       </div>
       <a class="link more__full" href="/services/">See the full menu of {services.length} services</a>
+      <GiftStrip />
     </div>
    </div>
   </section>

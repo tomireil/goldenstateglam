@@ -1,0 +1,84 @@
+---
+// A slim link to the gift card page: a tiny drawn card, one line, an arrow.
+// Used on the homepage and at the end of the menu.
+---
+
+<a class="gstrip" href="/gift-cards/">
+  <span class="gstrip__card" aria-hidden="true"><em>Gift card</em></span>
+  <span class="gstrip__text">
+    <span class="eyebrow">Giving a facial?</span>
+    <strong>Gift cards, from $50</strong>
+  </span>
+  <span class="gstrip__go" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg>
+  </span>
+</a>
+
+<style>
+  .gstrip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 460px;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .gstrip__card {
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    width: 78px;
+    aspect-ratio: 1.6 / 1;
+    padding: 6px 8px;
+    border: 1px solid rgb(232 207 166 / 0.55);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 60%);
+  }
+
+  .gstrip__card em {
+    font-family: var(--serif);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--champagne);
+  }
+
+  .gstrip__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gstrip__text .eyebrow {
+    font-size: 11px;
+    color: #7a551d;
+  }
+
+  .gstrip__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .gstrip__go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--champagne);
+    transition: transform 0.2s ease;
+  }
+
+  .gstrip:hover .gstrip__go {
+    transform: translateX(3px);
+  }
+</style>

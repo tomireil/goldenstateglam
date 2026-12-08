@@ -1,5 +1,5 @@
 ---
-title: "Microneedling in Fair Oaks: Price, the 2-Hour Visit and Who It Suits"
+title: "Microneedling in Fair Oaks: Price, Visit and Who It Suits"
 description: "Microneedling at Golden State Glam in Fair Oaks: what my $320, 120-minute session includes, how it differs from the shorter visit, and how to book."
 pubDate: 2026-12-04
 updatedDate: 2026-12-07
