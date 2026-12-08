@@ -4,8 +4,6 @@
 // link format takes a service token: /book?service_token=... opens the date picker for that service.
 // Tokens come from the booking site's service list. If a token ever stops working, GlossGenius falls
 // back to the full service list, so a stale token still lands on a page where the visitor can book.
-//
-// The two microneedling services have no token here on purpose. Their pages are on hold.
 import { site } from './site';
 
 const tokens: Record<string, string> = {
@@ -25,15 +23,24 @@ const tokens: Record<string, string> = {
   'chemical-peel': '1000f-168f9645-2336-4d8e-8785-e5b03b4d5845',
   'advanced-italian-skin-renewal': '1000f-74b62dfa-8393-4168-975b-317df3a43a0a',
   'exopeel-premium-skin-renewal': '1000f-50f38469-0ab7-430a-8ab6-09ca93b7d283',
+  // added December 2026, once Veronika confirmed microneedling
+  'microneedling': '1000f-72b16e50-682b-455e-87e0-9e09ce0e1a33',
+  'exosome-therapy-microneedling': '1000f-31a4a77a-8721-4107-9276-c62a1d16b641',
   // packages, by id
   'signature-skin-refresh': '1000f-c3b4d589-3da6-4598-9866-4c4c045f1d0f',
   'signature-skin-maintenance': '1000f-37273cd3-edb9-47fe-b2af-7f9d59a77286',
 };
 
-// These three are set up on GlossGenius with an option to choose first (the peel has six, the other
-// two have one). The date picker won't open until an option is picked, so their links open the
+// These five are set up on GlossGenius with an option to choose first (the peel has six, microneedling
+// has three, the others have one). The date picker won't open until an option is picked, so their links open the
 // option sheet for that service.
-const needsOption = new Set(['chemical-peel', 'facial-sculpting-therapy', 'sculpt-drain-facial']);
+const needsOption = new Set([
+  'chemical-peel',
+  'facial-sculpting-therapy',
+  'sculpt-drain-facial',
+  'microneedling',
+  'exosome-therapy-microneedling',
+]);
 
 /** The booking service list. Used by every Book button that isn't about one service. */
 export const bookingMenuUrl = `${site.bookingUrl}/services`;

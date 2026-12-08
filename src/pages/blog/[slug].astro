@@ -71,7 +71,7 @@ const postExtra = {
   wordCount: post.words,
   isPartOf: { '@id': `${site.url}/blog/#blog` },
   about: serviceRef(svc.slug),
-  mentions: post.links.filter((slug) => slug !== svc.slug && serviceBySlug(slug)?.category !== 'advanced' && serviceBySlug(slug)).map(serviceRef),
+  mentions: post.links.filter((slug) => slug !== svc.slug && serviceBySlug(slug)).map(serviceRef),
 };
 
 // Preview image for sharing and search: the post's own photo, cropped to 1200x630.

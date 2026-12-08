@@ -52,10 +52,8 @@ const list = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
 const own = s.questions ?? [];
 const asks = (re: RegExp) => own.some((x) => re.test(x.q));
-const onHold = s.category === 'advanced';
-const procedure: Faq[] = onHold
-  ? []
-  : [
+const procedure: Faq[] = [
+
       !asks(/happen|includ|step/i) && {
         q: `What happens during the ${s.name}?`,
         a: `In order: ${list(s.includes.map(lower))}. The whole visit is ${s.time}.`,
@@ -137,8 +135,8 @@ const jsonLd = [
     category: category.name,
     image: ogImage,
     areaServed: allCities,
-    // How to book it. Left off the services that are on hold.
-    ...(s.category !== 'advanced' && {
+    // How to book it.
+    ...({
       potentialAction: {
         '@type': 'ReserveAction',
         name: `Book the ${s.name}`,

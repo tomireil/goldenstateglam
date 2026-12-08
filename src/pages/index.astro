@@ -14,7 +14,6 @@ import { priceFrom, priceTo, services } from '../data/facials';
 
 const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.owner}. Facials, peels and skin treatments from ${priceFrom} to ${priceTo} at one studio. Book online.`;
 
-// Services the picker doesn't show, linked in one line under it. The two microneedling services are left out for now.
 // Three photo tiles under the picker for what it doesn't show. Prices are read from the menu.
 const low = (slugs: string[]) =>
   Math.min(...slugs.map((x) => parseInt(services.find((s) => s.slug === x)!.price.replace(/\D/g, ''), 10)));
@@ -36,6 +35,12 @@ const moreTiles = [
     note: `$${low(['back-reset'])}`,
     href: '/services/back-reset/',
     image: 'backReset' as const,
+  },
+  {
+    name: 'Microneedling',
+    note: `from $${low(['microneedling', 'exosome-therapy-microneedling'])}`,
+    href: '/services/#advanced',
+    image: 'microneedling' as const,
   },
 ];
 ---

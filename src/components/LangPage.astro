@@ -47,6 +47,8 @@ export interface LangText {
   closingAccent: string;
   note: string;
   disclaimer: string;
+  /** Other pages worth pointing to, like gift cards and reviews. */
+  more: { label: string; href: string }[];
 }
 
 interface Props {
@@ -208,6 +210,9 @@ const jsonLd = [
       </dl>
       <p class="ltowns">
         {t.towns} <a href="/areas/">{t.directions}</a>
+      </p>
+      <p class="actions lmore">
+        {t.more.map((x) => <a class="link" href={x.href}>{x.label}</a>)}
       </p>
     </div>
   </section>
