@@ -1,0 +1,81 @@
+---
+// A slim card that links to the hydrodermabrasion page: a small photo, two lines, an arrow.
+// Used in the menu, after the first group of facials.
+import { Image } from 'astro:assets';
+import { images } from '../data/images';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+}
+const { eyebrow = 'Looking for a HydraFacial?', title = 'See hydrodermabrasion' } = Astro.props;
+---
+
+<a class="hstrip" href="/hydrodermabrasion/">
+  <Image src={images.facialMask.src} alt="" widths={[160]} sizes="72px" loading="lazy" />
+  <span class="hstrip__text">
+    <span class="eyebrow">{eyebrow}</span>
+    <strong>{title}</strong>
+  </span>
+  <span class="hstrip__go" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg>
+  </span>
+</a>
+
+<style>
+  .hstrip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 460px;
+    padding: 10px 14px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .hstrip :global(img) {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .hstrip__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hstrip__text .eyebrow {
+    font-size: 11px;
+    color: #7a551d;
+  }
+
+  .hstrip__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .hstrip__go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--champagne);
+    transition: transform 0.2s ease;
+  }
+
+  .hstrip:hover .hstrip__go {
+    transform: translateX(3px);
+  }
+</style>

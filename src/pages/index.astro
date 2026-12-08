@@ -42,6 +42,12 @@ const moreTiles = [
     href: '/services/#advanced',
     image: 'microneedling' as const,
   },
+  {
+    name: 'Hydrodermabrasion',
+    note: `in ${services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i))).length} of my services`,
+    href: '/hydrodermabrasion/',
+    image: 'facialMask' as const,
+  },
 ];
 ---
 
@@ -95,7 +101,7 @@ const moreTiles = [
                   loading="lazy"
                 />
                 <span class="more__text">
-                  <strong>{m.name}</strong>
+                  <strong class:list={{ 'is-long': m.name.length > 15 }}>{m.name}</strong>
                   <span>{m.note}</span>
                 </span>
               </a>
@@ -513,6 +519,11 @@ const moreTiles = [
     flex-direction: column;
     gap: 2px;
     font-size: 15px;
+  }
+
+  /* a long single word still has to fit the tile on a phone */
+  .more__text strong.is-long {
+    font-size: 21px;
   }
 
   .more__text strong {

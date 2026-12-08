@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import GiftStrip from '../../components/GiftStrip.astro';
+import HydroStrip from '../../components/HydroStrip.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import {
@@ -117,6 +118,7 @@ const jsonLd = [
               </article>
             ))}
           </div>
+          {gi === 0 && <HydroStrip />}
         </section>
       ))
     }
@@ -187,8 +189,7 @@ const jsonLd = [
 
     <p class="muted small" style="max-width: 640px">
       Book opens my booking site, where you pick a time. The booking screen has the final price and deposit. Questions
-      about a first visit are on the <a href="/faq/">FAQ</a>. Looking for a HydraFacial? See
-      <a href="/hydrodermabrasion/">hydrodermabrasion</a>.
+      about a first visit are on the <a href="/faq/">FAQ</a>.
     </p>
   </section>
   <CtaBand />
