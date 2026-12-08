@@ -1,13 +1,13 @@
 ---
 title: "Korean Glass Skin Facial: Whose Skin Does It Suit?"
-description: "Is a Korean glass skin treatment right for your skin? Who it suits, when to book another facial, and what the visit at Golden State Glam in Fair Oaks includes."
+description: "Who a Korean glass skin facial suits, what the $165, 75-minute visit includes, and the drive from Sacramento to Golden State Glam in Fair Oaks."
 pubDate: 2026-11-30
-updatedDate: 2026-12-07
+updatedDate: 2026-12-08
 service: korean-glass-skin
 image: glassSkin
 ---
 
-A Korean glass skin facial suits skin that feels tight, flaky, dull or tired. It's a hydrating facial, not a breakout facial or a peel. Mine is the [Korean Glass Skin Facial](/services/korean-glass-skin/), $165 and 75 minutes, at my one studio in Fair Oaks. This note is about who it's for, and when to book something else.
+A Korean glass skin facial suits skin that feels tight, flaky, dull or tired. It's a hydrating facial, not a breakout facial or a peel. Mine is the [Korean Glass Skin Facial](/services/korean-glass-skin/), $165 / 75 min, at my one studio in Fair Oaks, about 25 minutes from downtown Sacramento. This note is about who it's for, and when to book something else.
 
 ## What does "glass skin" mean?
 
@@ -33,13 +33,17 @@ My [which facial page](/which-facial/) matches other skin concerns to a facial.
 
 ## What happens during the visit?
 
-In order: cleanse, gentle exfoliation, hydrodermabrasion, layered hydrating serums, a soothing treatment, a nourishing mask, and moisturizer with SPF. The hydrodermabrasion is a gentle, water-based exfoliation done with a Zemits machine, at no extra charge.
+In order: cleanse, gentle exfoliation, hydrodermabrasion, layered hydrating serums, a soothing treatment, a nourishing mask, and moisturizer with SPF. The [hydrodermabrasion](/hydrodermabrasion/) is a gentle, water-based exfoliation done with a Zemits machine, at no extra charge.
 
 There's a shorter note on these steps in [Hydrating Facial in Fair Oaks: What's Included](/blog/hydration-focused-facials/).
 
 ## Can I go straight back to my day?
 
 Yes. There's no downtime, and nothing harsh is used, so redness is unlikely. If you're timing it before photos, there's nothing to wait out after this facial.
+
+## Coming from Sacramento?
+
+The studio is about 25 minutes by car from downtown Sacramento, and parking is free. Clients visit from Sacramento and the towns around Fair Oaks. There's one studio, and every appointment happens there. My [Sacramento page](/areas/sacramento/) has more on getting here.
 
 ## What should I tell you before I book?
 
