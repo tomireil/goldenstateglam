@@ -10,6 +10,11 @@ https://:sub.goldenstateglam.pages.dev/*
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The Personal Agent Protocol discovery file: readable from any origin, so agents and checkers can fetch it.
+/.well-known/poppy.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
 # Security headers for every page.
 /*
   Strict-Transport-Security: max-age=31536000

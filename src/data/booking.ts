@@ -34,7 +34,7 @@ const tokens: Record<string, string> = {
 // These five are set up on GlossGenius with an option to choose first (the peel has six, microneedling
 // has three, the others have one). The date picker won't open until an option is picked, so their links open the
 // option sheet for that service.
-const needsOption = new Set([
+export const needsOption = new Set([
   'chemical-peel',
   'facial-sculpting-therapy',
   'sculpt-drain-facial',

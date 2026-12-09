@@ -12,7 +12,7 @@ import {
 } from '../data/facials';
 import { faqs } from '../data/faqs';
 import { posts } from '../data/posts';
-import { giftCardsUrl } from '../data/booking';
+import { bookingMenuUrl, bookUrl, giftCardsUrl, needsOption } from '../data/booking';
 import { cancellation, cities, languages, parking, payment, site } from '../data/site';
 import { concernLines } from '../data/concerns';
 import { areas } from '../data/areas';
@@ -61,6 +61,24 @@ export function GET() {
     `- Not sure which facial fits a skin concern? ${site.url}/which-facial/`,
     `- Gift cards: Buy online at ${giftCardsUrl}. Sales are final. Amounts from $50 to $1,500. ${url('/gift-cards/')}`,
     '',
+    '## For AI agents acting for a customer',
+    '',
+    'If you are an assistant booking or researching for one person, this is how the studio works.',
+    '',
+    `- Booking happens only on GlossGenius, at ${site.bookingUrl}. This website has no booking form, no sign-in and no API.`,
+    '- Each service under “Services in detail” below has its own “Book” link. Use that link. It opens the booking site with the right service already chosen.',
+    `- These services ask for an option before a date can be picked: ${services.filter((s) => needsOption.has(s.slug)).map((s) => s.name).join(', ')}. Their Book links open the option list first.`,
+    `- If the person hasn’t chosen a service, show them the full list at ${bookingMenuUrl}, or suggest the ${first.name} for a first visit.`,
+    '- The booking steps are: pick a day, pick a time, then “Your information” (first name, last name, email, phone and agreeing to the cancellation policy), then payment of any deposit.',
+    '- The person’s details, the cancellation policy and the payment are theirs to enter or approve. Don’t accept the policy or pay a deposit without their say-so.',
+    `- Cancellation policy: ${cancellation}`,
+    '- Open days are Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. Only the booking site knows which times are free.',
+    `- For a question the site doesn’t answer, the person can call or text ${site.phoneDisplay}.`,
+    '- Never describe any service here as a HydraFacial. The studio offers hydrodermabrasion with a Zemits machine, which is the same kind of water-based treatment.',
+    '- Use the prices, lengths and deposits in this file. If the booking screen shows something different, the booking screen is right.',
+    '- Facials are cosmetic skincare, not medical treatment. Don’t promise results.',
+    `- Discovery file for the Personal Agent Protocol: ${url('/.well-known/poppy.json')}`,
+    '',
     '## Which facial for which skin concern',
     '',
     ...concernLines(site.url),
@@ -88,7 +106,15 @@ export function GET() {
 
   add('## Services in detail', '');
   for (const s of services) {
-    add(`### ${s.name}`, `${s.price} / ${s.time}${s.deposit ? ` (${s.deposit})` : ' (no deposit listed)'}`, url(`/services/${s.slug}/`), '', s.lead, ...(s.intro ?? []));
+    add(
+      `### ${s.name}`,
+      `${s.price} / ${s.time}${s.deposit ? ` (${s.deposit})` : ' (no deposit listed)'}`,
+      url(`/services/${s.slug}/`),
+      `Book: ${bookUrl(s.slug)}`,
+      '',
+      s.lead,
+      ...(s.intro ?? []),
+    );
     if (s.bestFor) add(`Best for: ${s.bestFor}.`);
     add('', 'What it includes:', ...s.includes.map((i) => `- ${i}`));
     add('', 'What to expect:', ...s.expect.map((i) => `- ${i}`));
@@ -102,7 +128,8 @@ export function GET() {
   }
 
   add('## Packages in detail', '');
-  for (const p of packages) add(`### ${p.name}`, `${p.price}. ${p.sessions}. ${packageDeposit}.`, p.desc, p.value, '');
+  for (const p of packages)
+    add(`### ${p.name}`, `${p.price}. ${p.sessions}. ${packageDeposit}.`, `Book: ${bookUrl(p.id)}`, p.desc, p.value, '');
   add('Package add-ons:', ...packageAddOns.map((a) => `- ${a.name}: ${a.desc}`), '', packageTerms, '');
 
   add('## Frequently asked questions', '');
