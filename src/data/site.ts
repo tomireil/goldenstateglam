@@ -27,7 +27,7 @@ export const site = {
   hoursShort: 'Mon, Wed, Fri and Sat, 10 AM to 6 PM',
   hoursLong: 'Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM',
   rating: '5.0',
-  reviewCount: 24,
+  reviewCount: 26,
   // Google Tag Manager container, from Tomislav, November 2026. It holds the Google Analytics tag below.
   // Empty the container ID and no tracking code is added to the site.
   analyticsId: 'GTM-M5XJ2D36',
