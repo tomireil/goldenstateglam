@@ -551,5 +551,11 @@
     "description": "Google reviews of Golden State Glam in Fair Oaks, quoted word for word. 5.0 on Google from 24 reviews (as of Dec 2026).",
     "ogType": "website",
     "jsonld": []
+  },
+  "/privacy/": {
+    "title": "Privacy Policy | Golden State Glam",
+    "description": "How the Golden State Glam website handles your information: no forms or accounts, Google Analytics for visit counts, and booking on GlossGenius.",
+    "ogType": "website",
+    "jsonld": []
   }
 }

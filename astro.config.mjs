@@ -19,10 +19,11 @@ if (newestPost) lastmod['/blog/'] = newestPost;
 // Pages edited by hand. Update the date when you change one.
 Object.assign(lastmod, {
   '/about/': '2026-11-28',
-  '/contact/': '2026-11-28',
+  '/contact/': '2026-12-08',
   '/faq/': '2026-11-28',
   '/gift-cards/': '2026-12-04',
   '/reviews/': '2026-12-05',
+  '/privacy/': '2026-12-08',
   '/areas/fair-oaks/': '2026-12-05',
   '/areas/orangevale/': '2026-12-05',
   '/areas/citrus-heights/': '2026-12-05',

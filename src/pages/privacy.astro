@@ -1,0 +1,148 @@
+---
+// The privacy policy. It describes what this site actually does: analytics through Google Tag Manager,
+// a map from OpenStreetMap on the contact page, and booking on GlossGenius. If any of that changes
+// (a form, a new tracker, a new booking tool), update this page and the date below.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const updated = 'December 8, 2026';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy policy', item: `${site.url}/privacy/` },
+    ],
+  },
+];
+---
+
+<Base path="/privacy/" jsonLd={jsonLd}>
+  <article class="wrap privacy">
+    <header class="privacy__head">
+      <p class="eyebrow eyebrow--rule">Privacy</p>
+      <h1 class="display h-page">Privacy <em>policy</em></h1>
+      <p class="muted">Last updated {updated}</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        This is the privacy policy for {site.url.replace('https://', '')}, the website of {site.name}. The studio is
+        run by {site.legalName}. I’m {site.owner}, the owner, and “I” on this page means me and the business.
+      </p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>This website has no forms and no accounts. You can read every page without giving me your name.</li>
+        <li>I use Google Analytics to see which pages get visited and which buttons get tapped.</li>
+        <li>When you book, you enter your details on GlossGenius, my booking provider, not on this site.</li>
+        <li>I don’t sell your personal information.</li>
+      </ul>
+
+      <h2>What this website collects</h2>
+      <p>
+        The site uses Google Tag Manager to load Google Analytics. Analytics sets cookies in your browser and
+        records things like the pages you view, the site that sent you here, your device and browser type, and
+        your approximate location, such as your city. It also records when someone taps a button to book, call,
+        text, get directions, open a social profile or view gift cards.
+      </p>
+      <p>
+        I use this to understand what’s useful on the site and to improve it. I don’t use it to identify you, and I
+        never see your name, email or phone number through analytics. Google explains{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">how it uses data from sites like this one</a>.
+      </p>
+
+      <h2>Booking and gift cards</h2>
+      <p>
+        Book buttons and the gift card button open my booking site on GlossGenius. What you enter there, such as
+        your name, email, phone number and payment details, is collected by GlossGenius and shared with me so I can
+        manage your appointment. I don’t receive or store your card number. The{' '}
+        <a href="https://glossgenius.com/legal/privacy">GlossGenius privacy policy</a> covers that part.
+      </p>
+
+      <h2>Calls and texts</h2>
+      <p>
+        If you call or text {site.phoneDisplay}, I see your phone number and whatever you send me. I use it to
+        answer you and to manage your appointments.
+      </p>
+
+      <h2>Other services this site relies on</h2>
+      <ul>
+        <li>
+          <strong>Hosting.</strong> The site is delivered by Cloudflare. Like any web host, it processes technical
+          data such as your IP address to deliver pages and keep the site secure. See the{' '}
+          <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.
+        </li>
+        <li>
+          <strong>Map.</strong> The map on the <a href="/contact/">contact page</a> comes from OpenStreetMap. Your
+          browser loads it from their servers, so they receive your IP address. See the{' '}
+          <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap privacy policy</a>.
+        </li>
+        <li>
+          <strong>Links.</strong> Links to Google Maps, Google reviews, Instagram and TikTok take you to those
+          services, and their own policies apply once you’re there.
+        </li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can block or delete cookies in your browser settings. The site works the same without them.</li>
+        <li>
+          You can install Google’s{' '}
+          <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out add-on</a>.
+        </li>
+        <li>
+          You can ask me what information I have about you, or ask me to correct or delete it. Call or text{' '}
+          <a href={site.phoneHref}>{site.phoneDisplay}</a>.
+        </li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>This website isn’t directed at children under 13, and I don’t knowingly collect their information.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If the site starts collecting anything new, I’ll update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      <p>
+        {site.name}<br />
+        {site.fullAddress}<br />
+        <a href={site.phoneHref}>{site.phoneDisplay}</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .privacy {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  }
+
+  .privacy__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .privacy .prose ul {
+    list-style: disc;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .privacy .prose li a {
+    color: #7a551d;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.14em;
+    line-height: 1;
+    text-decoration: none;
+  }
+</style>

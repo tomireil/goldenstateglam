@@ -657,6 +657,13 @@ html.menu-open {
   color: var(--champagne);
 }
 
+/* the small Privacy link in the copyright line gets a thumb-sized tap area */
+.site-footer__privacy {
+  display: inline-block;
+  padding: 12px 6px;
+  margin: -12px -2px;
+}
+
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
