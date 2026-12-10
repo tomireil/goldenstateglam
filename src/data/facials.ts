@@ -231,6 +231,18 @@ export const services: Service[] = [
     slug: 'mens-deep-clean',
     seoTitle: "Men's Facial in Fair Oaks | Men's Deep Clean Facial",
     questions: [
+      {
+        q: 'Do you offer a men’s facial in Fair Oaks?',
+        a: 'Yes. The Men’s Deep Clean Facial is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself at my studio at 7996 California Ave, Suite A, Fair Oaks. The price is $180 for 90 minutes. Beards are welcome. It’s cosmetic skincare, and results vary.',
+      },
+      {
+        q: 'Is there a men’s facial near me in Carmichael, Orangevale or Citrus Heights?',
+        a: 'Yes. I do the Men’s Deep Clean Facial at my studio in Fair Oaks, and it’s my only location. From Carmichael or Orangevale it’s about a 10-minute drive, from Citrus Heights about 10 to 15 minutes, and from downtown Sacramento about 25 minutes. Parking is free. The visit itself is 90 minutes, so plan for the drive as well.',
+      },
+      {
+        q: 'How do I book the men’s facial, and which days are open?',
+        a: 'I see clients Monday, Wednesday, Friday and Saturday, from 10 AM to 6 PM. Book now on this page. It opens the booking page for the Men’s Deep Clean Facial, where you pick a time. Not every hour on an open day is free, so the booking page has the final word. If you have a question first, text me at (916) 304-3810.',
+      },
       { q: 'Should I shave before a men’s facial?', a: 'Shave the day before, not the morning of your visit. Beards are welcome.' },
     ],
     name: 'Men’s Deep Clean Facial',

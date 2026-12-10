@@ -214,7 +214,20 @@ const jsonLd = [
           <p class="sabout__p">The Lift &amp; Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.</p>
         )
       }
+      {
+        s.slug === 'mens-deep-clean' && (
+          <p class="sabout__p">The Men’s Deep Clean Facial is $180 and 90 minutes, with an $80 deposit for new clients.</p>
+        )
+      }
       {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
+      {
+        s.slug === 'mens-deep-clean' && (
+          <p class="sabout__p">
+            Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients
+            visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.
+          </p>
+        )
+      }
       {
         s.slug === 'lift-firm-facial' && (
           <p class="sabout__p">
@@ -235,6 +248,16 @@ const jsonLd = [
           <p class="muted">
             Coming from Folsom? See <a href="/areas/folsom/">the drive from Folsom</a>, or read{' '}
             <a href="/blog/best-facial-near-folsom/">Best Facial near Folsom, CA? Which One Fits You</a>.
+          </p>
+        )
+      }
+      {
+        s.slug === 'mens-deep-clean' && (
+          <p class="muted">
+            Driving in? See the drive from <a href="/areas/carmichael/">Carmichael</a>,{' '}
+            <a href="/areas/orangevale/">Orangevale</a>, <a href="/areas/citrus-heights/">Citrus Heights</a> or{' '}
+            <a href="/areas/sacramento/">Sacramento</a>. For a guide that goes deeper on shaving, read{' '}
+            <a href="/blog/mens-facial-shaving-sensitive-carmichael/">Men’s Facial for Shaving-Sensitive Skin near Carmichael</a>.
           </p>
         )
       }
