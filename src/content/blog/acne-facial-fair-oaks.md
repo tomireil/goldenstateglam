@@ -2,7 +2,7 @@
 title: "What Is an Acne Facial? Breakout-Prone Skin in Fair Oaks"
 description: "What an acne facial includes at Golden State Glam in Fair Oaks: the Clear Skin Facial, $160 for 75 minutes, for breakout-prone skin. What to expect and ask."
 pubDate: 2026-11-30
-updatedDate: 2026-11-30
+updatedDate: 2026-12-10
 service: clear-skin-facial
 image: clearSkin
 ---
@@ -58,6 +58,10 @@ That's a separate visit. The [Back Reset](/services/back-reset/) is my back faci
 
 If breakouts are the reason you're coming, the Clear Skin Facial is built for that. If you're not sure what your skin needs, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. It's a short consultation and a full facial in one visit, and you leave knowing which facial fits.
 
+## Is there an acne facial near me?
+
+If you're in or near Fair Oaks, yes. My one studio is at 7996 California Ave, Suite A, Fair Oaks. It's about 10 minutes from Carmichael and Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom. Parking is free, with plenty on site and street parking too. Drive times for every town are on my [areas page](/areas/).
+
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick the Clear Skin Facial and a time. Not sure it fits? Text me first at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks, with free parking. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.
+Use Book now on this page. It opens the booking page for the Clear Skin Facial, where you pick a time. Not sure it fits? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.
