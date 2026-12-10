@@ -219,7 +219,20 @@ const jsonLd = [
           <p class="sabout__p">The Men’s Deep Clean Facial is $180 and 90 minutes, with an $80 deposit for new clients.</p>
         )
       }
+      {
+        s.slug === 'clear-skin-facial' && (
+          <p class="sabout__p">The Clear Skin Facial is $160 and 75 minutes, with a $50 deposit for new clients.</p>
+        )
+      }
       {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
+      {
+        s.slug === 'clear-skin-facial' && (
+          <p class="sabout__p">
+            Looking for an acne facial in Fair Oaks? I do the Clear Skin Facial myself, at my one studio. People come to
+            me from Carmichael, Orangevale, Citrus Heights, Folsom and Sacramento, and parking is free.
+          </p>
+        )
+      }
       {
         s.slug === 'mens-deep-clean' && (
           <p class="sabout__p">
@@ -258,6 +271,17 @@ const jsonLd = [
             <a href="/areas/orangevale/">Orangevale</a>, <a href="/areas/citrus-heights/">Citrus Heights</a> or{' '}
             <a href="/areas/sacramento/">Sacramento</a>. For a guide that goes deeper on shaving, read{' '}
             <a href="/blog/mens-facial-shaving-sensitive-carmichael/">Men’s Facial for Shaving-Sensitive Skin near Carmichael</a>.
+          </p>
+        )
+      }
+      {
+        s.slug === 'clear-skin-facial' && (
+          <p class="muted">
+            Driving in? See the drive from <a href="/areas/carmichael/">Carmichael</a>,{' '}
+            <a href="/areas/orangevale/">Orangevale</a>, <a href="/areas/citrus-heights/">Citrus Heights</a>,{' '}
+            <a href="/areas/folsom/">Folsom</a> or <a href="/areas/sacramento/">Sacramento</a>. For a longer read on
+            what an acne facial involves, see{' '}
+            <a href="/blog/acne-facial-fair-oaks/">What Is an Acne Facial? Breakout-Prone Skin in Fair Oaks</a>.
           </p>
         )
       }

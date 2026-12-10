@@ -17,7 +17,7 @@ It's $150 for 80 minutes, with a $50 deposit. My studio is in Fair Oaks, [about 
 Start with what bothers you most about your skin. Each concern points to a facial I'd pick for it:
 
 - Clogged pores and blackheads: Signature Deep Cleanse, $180, 90 minutes.
-- Breakouts and congested skin: Clear Skin Facial, $160, 75 minutes.
+- Breakouts and congested skin: [Clear Skin Facial](/services/clear-skin-facial/), $160, 75 minutes.
 - Dull, dry or dehydrated skin: Korean Glass Skin Facial, $165, 75 minutes.
 - Fine lines and skin that's lost some bounce: [Lift & Firm Facial](/services/lift-firm-facial/), $185, 75 minutes.
 - Razor irritation and men's skin: [Men's Deep Clean Facial](/services/mens-deep-clean/), $180, 90 minutes.

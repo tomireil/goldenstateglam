@@ -185,7 +185,19 @@ export const services: Service[] = [
   {
     slug: 'clear-skin-facial',
     questions: [
+      {
+        q: 'Do you offer an acne facial in Fair Oaks?',
+        a: 'Yes. The Clear Skin Facial is my acne facial, for breakouts, blackheads and congested skin, with gentle extractions and a calming mask. I do it myself. The studio is at 7996 California Ave, Suite A, Fair Oaks, and the visit is 75 minutes for $160. It’s cosmetic skincare, and results vary.',
+      },
+      {
+        q: 'Is there an acne facial near me in Carmichael, Citrus Heights or Sacramento?',
+        a: 'Yes. The Clear Skin Facial is done at my one studio in Fair Oaks. By car, Carmichael is about 10 minutes away, Citrus Heights and Rancho Cordova about 10 to 15, Roseville about 20 to 25, and downtown Sacramento about 25. Parking is free, and the visit runs 75 minutes, so leave time for the drive.',
+      },
       { q: 'How many visits will I need?', a: 'Breakout-prone skin responds best to a series. Most clients start with six visits, two weeks apart.' },
+      {
+        q: 'Is there a package for a series of Clear Skin Facials?',
+        a: 'Both of my packages, Signature Skin Refresh and Signature Skin Maintenance, are Signature Deep Cleanse visits. No Clear Skin package is listed, and the Clear Skin Facial is booked as a single visit. Eligible services are provided before purchase, so text me at (916) 304-3810 before you buy a package.',
+      },
       { q: 'Can a facial treat severe acne?', a: 'This is a cosmetic treatment. Severe or painful acne is best seen by a dermatologist first.' },
     ],
     seeAlso: { text: 'Breakouts on your back too? See the', slug: 'back-reset' },
