@@ -191,7 +191,7 @@ export const services: Service[] = [
     seeAlso: { text: 'Breakouts on your back too? See the', slug: 'back-reset' },
     name: 'Clear Skin Facial',
     term: 'acne facial',
-    seoTitle: 'Clear Skin Acne Facial in Fair Oaks | Golden State Glam',
+    seoTitle: "Acne Facial in Fair Oaks | Clear Skin Facial",
     short: 'Clear Skin Facial',
     category: 'signature',
     price: '$160',
@@ -229,6 +229,7 @@ export const services: Service[] = [
   },
   {
     slug: 'mens-deep-clean',
+    seoTitle: "Men's Facial in Fair Oaks | Men's Deep Clean Facial",
     questions: [
       { q: 'Should I shave before a men’s facial?', a: 'Shave the day before, not the morning of your visit. Beards are welcome.' },
     ],
@@ -267,6 +268,7 @@ export const services: Service[] = [
   // ---- Hydration & Glow
   {
     slug: 'korean-glass-skin',
+    seoTitle: "Korean Glass Skin Facial near Sacramento, in Fair Oaks",
     questions: [
       { q: 'What is a Korean glass skin facial?', a: 'It’s a hydrating facial. Lightweight hydrating serums are layered onto the skin, followed by a soothing treatment and a nourishing mask. No strong exfoliants are used.' },
       { q: 'Is it OK for sensitive skin?', a: 'Yes. It’s gentle enough for sensitive skin, and nothing harsh is used.' },
@@ -301,6 +303,7 @@ export const services: Service[] = [
   },
   {
     slug: 'lift-firm-facial',
+    seoTitle: "Anti-Aging Facial in Fair Oaks | Lift & Firm Facial with LED",
     questions: [
       {
         q: 'Is the Lift & Firm Facial a firming facial for fine lines?',
@@ -540,6 +543,7 @@ export const services: Service[] = [
   // ---- Peelings
   {
     slug: 'chemical-peel',
+    seoTitle: "Chemical Peels in Fair Oaks | from $120 | Golden State Glam",
     questions: [
       { q: 'Does a chemical peel hurt?', a: 'Expect light tingling during the peel.' },
       { q: 'How long is the downtime after a chemical peel?', a: 'Expect mild flaking for two to five days. Stop retinol and exfoliating acids five days before your visit.' },

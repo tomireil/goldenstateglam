@@ -22,9 +22,14 @@ const local = area.slug === 'fair-oaks';
 // The newest journal post written for this town, if there is one.
 const townPost = posts.find((p) => p.town === area.slug);
 const path = `/areas/${area.slug}/`;
+// Titles chosen on purpose for these towns; every other town keeps the default pattern.
+const titleOverrides: Record<string, string> = {
+  carmichael: 'Facials near Carmichael, 10 Minutes Away | Golden State Glam',
+  orangevale: 'Facials near Orangevale, 10 Minutes Away | Golden State Glam',
+};
 const title = local
   ? 'Facials in Fair Oaks, CA | Golden State Glam'
-  : `Facials near ${area.name} | Golden State Glam, Fair Oaks`;
+  : titleOverrides[area.slug] ?? `Facials near ${area.name} | Golden State Glam, Fair Oaks`;
 // Sacramento's drive already says "from downtown", so don't add "from Sacramento" or "away".
 const driveFrom = area.drive.includes('from downtown')
   ? `${area.drive} ${area.name}`
