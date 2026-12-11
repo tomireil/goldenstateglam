@@ -34,6 +34,8 @@ Tomislav does not read posts before they go live. The independent review is the 
 - One first-hand detail, and only from `veronika-notes.md`. If the notes have nothing that fits, the post has no first-hand detail. Never invent a client, a story or a quote.
 - First-time clients are pointed to the New Client Signature Facial. Medical questions are pointed to a dermatologist.
 - Set `service:` on purpose. Set `town:` for a town post.
+- Set `image:` to a photo key from `src/data/images.ts` that fits the topic. Don't reuse an image that any of the last six posts used.
+- The Korean Glass Skin corrections are on hold until Tomislav confirms them. Don't refresh that post or page before then.
 - Titles vary. Not every title needs "Fair Oaks".
 - A claim taken from outside the studio links to a reputable source that says exactly that.
 

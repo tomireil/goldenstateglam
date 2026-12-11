@@ -26,6 +26,8 @@ Write `ops/state/social/week-YYYY-MM-DD.md` for the following week (the date is 
 - Every fact from llms.txt as read today. No prices unless copied exactly that day.
 - No medical claims, no promised results, never "HydraFacial".
 - No em dashes.
+- No QR codes on anything viewed on a phone. Feed posts say "Link in bio". Stories name the spot for a link sticker.
+- Microneedling is on the menu and can be mentioned, with the same no-promises care as any other service.
 
 ## First Thursday of the month
 

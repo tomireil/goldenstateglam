@@ -15,6 +15,16 @@ Nothing in this folder is part of the website. The site build ignores it.
 | Thursday morning | Journal refresh | [journal.md](journal.md) |
 | Thursday afternoon | Social pack | [social.md](social.md) |
 
+## What these jobs don't cover
+
+The earlier team also did these. They need a signed-in account or a data connection that the scheduled jobs don't have, so they are not part of this folder yet:
+
+- Editing the Google Business Profile and Bing Places, review replies, and Google posts
+- The daily read-only check of the Google, Bing, Apple Maps and Yelp listings
+- The daily Google Analytics and Search Console report
+- Rebooking, win-back and referral messages for GlossGenius
+- Page upgrades to service and town pages. These go through Tomislav as suggestions.
+
 ## Who is who
 
 - **Veronika Reil** owns the studio and is the licensed esthetician. Some clients and reviews call her Nicole or Nikol. Same person.
