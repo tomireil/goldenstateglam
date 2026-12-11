@@ -4,7 +4,7 @@ About 15 minutes by car, about 7 miles. The studio is at 7996 California Ave, Su
 
 ## Which roads should I take?
 
-Take Greenback Lane or Madison Avenue west. Or take Highway 50 to Sunrise Boulevard and head north. You can stay on surface streets the whole way. Parking is free, with plenty on site and street parking too.
+Take Greenback Lane or Madison Avenue west. Starting on Historic Sutter Street? Head for Greenback Lane first. Or take Highway 50 to Sunrise Boulevard and head north. You can stay on surface streets the whole way. Parking is free, with plenty on site and street parking too.
 
 ## What should I book if my skin is dry or tired?
 

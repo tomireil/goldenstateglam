@@ -1,10 +1,10 @@
 ## How far is the studio from Rancho Cordova?
 
-About 10 to 15 minutes by car, about 4 miles. Rancho Cordova is just across the river, so the drive is mostly one road. The studio is at 7996 California Ave, Suite A, Fair Oaks.
+About 10 to 15 minutes by car, about 4 miles. Rancho Cordova is just across the river, and two main roads get you here. The studio is at 7996 California Ave, Suite A, Fair Oaks.
 
 ## Which way should I drive?
 
-Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks. Parking is free, with plenty on site and street parking too.
+Take Folsom Boulevard to Sunrise Boulevard, then keep heading north across the American River. If you’re starting near Hagan Community Park, Coloma Road leads over to Sunrise Boulevard. Parking is free, with plenty on site and street parking too.
 
 ## What should I book for breakouts on my back?
 

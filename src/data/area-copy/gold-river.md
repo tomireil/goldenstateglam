@@ -4,7 +4,7 @@ About 10 to 15 minutes by car. Gold River sits just across the river from Fair O
 
 ## Which way should I drive?
 
-Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks. Parking is free when you arrive. There’s plenty on site, and street parking too.
+Take Gold Country Boulevard to Sunrise Boulevard, then turn north and cross the American River. Fair Oaks Boulevard comes up soon after. The old Fair Oaks Bridge, built between 1907 and 1909, links Gold River and Fair Oaks for walkers and cyclists. Cars cross on the Sunrise Boulevard Bridge. Parking is free when you arrive. There’s plenty on site, and street parking too.
 
 ## What should I book for dry or mature skin?
 

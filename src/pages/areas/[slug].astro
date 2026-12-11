@@ -37,7 +37,7 @@ const driveFrom = area.drive.includes('from downtown')
 const driveAway = area.drive.includes('from downtown') ? area.drive : `${area.drive} away`;
 const description = local
   ? 'Facials, peels and facial massage in Fair Oaks by licensed esthetician Veronika Reil. Free parking. See the menu, prices and how to book.'
-  : `Looking for a facial near ${area.name}? Golden State Glam is ${driveAway} in Fair Oaks. Facials, peels and facial massage, with free parking.`;
+  : `Looking for a facial near ${area.name}? Golden State Glam is ${driveAway} in Fair Oaks. ${area.metaTail ?? "Facials, peels and facial massage, with free parking."}`;
 
 const picks = ['new-client-signature', 'signature-deep-cleanse', area.alsoSlug].map(serviceBySlug);
 const others = areas.filter((a) => a.slug !== area.slug);
@@ -61,7 +61,8 @@ const faqs = [
         },
       ]),
   { q: 'Is there parking?', a: parking },
-  {
+  // Each town page swaps in one question that is only about that town. Fair Oaks keeps the shared one.
+  area.faq ?? {
     q: 'Which facial should I book first?',
     a: 'Start with the New Client Signature Facial. It’s a skin consultation and a full facial in 80 minutes for $150, and you leave knowing what to book next.',
   },

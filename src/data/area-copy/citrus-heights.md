@@ -4,7 +4,7 @@ About 10 to 15 minutes by car. Citrus Heights borders Fair Oaks to the north, so
 
 ## Which roads should I take?
 
-Head south on Sunrise Boulevard or Fair Oaks Boulevard. Both lead straight toward Fair Oaks. Parking is free when you arrive, with plenty on site and street parking too.
+Head south on Sunrise Boulevard or Fair Oaks Boulevard. Both lead straight toward Fair Oaks. If you’re starting at Rusch Community Park, take Antelope Road to Sunrise Boulevard and keep heading south. Parking is free when you arrive, with plenty on site and street parking too.
 
 ## What should I book for clogged pores?
 

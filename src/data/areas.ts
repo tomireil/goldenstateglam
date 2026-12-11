@@ -18,6 +18,10 @@ export interface Area {
   note: string;
   /** A third facial to show next to the two starting points. */
   alsoSlug: string;
+  /** Last sentences of the meta description, after "Golden State Glam is ... in Fair Oaks." Keep the whole description under 160 characters. */
+  metaTail?: string;
+  /** One question that is only about this town. It replaces the shared "Which facial should I book first?" on the page. */
+  faq?: { q: string; a: string };
 }
 
 export const areas: Area[] = [
@@ -43,6 +47,11 @@ export const areas: Area[] = [
       "Most people come down Hazel Avenue, or take Madison Avenue or Greenback Lane west, then Fair Oaks Boulevard to the studio.",
     note: "Orangevale is right next door, so a facial fits into a lunch break or a school run.",
     alsoSlug: "clear-skin-facial",
+    metaTail: "Plan it around a lunch break. Free parking.",
+    faq: {
+      q: "How long should I plan for a visit from Orangevale?",
+      a: "Plan about 10 minutes each way, plus the facial. The New Client Signature Facial is 80 minutes, and the Signature Deep Cleanse is 90 minutes. Check the length on the booking screen before you pick a time.",
+    },
   },
   {
     slug: "citrus-heights",
@@ -54,6 +63,11 @@ export const areas: Area[] = [
       "Head south on Sunrise Boulevard or Fair Oaks Boulevard. Both lead straight toward Fair Oaks.",
     note: "Citrus Heights borders Fair Oaks to the north, so there’s no freeway involved.",
     alsoSlug: "mens-deep-clean",
+    metaTail: "No freeway needed. Free parking.",
+    faq: {
+      q: "Can I take Sunrise Boulevard from Citrus Heights?",
+      a: "Yes. Sunrise Boulevard and Fair Oaks Boulevard both head south toward the studio. The drive is about 10 to 15 minutes, and no freeway is involved.",
+    },
   },
   {
     slug: "carmichael",
@@ -65,6 +79,11 @@ export const areas: Area[] = [
     route: "Take Fair Oaks Boulevard east. It runs from Carmichael straight to the studio.",
     note: "From Carmichael it’s one road most of the way.",
     alsoSlug: "mens-deep-clean",
+    metaTail: "Fair Oaks Boulevard leads straight here. Free parking.",
+    faq: {
+      q: "Is it an easy drive from Carmichael?",
+      a: "Yes. Fair Oaks Boulevard east takes you most of the way, and the drive is about 10 minutes. Parking is free when you arrive.",
+    },
   },
   {
     slug: "gold-river",
@@ -72,9 +91,14 @@ export const areas: Area[] = [
     name: "Gold River",
     drive: "about 10 to 15 minutes",
     driveShort: "10-15 min",
-    route: "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks.",
+    route: "Take Gold Country Boulevard to Sunrise Boulevard, then turn north and cross the American River. Fair Oaks Boulevard comes up soon after.",
     note: "Gold River sits just across the river from Fair Oaks.",
     alsoSlug: "facial-sculpting-therapy",
+    metaTail: "It’s just across the American River. Free parking.",
+    faq: {
+      q: "Do I cross the American River to get here from Gold River?",
+      a: "Yes. The studio is in Fair Oaks, on the other side of the river from Gold River. Cars cross on the Sunrise Boulevard Bridge, and the drive is about 10 to 15 minutes.",
+    },
   },
   {
     slug: "rancho-cordova",
@@ -84,9 +108,14 @@ export const areas: Area[] = [
     driveShort: "10-15 min",
     miles: "about 4 miles",
     route:
-      "Take Sunrise Boulevard north over the American River, then turn toward Fair Oaks.",
-    note: "Rancho Cordova is just across the river, so the drive is mostly one road.",
+      "Take Folsom Boulevard to Sunrise Boulevard, then keep heading north across the American River. Fair Oaks Boulevard is just past the river.",
+    note: "Rancho Cordova is just across the river, and two main roads get you here.",
     alsoSlug: "back-reset",
+    metaTail: "Take Sunrise Boulevard north. Free parking.",
+    faq: {
+      q: "Do I need the freeway from Rancho Cordova?",
+      a: "No. Folsom Boulevard and Sunrise Boulevard are city streets, so you can skip the freeway. The drive is about 10 to 15 minutes.",
+    },
   },
   {
     slug: "folsom",
@@ -99,6 +128,11 @@ export const areas: Area[] = [
       "Take Greenback Lane or Madison Avenue west, or Highway 50 to Sunrise Boulevard and head north.",
     note: "From Folsom you can stay on surface streets the whole way.",
     alsoSlug: "korean-glass-skin",
+    metaTail: "You can stay on surface streets. Free parking.",
+    faq: {
+      q: "Can I get here from Folsom without Highway 50?",
+      a: "Yes. Take Greenback Lane or Madison Avenue west and you can stay on surface streets the whole way. The drive is about 15 minutes.",
+    },
   },
   {
     slug: "granite-bay",
@@ -110,6 +144,11 @@ export const areas: Area[] = [
       "Take Sierra College Boulevard or Auburn Folsom Road south. Sierra College becomes Hazel Avenue, which brings you down toward Fair Oaks.",
     note: "Granite Bay is the longest drive on this list, and it’s still under half an hour.",
     alsoSlug: "lift-firm-facial",
+    metaTail: "Still under half an hour. Free parking.",
+    faq: {
+      q: "Is Granite Bay too far for a facial?",
+      a: "No. It’s about 20 to 25 minutes by car, the longest drive on my list, and still under half an hour. Please keep my 24-hour cancellation notice in mind when you book.",
+    },
   },
   {
     slug: "roseville",
@@ -120,6 +159,11 @@ export const areas: Area[] = [
     route: "Head south on Sunrise Avenue, which becomes Sunrise Boulevard, and follow it down through Citrus Heights to Fair Oaks.",
     note: "From Roseville you can skip the freeway and stay on Sunrise the whole way.",
     alsoSlug: "sculpt-drain-facial",
+    metaTail: "Follow Sunrise south. Free parking.",
+    faq: {
+      q: "Do I need the freeway from Roseville?",
+      a: "No. Sunrise Avenue becomes Sunrise Boulevard, and it runs south through Citrus Heights to Fair Oaks. The drive is about 20 to 25 minutes.",
+    },
   },
   {
     slug: "sacramento",
@@ -132,6 +176,11 @@ export const areas: Area[] = [
       "Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks.",
     note: "From East Sacramento or Arden the drive is shorter than from downtown.",
     alsoSlug: "deep-relax-sleep-ritual",
+    metaTail: "Take Highway 50 east. Free parking.",
+    faq: {
+      q: "Do I take Highway 50 from Sacramento?",
+      a: "Yes. Highway 50 east is the usual way, and you leave it at Sunrise Boulevard. From downtown the drive is about 25 minutes.",
+    },
   },
 ];
 

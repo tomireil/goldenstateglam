@@ -4,7 +4,7 @@ About 10 minutes by car, about 5 miles. The studio is at 7996 California Ave, Su
 
 ## What’s the easiest way here?
 
-Take Fair Oaks Boulevard east. It runs from Carmichael straight into Fair Oaks. From Carmichael it’s one road most of the way.
+Take Fair Oaks Boulevard east. It runs from Carmichael straight into Fair Oaks. From Carmichael it’s one road most of the way. If you’re starting near Carmichael Park, take Grant Avenue to Fair Oaks Boulevard.
 
 ## What should I book if razors irritate my skin?
 

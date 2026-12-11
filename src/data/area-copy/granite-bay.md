@@ -4,7 +4,7 @@ About 20 to 25 minutes by car. That’s still under half an hour. The studio is 
 
 ## Which roads should I take?
 
-Take Sierra College Boulevard or Auburn Folsom Road south. Sierra College becomes Hazel Avenue, which brings you down toward Fair Oaks. Parking is free, with plenty on site and street parking too.
+Take Sierra College Boulevard or Auburn Folsom Road south. Sierra College becomes Hazel Avenue, which brings you down toward Fair Oaks. From Granite Bay Beach on Folsom Lake, take Douglas Boulevard to Auburn Folsom Road. Parking is free, with plenty on site and street parking too.
 
 ## What should I book for fine lines and tired skin?
 

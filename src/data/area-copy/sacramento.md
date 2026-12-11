@@ -4,7 +4,7 @@ About 25 minutes from downtown by car, about 15 miles. From East Sacramento or A
 
 ## What’s the route?
 
-Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks. Parking is free, with plenty on site and street parking too.
+Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks. If you’re starting at the State Capitol, Highway 50 east is your road out of downtown. Parking is free, with plenty on site and street parking too.
 
 ## Is it worth driving out for one facial?
 

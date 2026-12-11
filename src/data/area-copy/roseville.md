@@ -4,13 +4,13 @@ About 20 to 25 minutes by car. The studio is at 7996 California Ave, Suite A, Fa
 
 ## Which road should I take?
 
-Head south on Sunrise Avenue, which becomes Sunrise Boulevard. Follow it down through Citrus Heights to Fair Oaks. You can skip the freeway and stay on Sunrise the whole way. Parking is free, with plenty on site and street parking too.
+Head south on Sunrise Avenue, which becomes Sunrise Boulevard. Follow it down through Citrus Heights to Fair Oaks. You can skip the freeway and stay on Sunrise the whole way. If you’re starting at Royer Park, take Douglas Boulevard to Sunrise Avenue first. Parking is free, with plenty on site and street parking too.
 
 ## What should I book for a puffy face or facial tension?
 
 Book the [Sculpt & Drain Facial](/services/sculpt-drain-facial/). It’s $150 and 60 minutes. It pairs gua sha with lymphatic-style massage for your face, neck and shoulders. Warm towels start the visit and a cooling mask ends it.
 
-Your jawline can look less puffy, and your face can feel relaxed. Results vary. They’re temporary and can build with regular visits. It’s a cosmetic massage, not medical lymphatic drainage. It’s not recommended over active breakouts or irritated skin. Drink plenty of water afterward.
+Your face can feel relaxed. Results vary, and any change is temporary. It’s a cosmetic massage, not medical lymphatic drainage. It’s not recommended over active breakouts or irritated skin. Drink plenty of water afterward.
 
 ## Which massage is right for me?
 

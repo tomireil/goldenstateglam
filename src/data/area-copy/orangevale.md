@@ -4,7 +4,7 @@ About 10 minutes by car, about 3 miles. Orangevale is right next door. The studi
 
 ## Which way do people come?
 
-Most people come down Hazel Avenue. Others take Madison Avenue or Greenback Lane west, then Fair Oaks Boulevard to the studio. Pick whichever road you already use.
+Most people come down Hazel Avenue. Orangevale Community Park has a parking area on that road, at 7208 Hazel Avenue. Others take Madison Avenue or Greenback Lane west, then Fair Oaks Boulevard to the studio. Pick whichever road you already use.
 
 ## Does a facial fit into a lunch break or a school run?
 
