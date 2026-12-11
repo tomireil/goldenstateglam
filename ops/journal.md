@@ -1,4 +1,4 @@
-# Journal: new post on Tuesday, refresh on Thursday
+# Journal: four posts a week
 
 Read [README.md](README.md) first. Its rules apply here.
 
@@ -13,17 +13,12 @@ Tomislav does not read posts before they go live. The independent review is the 
 
 ## 2. Pick the work
 
-**Tuesday: one new post.**
+**Monday, Tuesday, Thursday and Friday: one new post each day.** This is the pace Tomislav set on December 5.
 
 - Take the best unused topic from `topics.md`. If there is none, pick a "facial plus town" or "concern plus town" question that no post answers, for a service that is on the menu.
 - One town post per town until all ten have one. Check the `town:` front matter of existing posts to see which are done.
-- If an existing post already answers the question, don't write a second one. Refresh that post instead.
-
-**Thursday: one refresh.**
-
-- Pick the post that is most out of date or thinnest against today's llms.txt. Fix facts first, then add what a reader would still be missing.
-- Set `updatedDate` to today and note what changed in the log.
-- If nothing needs a refresh, write one suggestion file in `ops/state/suggestions/` for a service page, a town page or an FAQ answer instead. Suggestions are not published.
+- If an existing post already answers the question, don't write a second one. Refresh that post instead: fix facts against today's llms.txt first, add what a reader would still be missing, set `updatedDate` to today, and note what changed in the log. A refresh counts as that day's post.
+- Four posts a week only works if each one is useful. If there is no topic worth a post that day, publish nothing and say so in the report. Never pad.
 
 ## 3. Write
 

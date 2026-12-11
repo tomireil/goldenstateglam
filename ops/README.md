@@ -10,9 +10,8 @@ Nothing in this folder is part of the website. The site build ignores it.
 | --- | --- | --- |
 | Monday morning | Site audit | [audit.md](audit.md) |
 | Monday late morning | Scorecard | [scorecard.md](scorecard.md) |
-| Tuesday | New journal post | [journal.md](journal.md) |
+| Monday, Tuesday, Thursday, Friday at midday | New journal post | [journal.md](journal.md) |
 | Wednesday | Listings and links | [listings-links.md](listings-links.md) |
-| Thursday morning | Journal refresh | [journal.md](journal.md) |
 | Thursday afternoon | Social pack | [social.md](social.md) |
 
 ## What these jobs don't cover
