@@ -1,7 +1,7 @@
 name: Publish journal posts
 
 # A reviewed journal post arrives as a branch named content/<something>.
-# This job checks it and, if it passes, puts it on main. The site then publishes as usual.
+# This job checks it and, if it passes, puts it on main, then starts the deploy.
 # A branch that changes anything other than journal posts is refused.
 
 on:
@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publish:
@@ -63,3 +64,9 @@ jobs:
           git commit -m "Publish journal: $(sed 's#.*/##; s#\.md$##' /tmp/published.txt | paste -sd, -)" -m "Checked and published automatically from $GITHUB_REF_NAME."
           git push origin main || { git pull --rebase origin main && git push origin main; }
           git push origin --delete "$GITHUB_REF_NAME"
+
+      # A push made by this job does not start other workflows by itself, so the deploy is started here.
+      - name: Start the deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

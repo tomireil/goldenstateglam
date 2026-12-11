@@ -1,0 +1,82 @@
+name: Deploy site
+
+# Builds the site and uploads it to Cloudflare Pages.
+# Runs on every push to main, and when the journal publisher or a person starts it by hand.
+# Pushes that only touch the ops folder or the README don't deploy.
+#
+# One-time setup, under Settings > Secrets and variables > Actions:
+#   secret   CLOUDFLARE_API_TOKEN     a Cloudflare token with "Cloudflare Pages: Edit"
+#   secret   CLOUDFLARE_ACCOUNT_ID    the Cloudflare account ID
+#   variable CLOUDFLARE_PAGES_PROJECT only if the Pages project is not called "goldenstateglam"
+# Until both secrets exist this job does nothing and says so.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "ops/**"
+      - "README.md"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'goldenstateglam' }}
+    steps:
+      - name: Check the Cloudflare secrets are set
+        id: ready
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Not deployed. Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to turn automatic deploys on."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out main
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          check-latest: true
+          cache: npm
+
+      - name: Build the site. The build stops if anything breaks a rule.
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload to Cloudflare Pages
+        if: steps.ready.outputs.ok == 'true'
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PAGES_PROJECT" --branch=main --commit-hash="$(git rev-parse HEAD)" --commit-message="$(git log -1 --pretty=%s | cut -c1-120)"
+
+      - name: Check the live site answers
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sleep 20
+          for path in / /services/ /llms.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "https://goldenstateglam.com$path")
+            echo "$path -> $code"
+            if [ "$code" != "200" ]; then
+              echo "::error::https://goldenstateglam.com$path answered $code after the deploy."
+              exit 1
+            fi
+          done
