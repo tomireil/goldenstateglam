@@ -2,11 +2,14 @@
 title: "Looking for a HydraFacial in Fair Oaks? Read This First"
 description: "Golden State Glam in Fair Oaks offers hydrodermabrasion with a Zemits machine, the same kind of treatment as a HydraFacial, in six facials. Book online."
 pubDate: 2026-11-28
-updatedDate: 2026-12-07
+updatedDate: 2026-12-11
 image: facialMask
+service: signature-deep-cleanse
 ---
 
-Yes, I offer this kind of facial at my Fair Oaks studio. I use a Zemits hydrodermabrasion machine, and it's part of six of my facials. It isn't the HydraFacial brand, so here's what that means for you.
+Yes, I offer this kind of facial at my Fair Oaks studio. It's called [hydrodermabrasion](/hydrodermabrasion/), a gentle, water-based exfoliation. I use a Zemits machine, and it's part of six of my facials. It isn't the HydraFacial brand, so here's what that means for you.
+
+If a deep clean is what you're after, the one to book is the [Signature Deep Cleanse](/services/signature-deep-cleanse/). It's a 90-minute deep cleansing facial for $180, and hydrodermabrasion is part of every visit.
 
 ## Is it a HydraFacial?
 
@@ -18,11 +21,11 @@ So if you searched "HydraFacial near me" because you want that water-based deep 
 
 ## What is hydrodermabrasion?
 
-It's a gentle, water-based exfoliation. It lifts dead skin and debris without scrubbing. There's more on my [hydrodermabrasion page](/hydrodermabrasion/).
+It's a gentle, water-based exfoliation. It lifts dead skin and debris without scrubbing. Nothing gritty is rubbed across your skin.
 
 ## Where is it on your menu?
 
-In six facials, listed on my [hydrodermabrasion page](/hydrodermabrasion/). If a deep clean is what you're after, the one to book is the [Signature Deep Cleanse](/services/signature-deep-cleanse/). It's a 90-minute deep cleansing facial for $180.
+In six facials, listed on my [hydrodermabrasion page](/hydrodermabrasion/). For a deep clean, the Signature Deep Cleanse is the one.
 
 It includes:
 
@@ -50,6 +53,10 @@ Clogged pores, blackheads, oily skin and uneven texture.
 
 If hydration is your real goal and your pores are fine, look at the [Korean Glass Skin Facial](/services/korean-glass-skin/) instead. It layers hydrating serums and uses nothing harsh.
 
+## Is the studio near me?
+
+My one studio is at 7996 California Ave, Suite A, Fair Oaks. From Carmichael or Orangevale it's about 10 minutes by car, and from Folsom about 15. The [areas page](/areas/) lists the other nearby towns.
+
 ## What should I know before I come?
 
 - Skip retinol and exfoliating acids for three days before your visit.
@@ -60,4 +67,4 @@ New to the studio? You can also start with the [New Client Signature Facial](/se
 
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick a service and a time. Questions first? Text me at (916) 304-3810.
+Use Book now on this page. It opens the booking page for the Signature Deep Cleanse, where you pick a time. Questions first? Text me at (916) 304-3810.

@@ -26,6 +26,7 @@ const STATIC_ROUTES = new Set([
   "/which-facial/",
   "/hydrodermabrasion/",
   "/areas/",
+  "/gift-cards/",
 ]);
 
 // Every service on the menu, microneedling included. Veronika confirmed those in November 2026.
