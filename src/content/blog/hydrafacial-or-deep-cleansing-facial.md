@@ -9,7 +9,7 @@ service: signature-deep-cleanse
 
 Yes, I offer this kind of facial at my Fair Oaks studio. It's called [hydrodermabrasion](/hydrodermabrasion/), a gentle, water-based exfoliation. I use a Zemits machine, and it's part of six of my facials. It isn't the HydraFacial brand, so here's what that means for you.
 
-If a deep clean is what you're after, the one to book is the [Signature Deep Cleanse](/services/signature-deep-cleanse/). It's a 90-minute deep cleansing facial for $180, and hydrodermabrasion is part of every visit.
+If you're coming back and a deep clean is what you're after, the one to book is the [Signature Deep Cleanse](/services/signature-deep-cleanse/). It's a 90-minute deep cleansing facial for $180, and hydrodermabrasion is part of every visit.
 
 ## Is it a HydraFacial?
 
@@ -25,7 +25,7 @@ It's a gentle, water-based exfoliation. It lifts dead skin and debris without sc
 
 ## Where is it on your menu?
 
-In six facials, listed on my [hydrodermabrasion page](/hydrodermabrasion/). For a deep clean, the Signature Deep Cleanse is the one.
+In six facials, listed on my [hydrodermabrasion page](/hydrodermabrasion/). For a deep clean on a return visit, the Signature Deep Cleanse is the one.
 
 It includes:
 
@@ -74,7 +74,7 @@ My one studio is at 7996 California Ave, Suite A, Fair Oaks. From Carmichael or 
 - Slight redness after extractions is normal. It usually fades within a few hours.
 - Most clients come back every four to six weeks.
 
-New to the studio? You can also start with the [New Client Signature Facial](/services/new-client-signature/). I look at your skin first and tell you what to book next.
+New to the studio? Start with the [New Client Signature Facial](/services/new-client-signature/), or the [Men's Deep Clean Facial](/services/mens-deep-clean/) if you're a man. I look at your skin first and tell you what to book next.
 
 ## Ready to book?
 
