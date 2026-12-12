@@ -7,7 +7,7 @@ import Stars from '../components/Stars.astro';
 import FacialGallery from '../components/FacialGallery.astro';
 import FaqList from '../components/FaqList.astro';
 import { images } from '../data/images';
-import { cities, reviews, site, visitSteps, visitFrom } from '../data/site';
+import { cities, languages, reviews, site, visitSteps, visitFrom, years } from '../data/site';
 import { bookingMenuUrl } from '../data/booking';
 import { faqJsonLd, homeFaqs } from '../data/faqs';
 import { priceFrom, priceTo, services } from '../data/facials';
@@ -60,10 +60,16 @@ const moreTiles = [
       <div class="actions">
         <a class="btn btn--lg" href="/services/">Book your facial <Arrow /></a>
       </div>
+      <!-- Four facts at a glance. Every number comes from the shared business facts, so none can drift. -->
+      <dl class="hero__stats">
+        <div><dt>{site.rating}</dt><dd>on Google</dd></div>
+        <div><dt>{site.reviewCount}</dt><dd>reviews</dd></div>
+        <div><dt>{years}</dt><dd>years</dd></div>
+        <div><dt>{languages.length}</dt><dd>languages</dd></div>
+      </dl>
     </div>
     <div class="hero__art">
       <div class="hero__ring" aria-hidden="true"></div>
-      <div class="hero__disc" aria-hidden="true"></div>
       <Image
         class="hero__main arch"
         src={images.hero.src}
@@ -73,20 +79,31 @@ const moreTiles = [
         loading="eager"
         fetchpriority="high"
       />
+      <!-- A slowly turning seal. Decoration only: the rating it shows is in the facts row as text. -->
+      <div class="hero__seal" aria-hidden="true">
+        <svg class="hero__seal-ring" viewBox="0 0 132 132">
+          <defs><path id="seal-arc" d="M66,66 m-51,0 a51,51 0 1,1 102,0 a51,51 0 1,1 -102,0"></path></defs>
+          <text><textPath href="#seal-arc" textLength="308">Golden State Glam ✦ Facials in Fair Oaks ✦</textPath></text>
+        </svg>
+        <span class="hero__seal-num">{site.rating}</span>
+        <svg class="hero__seal-stars" width="52" height="10" viewBox="0 0 84 16">
+          {[0, 17, 34, 51, 68].map((x) => <path transform={`translate(${x})`} d="M8 1.5l2 4.2 4.6.6-3.4 3.2.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.3 6 5.7z" />)}
+        </svg>
+      </div>
     </div>
   </section>
 
   <!-- Facial menu -->
   <section id="facials" class="bg-sand menu-band">
    <div class="wrap section menu-section">
-    <div class="menu-section__head">
+    <div class="menu-section__head reveal">
       <div class="stack" style="gap: 16px">
         <p class="eyebrow">Facials, peels &amp; facial massage</p>
         <h2 class="display h-section">Find the treatment that <em>fits your skin</em></h2>
       </div>
     </div>
     <FacialGallery />
-    <div class="more">
+    <div class="more reveal">
       <h3 class="eyebrow more__label">More on the menu</h3>
       <div class="more__row">
         <div class="more__grid">
@@ -125,7 +142,7 @@ const moreTiles = [
   <!-- About -->
   <section id="about">
     <div class="wrap section split">
-      <div class="stack">
+      <div class="stack reveal">
         <!-- One heading: "Meet your esthetician Veronika Reil". The label and the name are styled separately. -->
         <h2 class="about__title">
           <span class="eyebrow">Meet your esthetician</span>{' '}
@@ -140,7 +157,7 @@ const moreTiles = [
           <a class="btn btn--outline" href="/about/">About Veronika</a>
         </div>
       </div>
-      <div class="about__photo framed">
+      <div class="about__photo framed reveal">
         <Image
           src={images.studioCover.src}
           alt={images.studioCover.alt}
@@ -155,11 +172,11 @@ const moreTiles = [
   <!-- Reviews -->
   <section id="reviews" class="bg-sand">
    <div class="wrap section stack" style="gap: clamp(32px, 4vw, 56px)">
-    <div class="reviews__head">
+    <div class="reviews__head reveal">
       <a class="link" href={site.reviewsUrl} style="text-decoration: none" aria-label="Read the Google reviews"><Stars /></a>
       <h2 class="display h-section">Kind words from <em>clients</em></h2>
     </div>
-    <div class="reviews" role="region" aria-label="Client reviews" tabindex="0">
+    <div class="reviews reveal" role="region" aria-label="Client reviews" tabindex="0">
       {
         reviews.map((r, i) => (
           <figure class:list={['review', { 'review--dark': i % 3 === 1, 'review--more': i >= 6 }]}>
@@ -182,7 +199,7 @@ const moreTiles = [
 
   <!-- Studio -->
   <section id="studio" class="wrap section">
-    <div class="studio">
+    <div class="studio reveal">
       <Image
         class="studio__photo"
         src={images.stillLife.src}
@@ -264,14 +281,193 @@ const moreTiles = [
     border-radius: 999px 999px 28px 28px;
   }
 
-  .hero__disc {
+  /* four facts in a row, set between hairlines */
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 470px;
+    margin: 6px 0 0;
+    border-block: 1px solid var(--line-strong);
+  }
+
+  .hero__stats div {
+    padding: 18px 0 16px 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .hero__stats div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero__stats dt {
+    font-family: var(--serif);
+    font-size: 38px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .hero__stats dd {
+    margin: 7px 0 0;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7a551d;
+  }
+
+  /* the seal: a dark disc with the name set around it, turning slowly */
+  .hero__seal {
     position: absolute;
-    left: 6%;
-    bottom: 10%;
-    width: 46%;
+    left: 2%;
+    bottom: 6%;
+    z-index: 2;
+    width: 150px;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--sand-deep);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    background: var(--ink);
+    color: var(--champagne);
+    box-shadow: 0 18px 40px -18px rgba(43, 26, 23, 0.7);
+  }
+
+  .hero__seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: seal-turn 30s linear infinite;
+  }
+
+  .hero__seal-ring text {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+
+  .hero__seal-num {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 0.9;
+    color: var(--cream);
+  }
+
+  .hero__seal-stars {
+    fill: currentColor;
+  }
+
+  @keyframes seal-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* The top of the page arrives in order: photo, rating, headline, button, facts, seal.
+     CSS only, so nothing waits on a script, and it all stands still for people who ask for less motion. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes hero-photo {
+    from {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes hero-seal {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-30deg);
+    }
+  }
+
+  .hero__text > *,
+  .hero__stats div {
+    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__text > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .hero__text > :nth-child(3) {
+    animation-delay: 0.26s;
+  }
+
+  .hero__text > .hero__stats {
+    animation: none;
+  }
+
+  .hero__stats div:nth-child(1) {
+    animation-delay: 0.42s;
+  }
+
+  .hero__stats div:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .hero__stats div:nth-child(3) {
+    animation-delay: 0.58s;
+  }
+
+  .hero__stats div:nth-child(4) {
+    animation-delay: 0.66s;
+  }
+
+  .hero__art :global(.hero__main) {
+    animation: hero-photo 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__ring {
+    animation: hero-rise 1.2s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__seal {
+    animation: hero-seal 1s 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+
+  /* Further down, each block eases up into place as it scrolls into view.
+     It runs on the browser's own scroll timeline, so there is no script, and a browser
+     without that feature simply shows the page as it always was. */
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-in linear both;
+      }
+
+      /* Kept as its own rule on purpose. Folded into the shorthand above, browsers drop the whole thing. */
+      section .reveal {
+        animation-timeline: view();
+        animation-range: entry 0% cover 24%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__text > *,
+    .hero__stats div,
+    .hero__ring,
+    .hero__seal,
+    .hero__seal-ring,
+    .hero__art :global(.hero__main) {
+      animation: none;
+    }
   }
 
   .hero__art :global(.hero__main) {
@@ -341,9 +537,11 @@ const moreTiles = [
       max-width: none;
       margin-inline: calc(50% - 50vw);
       aspect-ratio: auto;
-      /* Sized so the rating, headline and button all fit on the first screen. */
+      /* Sized so the headline, button and facts row all fit on the first screen. */
       height: 300px;
-      height: clamp(200px, calc(100svh - 330px), 440px);
+      height: clamp(200px, calc(100svh - 430px), 400px);
+      /* the photo eases in from slightly larger; this keeps that from widening the page */
+      overflow: clip;
     }
 
     .hero__art::after {
@@ -365,7 +563,6 @@ const moreTiles = [
     }
 
     .hero__ring,
-    .hero__disc,
     .hero__quote,
     .hero__art :global(.hero__small) {
       display: none;
@@ -376,7 +573,7 @@ const moreTiles = [
       position: relative;
       /* The photo comes later in the HTML, so without this Safari paints its fade over the rating. */
       z-index: 1;
-      margin-top: -56px;
+      margin-top: -30px;
       gap: 14px;
     }
 
@@ -390,10 +587,57 @@ const moreTiles = [
       display: none;
     }
 
+    /* the facts row carries the rating on phones */
     .hero__rating {
-      min-height: 44px;
-      margin-bottom: -8px;
-      white-space: nowrap;
+      display: none;
+    }
+
+    .hero__stats {
+      max-width: none;
+      margin-top: 4px;
+    }
+
+    .hero__stats div {
+      padding: 14px 0 12px;
+      text-align: center;
+    }
+
+    .hero__stats dt {
+      font-size: 30px;
+    }
+
+    .hero__seal {
+      left: auto;
+      right: 16px;
+      bottom: 46px;
+      width: 108px;
+    }
+
+    .hero__seal-num {
+      font-size: 31px;
+    }
+
+    .hero__seal-stars {
+      width: 40px;
+      height: 8px;
+    }
+
+    /* the narrowest phones: a smaller seal, and labels that stay on one line */
+    @media (max-width: 359px) {
+      .hero__seal {
+        right: 12px;
+        bottom: 40px;
+        width: 92px;
+      }
+
+      .hero__seal-num {
+        font-size: 26px;
+      }
+
+      .hero__stats dd {
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
     }
 
     .hero__text .actions {
