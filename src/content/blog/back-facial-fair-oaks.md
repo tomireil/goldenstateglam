@@ -1,64 +1,46 @@
 ---
-title: "What Is a Back Facial? What to Expect in Fair Oaks"
-description: "A back facial is deep cleansing, extractions and a mask. Here’s what the Back Reset at Golden State Glam in Fair Oaks includes, costs and feels like."
+title: "Planning a Back Facial in Fair Oaks: When to Book Before an Event"
+description: "Planning a back facial in Fair Oaks? When to book the Back Reset before a wedding or vacation, what to plan for on the day, and cost and cancellation."
 pubDate: 2026-11-28
-updatedDate: 2026-12-07
+updatedDate: 2026-12-11
 service: back-reset
 image: backReset
 ---
 
-A back facial gives your back the same steps your face gets in a facial: a deep cleanse, exfoliation, extractions and a mask. Mine is called the [Back Reset](/services/back-reset/). It's 60 minutes and $160.
-
-## Why would I need a back facial?
-
-Your back is hard to reach and quick to break out. You can't see it well, and you can't clean it the way you clean your face.
-
-The [Back Reset](/services/back-reset/) is best for back breakouts, clogged pores and rough texture.
-
-## What happens during the Back Reset?
-
-Here's the order.
-
-1. A deep cleanse
-2. An enzyme or light peel
-3. Steam, to soften the skin
-4. Extractions
-5. High frequency or LED light
-6. A purifying mask
-7. Hydration
-
-The peel and steam come first so extractions are easier on your skin. The light and the mask come after, to help calm things down.
-
-## Does it hurt?
-
-Steam softens your skin before extractions, and a mask calms it afterward. Mild redness can last a few hours.
-
-## What should I wear?
-
-A loose top.
-
-## What should I do afterward?
-
-Skip heavy workouts and hot showers for the rest of the day. That's the main thing.
+A back facial is deep cleansing, extractions and a mask for your back. Mine is called the [Back Reset](/services/back-reset/), and it takes 60 minutes. This guide is about planning around it: when to book before a wedding, a vacation or a season when your back shows, and what to plan for on the day. The steps of the visit are on the [Back Reset page](/services/back-reset/).
 
 ## When should I book before an event?
 
-For a wedding or a vacation, book it one to two weeks ahead. That leaves your skin time to settle.
+Book it one to two weeks ahead of a wedding or vacation. That leaves your skin time to settle before the day.
 
-## I break out on my face too. Can I do both?
+Count back from the date. For a Saturday wedding, look at open days from two Saturdays before to the Saturday one week before. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM, and closed Tuesday, Thursday and Sunday. An open day doesn't mean every hour is free, so check the booking page for current times. Can't find a time before your date? Text me at (916) 304-3810.
 
-Yes, as two bookings. The [Clear Skin Facial](/services/clear-skin-facial/) is my facial for breakouts and congested skin. It's 75 minutes and $160.
+## What if I want it for a season, not one date?
 
-Breakout-prone skin responds best to a series, so ask me how to space them.
+Some people want their back ready for a stretch of weeks: summer tops and dresses, a beach or pool trip, a holiday party with an open back. Pick the first date that matters and work out your timing from there.
 
-## Is this a medical treatment?
+Results vary, so I can't promise how your skin will look. If you're unsure how the visit fits your plans, ask me before you book.
 
-No. It's cosmetic skincare. Severe or painful acne is best seen by a dermatologist first. And tell me if you use prescription acne medication.
+## What should I plan for on the day?
 
-## Is there a deposit?
+Wear a loose top. Skip heavy workouts and hot showers for the rest of the day, so choose a day when you don't need either.
 
-The booking menu lists a $50 deposit for new clients. Whatever the booking screen shows is the one to follow.
+Mild redness can last a few hours.
+
+The visit is 60 minutes. Parking is free, with plenty on site, and street parking too. The [drive times page](/areas/) shows how far the studio is from each town.
+
+## What does it cost, and what if my plans change?
+
+The Back Reset is $160. The booking menu lists a $50 deposit for new clients, and whatever the booking screen shows is the one to follow.
+
+If you're new to the studio, the first-visit facial is the [New Client Signature Facial](/services/new-client-signature/), or the [Men’s Deep Clean Facial](/services/mens-deep-clean/) for men.
+
+If your plans change, please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.
+
+## What if I break out on my face too?
+
+The Back Reset page has a short guide to choosing between it and the [Clear Skin Facial](/services/clear-skin-facial/). Both are cosmetic skincare. For severe or painful acne, see a dermatologist first.
 
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick the Back Reset and a time. The studio is at 7996 California Ave, Suite A, Fair Oaks.
+Use Book now on this page. It opens the booking page for the Back Reset, where you pick a time. The studio is at 7996 California Ave, Suite A, Fair Oaks.
