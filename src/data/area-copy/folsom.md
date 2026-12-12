@@ -24,6 +24,8 @@ For a longer comparison, read [Best Facial near Folsom, CA? Which One Fits You](
 
 The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. It’s my most thorough clean. Most clients come back every four to six weeks, so plan the drive into your calendar. My [how often to get a facial](/blog/how-often-should-you-get-a-facial/) post covers the timing.
 
+Two more options on my menu: the [Men’s Deep Clean Facial](/services/mens-deep-clean/), a deep cleansing facial for men, and the [Back Reset](/services/back-reset/) for back breakouts, clogged pores and rough texture.
+
 ## How do I book, and is there a deposit?
 
 Tap Book now on the facial you want. That opens my booking site so you can pick a time. The New Client Signature Facial lists a $50 deposit, and most other facials list $50 or $80. Follow whatever the booking screen shows for the deposit and price. If you’re unsure which facial to book, text me first. The [FAQ page](/faq/) has more on deposits and timing.

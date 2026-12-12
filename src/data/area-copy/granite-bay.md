@@ -22,6 +22,8 @@ Wondering about timing? Read [how often you should get a facial](/blog/how-often
 
 The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. Most clients come back every four to six weeks. Skip retinol and exfoliating acids for three days before your visit.
 
+My menu also has the [Men’s Deep Clean Facial](/services/mens-deep-clean/), with added care for beards and shaving areas, and the [Back Reset](/services/back-reset/), a back facial for back breakouts and clogged pores.
+
 ## Can I buy visits together?
 
 Yes. If you already know you’ll come back, Signature Skin Refresh covers three Signature Deep Cleanse visits for $510, and Signature Skin Maintenance covers six for $990. The six-visit package is listed as the best value if facials are part of your routine, and most clients come back every four to six weeks. Package terms are provided before purchase. Both are on the [menu](/services/).

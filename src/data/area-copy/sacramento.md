@@ -20,6 +20,8 @@ It’s a relaxation ritual first and skincare second. It isn’t medical care fo
 
 The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. It’s for clogged pores, blackheads and dull skin. Extractions happen where needed. My post on [what a facial costs in Fair Oaks](/blog/facial-cost-fair-oaks/) lays out the whole menu, and the [which facial page](/which-facial/) matches skin concerns to facials.
 
+Men’s skin gets the [Men’s Deep Clean Facial](/services/mens-deep-clean/). If your back is the concern, book the [Back Reset](/services/back-reset/), my back facial.
+
 ## Who will do my facial?
 
 I will. I’m Veronika Reil, a licensed esthetician, and some clients know me as Nicole or Nikol. That’s still me. More is [on the about page](/about/).

@@ -16,6 +16,8 @@ Skip retinol and exfoliating acids for three days before your visit. Most client
 
 The [Men’s Deep Clean Facial](/services/mens-deep-clean/) is $180 and 90 minutes. It gives extra care to the beard and shaving areas. Shave the day before, not the morning of your visit. Beards are welcome. It’s an easy first facial, and my guide to [facials for shaving-sensitive skin](/blog/mens-facial-shaving-sensitive-carmichael/) explains what to expect.
 
+Your back gets its own facial too. The [Back Reset](/services/back-reset/) is a back facial, while the [Men’s Deep Clean Facial](/services/mens-deep-clean/) is for men’s skin.
+
 ## Where do I start if I’ve never had a facial?
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. I start with a close look at your skin and a few questions about your routine, then I build the facial around what I find. The [which facial page](/which-facial/) can help if you’re still deciding.

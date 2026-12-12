@@ -23,6 +23,8 @@ Most facials run 60 to 90 minutes. A few to start with:
 
 Planning to compare prices? Read [what a facial costs in Fair Oaks](/blog/facial-cost-fair-oaks/). Wondering how often to come? Read [how often you should get a facial](/blog/how-often-should-you-get-a-facial/).
 
+For razor irritation and men’s skin, there’s the [Men’s Deep Clean Facial](/services/mens-deep-clean/). Breakouts on your back are what the [Back Reset](/services/back-reset/) is for, a back facial with deep cleansing, extractions and a purifying mask.
+
 ## Who will do my facial?
 
 I will. I’m Veronika Reil, a licensed esthetician, and I do every facial myself. I have more than 10 years of experience as an esthetician, in Europe and the United States. I trained in Italy, France, Ukraine, Dubai and the United States. Some clients know me as Nicole or Nikol. That’s me too. You can read more [about me](/about/), or browse the [questions I hear most](/faq/).

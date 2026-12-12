@@ -12,6 +12,8 @@ Book the [Back Reset](/services/back-reset/). It’s $160 and 60 minutes. Your b
 
 Skin can feel smoother and look clearer. Results vary. Mild redness can last a few hours. Wear a loose top to your appointment. Skip heavy workouts and hot showers for the rest of the day. For a wedding or vacation, book it one to two weeks ahead. I wrote a full guide to the [back facial in Fair Oaks](/blog/back-facial-fair-oaks/).
 
+Men’s skin has its own deep clean. The [Men’s Deep Clean Facial](/services/mens-deep-clean/) pays extra attention to where razor bumps show up. It’s separate from the [Back Reset](/services/back-reset/).
+
 ## What about breakouts on my face?
 
 The [Clear Skin Facial](/services/clear-skin-facial/) is $160 and 75 minutes. It’s an acne facial with gentle extractions and a calming mask. Severe or painful acne is best seen by a dermatologist first. Read [my acne facial guide](/blog/acne-facial-fair-oaks/) for what to expect.

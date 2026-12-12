@@ -16,6 +16,8 @@ Your face can feel relaxed. Results vary, and any change is temporary. It’s a 
 
 The [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/) is $110 and 70 minutes. It’s the most massage-focused visit on the menu, with a gentle cleanse and moisturizer, and no extractions or peels. My post on [facial massage or a facial](/blog/facial-massage-or-facial-fair-oaks/) helps you choose.
 
+Here for men’s skin or razor irritation? That’s the [Men’s Deep Clean Facial](/services/mens-deep-clean/). When breakouts show up on your back, choose the [Back Reset](/services/back-reset/).
+
 ## What if I want a full facial first?
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. I look closely at your skin, ask about your routine, and build the facial around what I find. You leave knowing which facial to book next. See [how to choose your first facial](/blog/choosing-your-first-facial/) or use the [which facial page](/which-facial/).

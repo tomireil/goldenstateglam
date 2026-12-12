@@ -16,6 +16,8 @@ Book the [Clear Skin Facial](/services/clear-skin-facial/). It’s $160 and 75 m
 
 Breakout-prone skin does best with a series. Most clients start with six visits, two weeks apart. Severe or painful acne is best seen by a dermatologist first. Tell me if you use prescription acne medication. You can read more in [my acne facial guide](/blog/acne-facial-fair-oaks/).
 
+Booking for a man? The [Men’s Deep Clean Facial](/services/mens-deep-clean/) gives extra care to the beard and shaving areas. If your back breaks out, look at the [Back Reset](/services/back-reset/).
+
 ## What if I’m new to facials?
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes, and it’s a consultation and a full facial in one visit. If you’d like the deep clean, see the [Signature Deep Cleanse](/services/signature-deep-cleanse/) at $180 for 90 minutes. Not sure which fits? Try the [which facial page](/which-facial/).

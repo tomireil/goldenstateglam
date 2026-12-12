@@ -12,6 +12,8 @@ Book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s $180 an
 
 Shave the day before, not the morning of your visit. Beards are welcome. Mild redness after extractions is normal and fades within a few hours. I wrote a full guide to [a men’s facial for shaving-sensitive skin](/blog/mens-facial-shaving-sensitive-carmichael/) for Carmichael clients.
 
+Back breakouts are a separate visit from the [Men’s Deep Clean Facial](/services/mens-deep-clean/). Try the [Back Reset](/services/back-reset/) for those.
+
 ## Is this only for men?
 
 No. I do every facial myself, for everyone. If you’re booking for your partner, a friend or yourself, the [New Client Signature Facial](/services/new-client-signature/) is the first-visit facial. It’s $150 and 80 minutes. It includes a skin consultation and a full custom facial, and you leave knowing what to book next.
