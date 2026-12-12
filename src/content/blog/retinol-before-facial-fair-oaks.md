@@ -2,7 +2,7 @@
 title: "Using Retinol? What to Know Before a Facial in Fair Oaks"
 description: "Using retinol or tretinoin? Before a facial at Golden State Glam in Fair Oaks, tell me about your retinoid. Here’s what to share and when to ask a doctor."
 pubDate: 2026-11-17
-updatedDate: 2026-11-17
+updatedDate: 2026-12-11
 image: exosome
 ---
 
@@ -15,6 +15,8 @@ Say you started a retinol serum this fall. Your skin seems fine most days, but i
 Retinoids keep working even when you can’t see it. The [American Academy of Dermatology](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol) notes that starting too strong or too often can irritate skin, and that retinoids make skin more sensitive to the sun. That’s why its dermatologists suggest starting slowly, using retinoids at night and protecting your skin during the day.
 
 A facial can include exfoliation. My [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/) does, along with cleansing, hydration and finishing SPF, with extractions only when they’re appropriate. Exfoliation on skin that’s already reacting to a retinoid is exactly the kind of thing to talk about first.
+
+If you’re new to my studio, or not sure which facial fits while you use a retinoid, start with the [New Client Signature Facial](/services/new-client-signature/). It’s a skin consultation and a full custom facial in one visit, and it’s where we can talk through your retinoid before I plan your facial.
 
 ## What should I tell you before my facial?
 
