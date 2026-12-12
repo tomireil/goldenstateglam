@@ -22,6 +22,8 @@ Booking for a man? The [Men’s Deep Clean Facial](/services/mens-deep-clean/) g
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes, and it’s a consultation and a full facial in one visit. If you’d like the deep clean, see the [Signature Deep Cleanse](/services/signature-deep-cleanse/) at $180 for 90 minutes. Not sure which fits? Try the [which facial page](/which-facial/).
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## How do I book, and is there a deposit?
 
 Pick a service and tap Book now. Time selection continues on my booking site. Most facials list a $50 deposit, and some longer or more advanced visits list $80, often for new clients only. The New Client Signature Facial lists a $50 deposit. The booking screen is the one to follow. If you’d rather ask first, text me, or read the [FAQ](/faq/).

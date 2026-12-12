@@ -32,7 +32,7 @@ I can't promise that from the menu. It says eligible services are given before y
 
 ## Should I buy before my first visit?
 
-You don't have to decide yet. If you've never been, the [New Client Signature Facial](/services/new-client-signature/) comes first. I study your skin, and by the end you know what comes next and how soon to return. The visit costs $150 and takes 80 minutes. Afterward is a good time to ask whether a package fits. My note on [how often to come in](/blog/how-often-should-you-get-a-facial/) covers the usual rhythm.
+You don't have to decide yet. If you've never been, the [New Client Signature Facial](/services/new-client-signature/) comes first. I study your skin, and by the end you know what comes next and how soon to return. The New Client Signature Facial costs $150 and takes 80 minutes. Men start with the Men's Deep Clean Facial. Afterward is a good time to ask whether a package fits. My note on [how often to come in](/blog/how-often-should-you-get-a-facial/) covers the usual rhythm.
 
 ## Ready to book?
 

@@ -62,7 +62,7 @@ That's a separate visit. The [Back Reset](/services/back-reset/) is my back faci
 
 ## I've never had a facial. Where do I start?
 
-If breakouts are the reason you're coming, the Clear Skin Facial is built for that. If you're not sure what your skin needs, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. It's a short consultation and a full facial in one visit, and you leave knowing which facial fits.
+If breakouts are the reason you're coming, the Clear Skin Facial is built for that. If you're not sure what your skin needs, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes, or the Men's Deep Clean Facial if you're a man. The New Client Signature Facial is a short consultation and a full facial in one visit, and you leave knowing which facial fits.
 
 ## Is there an acne facial near me?
 

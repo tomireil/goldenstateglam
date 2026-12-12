@@ -22,6 +22,8 @@ The [Clear Skin Facial](/services/clear-skin-facial/) is $160 and 75 minutes. It
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. It’s a consultation and a full facial in one visit. If you’re not sure which to book, the [which facial page](/which-facial/) can help.
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## How do I book, and is there a deposit?
 
 To book, choose a facial and tap Book now, then pick your time on my booking site. New clients often see a $50 deposit, or $80 on some longer visits. The New Client Signature Facial lists a $50 deposit. Whatever the booking screen shows is the deposit and price to follow. Not sure yet? Text me before you reserve. More on this is in the [FAQ](/faq/).

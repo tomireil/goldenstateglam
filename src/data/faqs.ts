@@ -27,7 +27,7 @@ const priced = (...slugs: string[]) => slugs.map((x) => `The ${s(x).name} is ${s
 export const homeFaqs: Faq[] = [
   {
     q: 'Which facial should I start with?',
-    a: `Start with the ${first.name}. It’s ${first.price} and ${minutes(first.slug)}: a short consultation, a close look at your skin, then a full facial built around what your skin needs that day.`,
+    a: `Start with the ${first.name}. It’s ${first.price} and ${minutes(first.slug)}: a short consultation, a close look at your skin, then a full facial built around what your skin needs that day. Men start with the Men’s Deep Clean Facial.`,
   },
   {
     q: 'How do booking and deposits work?',
@@ -42,7 +42,7 @@ export const homeFaqs: Faq[] = [
 export const faqs: Faq[] = [
   {
     q: 'Which facial should I choose for my first visit?',
-    a: `Start with the ${first.name}. It’s ${first.price} and ${minutes(first.slug)}: a short consultation, a close look at your skin, then a full facial built around what your skin needs that day. You leave knowing which facial fits you best and how often to come.`,
+    a: `Start with the ${first.name}. It’s ${first.price} and ${minutes(first.slug)}: a short consultation, a close look at your skin, then a full facial built around what your skin needs that day. You leave knowing which facial fits you best and how often to come. Men start with the Men’s Deep Clean Facial.`,
   },
   {
     q: 'How do I book a facial?',

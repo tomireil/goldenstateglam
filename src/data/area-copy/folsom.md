@@ -20,6 +20,8 @@ I think so, because one visit gives you a plan. The [New Client Signature Facial
 
 For a longer comparison, read [Best Facial near Folsom, CA? Which One Fits You](/blog/best-facial-near-folsom/).
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## What about clogged pores?
 
 The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. It’s my most thorough clean. Most clients come back every four to six weeks, so plan the drive into your calendar. My [how often to get a facial](/blog/how-often-should-you-get-a-facial/) post covers the timing.

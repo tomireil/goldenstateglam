@@ -18,6 +18,8 @@ Start with the [New Client Signature Facial](/services/new-client-signature/). I
 
 Wondering about timing? Read [how often you should get a facial](/blog/how-often-should-you-get-a-facial/). Not sure which facial fits? Use the [which facial page](/which-facial/).
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## What about clogged pores?
 
 The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 minutes. Most clients come back every four to six weeks. Skip retinol and exfoliating acids for three days before your visit.

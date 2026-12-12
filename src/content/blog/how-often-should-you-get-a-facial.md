@@ -43,7 +43,7 @@ Peels flake. A [Chemical Peel](/services/chemical-peel/) means mild flaking for 
 
 ## What about my first visit?
 
-Don't guess. At the [New Client Signature Facial](/services/new-client-signature/), I look closely at your skin. You leave with a clear recommendation for which facial to book next, and how often to come.
+Don't guess. At the [New Client Signature Facial](/services/new-client-signature/), or the Men's Deep Clean Facial if you're a man, I look closely at your skin. You leave with a clear recommendation for which facial to book next, and how often to come.
 
 ## Can I come more often?
 

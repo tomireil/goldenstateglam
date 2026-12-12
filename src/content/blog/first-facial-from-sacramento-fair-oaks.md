@@ -1,13 +1,13 @@
 ---
 title: "First Facial from Sacramento? Where to Start in Fair Oaks"
-description: "Visiting from Sacramento for a first facial? Start with the New Client Signature Facial at Golden State Glam in Fair Oaks. Here’s why, and what to tell me."
+description: "Coming from Sacramento for a first facial? Start with the New Client Signature Facial in Fair Oaks, or the Men’s Deep Clean Facial for men. Here’s why."
 pubDate: 2026-11-24
 updatedDate: 2026-11-24
 image: hero
 town: sacramento
 ---
 
-Visiting from Sacramento for your first facial with me? Start with the New Client Signature Facial. It’s where first-time clients begin at my Fair Oaks studio, and you leave knowing which facial fits and how often to come.
+Visiting from Sacramento for your first facial with me? Start with the New Client Signature Facial. It’s where first-time clients begin at my Fair Oaks studio, and you leave knowing which facial fits and how often to come. Men start with the Men’s Deep Clean Facial.
 
 Say you’re in Midtown Sacramento, looking at my menu on your phone. The Korean Glass Skin Facial sounds nice. So does the Signature Deep Cleanse. You’d rather not make the trip out to Fair Oaks and pick the wrong one. Fair enough. Here’s how I’d think it through.
 
@@ -15,7 +15,7 @@ Say you’re in Midtown Sacramento, looking at my menu on your phone. The Korean
 
 You can read the menu, and you should. It has hydration facials, a deep cleanse, a men’s facial, a facial for breakouts and massage-focused visits. Each page says who it’s for.
 
-But a description can’t see your skin. On a first visit, you’re choosing from words, not from a look at your skin. That’s why first-time clients start with the New Client Signature Facial.
+But a description can’t see your skin. On a first visit, you’re choosing from words, not from a look at your skin. That’s why first-time clients start with the New Client Signature Facial, or the Men’s Deep Clean Facial for men.
 
 Want the wider view of how the menu is organized? Read [How to choose your first facial in Fair Oaks](/blog/choosing-your-first-facial/).
 
@@ -35,7 +35,7 @@ Every appointment happens at one studio: 7996 California Ave, Suite A, Fair Oaks
 
 Tell me when you book. The [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/) is a regular service on my menu. It can include extractions, but only when they’re appropriate for your skin that day.
 
-For a first visit, though, start with the New Client Signature Facial. If a deeper cleanse is what fits, you’ll leave knowing that.
+For a first visit, though, start with the New Client Signature Facial, or the Men’s Deep Clean Facial if you’re a man. If a deeper cleanse is what fits, you’ll leave knowing that.
 
 ## What should I tell you before my first facial?
 
@@ -51,7 +51,7 @@ No. My facials are cosmetic skincare, not medical treatment, and I can’t promi
 
 **Is there a Golden State Glam studio in Sacramento?** No. There’s one studio, in Fair Oaks. The studio serves Sacramento, Carmichael and nearby communities.
 
-**Which facial should I book first?** The New Client Signature Facial. It’s where first-time clients start.
+**Which facial should I book first?** The New Client Signature Facial. It’s where first-time clients start. Men start with the Men’s Deep Clean Facial.
 
 **Do I need to know my skin type first?** No. The visit starts with a short consultation and a look at your skin.
 

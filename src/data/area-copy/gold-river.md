@@ -22,6 +22,8 @@ Ask about the [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-f
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. It’s a consultation and a full facial, and it’s what I recommend for a first visit. It lists a $50 deposit; follow the booking screen. The [which facial page](/which-facial/) can help you compare.
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## Who will do my facial?
 
 I will, every time. I’m Veronika Reil, a licensed esthetician, and I do every facial in the studio myself. More about my training is [on the about page](/about/).

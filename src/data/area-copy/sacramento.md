@@ -10,6 +10,8 @@ Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fai
 
 If you want one thorough visit, yes. I have one studio, and I do every facial myself. Single services on the menu run from $110 to $450, and each page shows its price. The [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. The visit is a skin consultation and a full custom facial in one appointment. You leave with a home plan and a clear recommendation for what to book next. I wrote a guide for exactly this: [your first facial from Sacramento](/blog/first-facial-from-sacramento-fair-oaks/).
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## What should I book if I need to switch off?
 
 Book the [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/). It’s $180 and 90 minutes. Slow massage moves from your face to your scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you throughout. A guided sleep meditation and soft sound therapy play while you rest under a firming mask. It’s fine to fall asleep. That’s the idea.

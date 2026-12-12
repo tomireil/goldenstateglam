@@ -22,6 +22,8 @@ Your back gets its own facial too. The [Back Reset](/services/back-reset/) is a 
 
 Start with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. I start with a close look at your skin and a few questions about your routine, then I build the facial around what I find. The [which facial page](/which-facial/) can help if you’re still deciding.
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## Can I buy visits together?
 
 Yes. Signature Skin Refresh is three Signature Deep Cleanse facials, paid for up front, for $510. Signature Skin Maintenance is six for $990. Package terms, expiration and cancellation rules are provided before purchase. You’ll find both on the [menu](/services/). Most clients come back every four to six weeks.

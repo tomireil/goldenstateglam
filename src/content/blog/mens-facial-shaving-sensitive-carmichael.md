@@ -24,7 +24,7 @@ The [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/) is my sig
 
 So here’s a simple way to choose. If shaving-related sensitivity is what you keep thinking about, start by reading about the [Men’s Deep Clean Facial](/services/mens-deep-clean/). If a thorough cleanse is the main goal and shaving isn’t much of a factor, look at the Signature Deep Cleanse. If you’re not sure which facial fits your skin, ask when you book.
 
-If you want a broader first-visit comparison, see [How to choose your first facial in Fair Oaks](/blog/choosing-your-first-facial/).
+If you want a broader first-visit comparison, see [How to choose your first facial in Fair Oaks](/blog/choosing-your-first-facial/). Men start with the Men’s Deep Clean Facial.
 
 ## What should I tell you about my shaving and products?
 

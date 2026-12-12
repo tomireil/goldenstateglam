@@ -47,7 +47,7 @@ Tell me about any recent skin treatments, prescriptions or allergies when you bo
 
 ## Should I start with a facial instead?
 
-You can. If you are new to me, or not sure what your skin needs, the [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. It is a consultation and a full custom facial in one visit.
+You can. If you are new to me, or not sure what your skin needs, the [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. It is a consultation and a full custom facial in one visit. Men start with the Men's Deep Clean Facial.
 
 For a medical skin concern, see a qualified healthcare professional first.
 

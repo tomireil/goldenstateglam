@@ -16,7 +16,7 @@ Back breakouts are a separate visit from the [Men’s Deep Clean Facial](/servic
 
 ## Is this only for men?
 
-No. I do every facial myself, for everyone. If you’re booking for your partner, a friend or yourself, the [New Client Signature Facial](/services/new-client-signature/) is the first-visit facial. It’s $150 and 80 minutes. It includes a skin consultation and a full custom facial, and you leave knowing what to book next.
+No. I do every facial myself, for everyone. For a first visit, men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/). Everyone else starts with the [New Client Signature Facial](/services/new-client-signature/). It’s $150 and 80 minutes. It includes a skin consultation and a full custom facial, and you leave knowing what to book next.
 
 ## How do I choose between the deep cleans?
 

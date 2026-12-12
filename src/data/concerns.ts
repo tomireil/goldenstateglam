@@ -89,7 +89,7 @@ export const concerns: Concern[] = [
   {
     id: 'not-sure',
     title: 'Not sure what your skin needs',
-    text: 'Start with the New Client Signature Facial. I look closely at your skin, build the facial around what I find, and tell you what to book next.',
+    text: 'Start with the New Client Signature Facial. Men start with the Men’s Deep Clean Facial. I look closely at your skin, build the facial around what I find, and tell you what to book next.',
     services: ['new-client-signature'],
   },
 ];

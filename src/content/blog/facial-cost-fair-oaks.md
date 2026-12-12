@@ -32,7 +32,7 @@ The [Back Reset](/services/back-reset/) is $160 for 60 minutes.
 
 ## What do peels cost?
 
-- [Chemical Peel](/services/chemical-peel/): $120 to $170, depending on the peel I choose for your skin. 45 minutes.
+- [Chemical Peel](/services/chemical-peel/): $120 to $170, depending on the peel I recommend for your skin. 45 minutes.
 - [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/): from $220, 80 minutes
 - [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/): $450, 105 minutes
 
@@ -59,7 +59,7 @@ That works out to $170 a visit on the three pack and $165 on the six pack, again
 
 ## Which one should I book if price matters?
 
-Start with the New Client Signature Facial at $150. It includes a consultation, so you leave knowing which facial fits and how often to come. That saves you guessing with the next booking.
+Start with the New Client Signature Facial at $150. It includes a consultation, so you leave knowing which facial fits and how often to come. Men start with the Men's Deep Clean Facial. That saves you guessing with the next booking.
 
 Not sure where your skin fits? See [which facial is right for your skin](/which-facial/).
 

@@ -12,6 +12,8 @@ Start with the [New Client Signature Facial](/services/new-client-signature/). I
 
 Not sure it’s the right place to start? The [which facial page](/which-facial/) matches skin concerns to facials.
 
+Men start with the [Men’s Deep Clean Facial](/services/mens-deep-clean/).
+
 ## What else is on the menu?
 
 Most facials run 60 to 90 minutes. A few to start with:
