@@ -363,57 +363,6 @@
       }
     ]
   },
-  "/blog/hydration-focused-facials/": {
-    "title": "Hydrating Facial in Fair Oaks: What's Included",
-    "description": "The Korean Glass Skin Facial at Golden State Glam in Fair Oaks is $165 for 75 minutes, with layered hydrating serums and a nourishing mask. Book online.",
-    "ogType": "article",
-    "jsonld": [
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "What a hydration-focused facial includes",
-        "description": "The Korean Glass Skin Facial at Golden State Glam in Fair Oaks is $165 for 75 minutes, with layered hydrating serums and a nourishing mask. Book online.",
-        "datePublished": "2026-11-08T00:00:00.000Z",
-        "dateModified": "2026-11-08T00:00:00.000Z",
-        "mainEntityOfPage": "https://goldenstateglam.com/blog/hydration-focused-facials/",
-        "url": "https://goldenstateglam.com/blog/hydration-focused-facials/",
-        "image": "https://goldenstateglam.com/og.jpg",
-        "author": {
-          "@type": "Person",
-          "@id": "https://goldenstateglam.com/#owner",
-          "name": "Veronika Reil",
-          "url": "https://goldenstateglam.com/about/"
-        },
-        "publisher": {
-          "@id": "https://goldenstateglam.com/#business"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://goldenstateglam.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Journal",
-            "item": "https://goldenstateglam.com/blog/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "What a hydration-focused facial includes",
-            "item": "https://goldenstateglam.com/blog/hydration-focused-facials/"
-          }
-        ]
-      }
-    ]
-  },
   "/blog/mens-facial-shaving-sensitive-carmichael/": {
     "title": "Men's Facial for Shaving-Sensitive Skin near Carmichael",
     "description": "The Men’s Deep Clean Facial at Golden State Glam in Fair Oaks considers shaving-sensitive skin. A practical guide for men visiting from Carmichael.",

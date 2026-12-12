@@ -35,8 +35,6 @@ My [which facial page](/which-facial/) matches other skin concerns to a facial.
 
 In order: cleanse, gentle exfoliation, hydrodermabrasion, layered hydrating serums, a soothing treatment, a nourishing mask, and moisturizer with SPF. The [hydrodermabrasion](/hydrodermabrasion/) is a gentle, water-based exfoliation done with a Zemits machine, at no extra charge.
 
-There's a shorter note on these steps in [Hydrating Facial in Fair Oaks: What's Included](/blog/hydration-focused-facials/).
-
 ## Can I go straight back to my day?
 
 Yes. There's no downtime, and nothing harsh is used, so redness is unlikely. If you're timing it before photos, there's nothing to wait out after this facial.

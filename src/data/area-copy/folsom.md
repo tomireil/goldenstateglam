@@ -8,7 +8,7 @@ Take Greenback Lane or Madison Avenue west. Starting on Historic Sutter Street? 
 
 ## What should I book if my skin is dry or tired?
 
-Book the [Korean Glass Skin Facial](/services/korean-glass-skin/). It’s $165 and 75 minutes. It layers lightweight hydrating serums, and I don’t use strong exfoliants. Choose it when your skin feels tight, flaky or tired. It’s gentle enough for sensitive skin, and it’s a good choice in winter, after travel, or before photos. I explain more in [what’s in a hydrating facial](/blog/hydration-focused-facials/).
+Book the [Korean Glass Skin Facial](/services/korean-glass-skin/). It’s $165 and 75 minutes. It layers lightweight hydrating serums, and I don’t use strong exfoliants. Choose it when your skin feels tight, flaky or tired. It’s gentle enough for sensitive skin, and it’s a good choice in winter, after travel, or before photos.
 
 ## What should I book for fine lines?
 

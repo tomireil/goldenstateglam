@@ -34,7 +34,7 @@ Talk to your dermatologist before booking any facial while taking isotretinoin o
 
 ## What if cleansing isn’t my main goal right now?
 
-Then start with your goal instead of the most thorough option. [What a hydration-focused facial includes](/blog/hydration-focused-facials/) compares the glow and hydration facials by time and price. Whatever you choose, the same rule applies: tell me about your retinoid.
+Then start with your goal instead of the most thorough option. The [Korean Glass Skin Facial](/services/korean-glass-skin/) page covers the hydration facial, with its time and price. Whatever you choose, the same rule applies: tell me about your retinoid.
 
 ## Is a facial a fix for retinoid irritation?
 

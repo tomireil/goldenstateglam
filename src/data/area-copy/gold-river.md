@@ -10,7 +10,7 @@ Take Gold Country Boulevard to Sunrise Boulevard, then turn north and cross the 
 
 Book the [Facial Sculpting Therapy](/services/facial-sculpting-therapy/). It’s $150 and 80 minutes. It’s an 80-minute facial for dry or mature skin. Gentle exfoliation clears the surface. Then peptide-rich skincare and a nourishing mask put moisture back. A relaxing facial massage finishes the visit.
 
-I choose the steps for your skin on the day, so your facial may include some or all of the steps listed. Hydrodermabrasion isn’t part of this one. If you’d rather focus on hydration, the [Korean Glass Skin Facial](/services/korean-glass-skin/) is $165 and 75 minutes. My post on [hydrating facials](/blog/hydration-focused-facials/) compares what’s included.
+I choose the steps for your skin on the day, so your facial may include some or all of the steps listed. Hydrodermabrasion isn’t part of this one. If you’d rather focus on hydration, the [Korean Glass Skin Facial](/services/korean-glass-skin/) is $165 and 75 minutes.
 
 For men’s skin, book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s ninety minutes, no fuss. For a back that breaks out, the [Back Reset](/services/back-reset/) gives it the same steps your face gets in a facial.
 
