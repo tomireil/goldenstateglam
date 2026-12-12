@@ -2,71 +2,64 @@
 title: "Best Facial near Folsom, CA? Which One Fits You"
 description: "Looking for the best facial near Folsom, CA? Golden State Glam in Fair Oaks is about 15 minutes away. Here’s how to tell which facial fits your skin."
 pubDate: 2026-12-01
-updatedDate: 2026-12-07
+updatedDate: 2026-12-11
 image: newClient
 service: new-client-signature
 town: folsom
 ---
 
-The best facial near Folsom is the one that fits your skin. If you're not sure which one that is, start with my [New Client Signature Facial](/services/new-client-signature/). I look at your skin first, then build the facial around it.
+The best facial near Folsom depends on whether it's your first visit. If you're new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), $180 and 90 minutes, because it's tailored to them.
 
-It's $150 for 80 minutes, with a $50 deposit. My studio is in Fair Oaks, [about 15 minutes from Folsom](/areas/folsom/) by car.
+The pairs below are for later visits, or for when you already know your goal. They aren't alternatives to that first visit. My studio is in Fair Oaks, about 15 minutes from Folsom by car.
 
-## How do I know which facial fits me?
+## Dry or tired skin: Korean Glass Skin or Facial Sculpting Therapy?
 
-Start with what bothers you most about your skin. Each concern points to a facial I'd pick for it:
+Want hydration as the focus? The [Korean Glass Skin Facial](/services/korean-glass-skin/). Want a facial for dry or mature skin with massage? [Facial Sculpting Therapy](/services/facial-sculpting-therapy/).
 
-- Clogged pores and blackheads: Signature Deep Cleanse, $180, 90 minutes.
-- Breakouts and congested skin: [Clear Skin Facial](/services/clear-skin-facial/), $160, 75 minutes.
-- Dull, dry or dehydrated skin: Korean Glass Skin Facial, $165, 75 minutes.
-- Fine lines and skin that's lost some bounce: [Lift & Firm Facial](/services/lift-firm-facial/), $185, 75 minutes.
-- Razor irritation and men's skin: [Men's Deep Clean Facial](/services/mens-deep-clean/), $180, 90 minutes.
+- **Korean Glass Skin Facial, $165, 75 minutes.** It layers lightweight hydrating serums, and I use no strong exfoliants. It's gentle enough for sensitive skin.
+- **Facial Sculpting Therapy, $150, 80 minutes.** It's for dry or mature skin, with peptide-rich skincare, a nourishing mask and facial massage. It isn't one of the six facials that include hydrodermabrasion.
 
-The full list, with more concerns, is on my [which facial page](/which-facial/).
+## Clogged pores or breakouts: Signature Deep Cleanse or Clear Skin?
 
-## What if more than one sounds right?
+Mostly clogged pores and blackheads? The [Signature Deep Cleanse](/services/signature-deep-cleanse/). Skin that breaks out? The [Clear Skin Facial](/services/clear-skin-facial/).
 
-Then book the New Client Signature Facial. That's exactly what it's for.
+- **Signature Deep Cleanse, $180, 90 minutes.** It's my most thorough clean, with extractions where needed.
+- **Clear Skin Facial, $160, 75 minutes.** It's gentler and more focused on breakouts, with gentle extractions, a calming mask and LED light when it fits your skin.
 
-Say your skin feels dry, but you also get the odd breakout. Reading the menu, you could talk yourself into three different facials. A description can't see your skin. I can. So the first visit starts with a close look, and I choose what your skin gets that day.
+Breakout-prone skin responds best to a series, and most clients start with six visits, two weeks apart. Severe or painful acne is best seen by a dermatologist first. Tell me if you use prescription acne medication.
 
-## What happens in the New Client Signature Facial?
+## Puffiness or tension: Lymphatic Drainage or Sculpt & Drain?
 
-It's a skin consultation and a full custom facial in one 80-minute appointment. It's a complete facial, not a trial.
+Want a longer, hands-on massage? The [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/). Want a shorter visit with gua sha and shoulders? The [Sculpt & Drain Facial](/services/sculpt-drain-facial/).
 
-Here's what it includes:
+- **Lymphatic Drainage Facial Massage, $110, 70 minutes.** It's the most massage-focused treatment on my menu, with a gentle cleanse and moisturizer, and no extractions or peels.
+- **Sculpt & Drain Facial, $150, 60 minutes.** It pairs gua sha, a smooth stone tool, with lymphatic-style massage for the face, neck and shoulders.
 
-- Consultation and skin assessment
-- Double cleanse
-- Gentle exfoliation
-- Hydrodermabrasion
-- Nourishing mask
-- Facial massage
-- Hydration and SPF
-- A home care plan
+Both are cosmetic, and any change in puffiness is temporary.
 
-There's no downtime. You also leave with a clear recommendation for which facial to book next, and how often to come. That's the part that saves you guessing on your next drive over.
+## What should I tell you before a later visit?
 
-## Do I need to do anything before I come?
+Tell me what changed since your last visit. A few details help me match the facial to your skin that day:
 
-Not much. Come with or without makeup. The double cleanse takes care of it.
+- Any allergies, prescriptions or recent skin treatments.
+- The skincare products you use now, including retinol.
+- How your skin has felt lately, such as tight, congested or breaking out.
+- If you're a man, how often you shave, and whether you have a beard. Beards are welcome.
 
-When you book, tell me about any allergies, prescriptions, or recent skin treatments. You don't need to know your skin type. That's my job.
+For a deep cleansing facial, skip retinol and exfoliating acids for three days before your visit. Before a men's facial, shave the day before, not the morning of your visit. My note on [facial extractions](/blog/facial-extractions-fair-oaks/) explains why extractions aren't automatic.
 
-## How far is the studio from Folsom?
+## What if I still can't tell?
 
-It's about 15 minutes by car. I have one studio, at 7996 California Ave, Suite A, Fair Oaks, and I do every facial there myself. There's no Folsom location.
+Text me at (916) 304-3810 and tell me what bothers you most about your skin. When I see you, I look closely at your skin, ask about your routine, and build the facial around what I find. You don't need to know your skin type. When you book, tell me about any allergies, prescriptions or recent skin treatments.
 
-Parking is free. There's plenty on site, and street parking too.
+## Does the drive from Folsom change the choice?
 
-My hours are Monday, Wednesday, Friday, and Saturday, 10 AM to 6 PM. I'm closed Tuesday, Thursday, and Sunday. An open day doesn't mean every hour is free, so check open times on my booking site.
+A little. The drive is about 15 minutes each way, so a longer facial means a longer outing. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM, and closed Tuesday, Thursday and Sunday. Check the booking site for open times.
 
-## Is a facial a medical treatment?
-
-No. My facials are cosmetic skincare, not medical treatment, and results vary. Severe or painful acne, a rash, or a mole or spot that's changing is best seen by a dermatologist first.
+There's no Folsom location. Every appointment is at 7996 California Ave, Suite A, Fair Oaks, with free parking, and I do every facial myself.
 
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick the New Client Signature Facial and a time.
+Use Book now on this page. It opens the booking page for the New Client Signature Facial, where you pick a time. To book one of the other facials, open its page and use Book now there. Still stuck between two? Text me at (916) 304-3810 and tell me what's going on with your skin.
 
-Still not sure? Text me at (916) 304-3810 and tell me what's going on with your skin. I'll point you to the right facial.
+These are cosmetic facials, not medical treatment, and results vary.

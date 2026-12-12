@@ -2,77 +2,57 @@
 title: "Coming from Gold River? How Long a Facial Visit Takes"
 description: "From Gold River, Golden State Glam in Fair Oaks is about 10 to 15 minutes away. How long a first facial takes, which days I’m open, and how to plan it."
 pubDate: 2026-12-07
+updatedDate: 2026-12-11
 image: package3
 service: new-client-signature
 town: gold-river
 ---
 
-If you're coming from Gold River for your first facial, set aside a little under two hours. My studio in Fair Oaks is [about 10 to 15 minutes from Gold River](/areas/gold-river/) by car. The [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes.
+From Gold River, plan on about 100 to 110 minutes door to door for a first visit. That's the 80-minute [New Client Signature Facial](/services/new-client-signature/) plus a drive of about 10 to 15 minutes each way to my Fair Oaks studio. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), so a man's first visit runs longer. My other facials run 60 to 90 minutes, so the same sum gives a range of 80 to 120 minutes.
 
-Here's how the time breaks down, and what to sort out before you leave the house.
+This note is about time alone. Work it out before you pick a day, and the rest of your schedule gets easier to arrange.
 
-## How much time should I set aside?
+## How long is the whole outing?
 
-A little under two hours covers it. That's 80 minutes in my chair, plus about 10 to 15 minutes of driving each way.
+Add 20 to 30 minutes of round-trip driving to the length of the facial. Here is that sum for each length on my menu:
 
-Gold River sits just across the river from Fair Oaks. I have one studio, at 7996 California Ave, Suite A, Fair Oaks. There's no Gold River location, and I do every facial myself.
+- **60 minutes** ([Back Reset](/services/back-reset/) and [Sculpt & Drain Facial](/services/sculpt-drain-facial/)): 80 to 90 minutes in all.
+- **70 minutes** ([Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/)): 90 to 100 minutes.
+- **75 minutes** ([Clear Skin](/services/clear-skin-facial/), [Korean Glass Skin](/services/korean-glass-skin/) and [Lift & Firm](/services/lift-firm-facial/)): 95 to 105 minutes.
+- **80 minutes** (New Client Signature Facial and [Facial Sculpting Therapy](/services/facial-sculpting-therapy/)): 100 to 110 minutes.
+- **90 minutes** ([Signature Deep Cleanse](/services/signature-deep-cleanse/), [Men's Deep Clean](/services/mens-deep-clean/) and [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/)): 110 to 120 minutes.
 
-## Which days can I come?
+For example, a 90-minute facial with a 10 AM appointment means leaving Gold River around 9:45. With 15 minutes of driving back, you'd be home by about 11:45 at the earliest.
 
-I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. I'm closed Tuesday, Thursday and Sunday.
+Parking is free, with plenty on site and street parking too, so the drive is the part to plan for.
 
-An open day doesn't mean every hour is free. Check open times on my booking site. If weekdays are hard for you, Saturday is the one weekend day I'm open.
+## Which days suit that kind of block?
 
-## What happens in those 80 minutes?
+I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. I'm closed Tuesday, Thursday and Sunday. Saturday is my one weekend day.
 
-You get a skin consultation and a full facial in one appointment. It's a complete facial, not a trial. I look closely at your skin, ask about your routine, and build the facial around what I find.
-
-Here's what it includes:
-
-- Consultation and skin assessment
-- Double cleanse
-- Gentle exfoliation
-- Hydrodermabrasion
-- Nourishing mask
-- Facial massage
-- Hydration and SPF
-- A home care plan
+An open day doesn't mean every hour is free, so check the booking site for current times. If you need to be somewhere afterward, count backward from that time: the end of the facial, then 10 to 15 minutes of driving, then a little spare. Count the outing from the moment you leave the house, not from the start of the appointment.
 
 ## Can I go straight back to my day?
 
-Yes. The New Client Signature Facial has no downtime, so you can head back to Gold River and carry on with your day.
+After the New Client Signature Facial, yes. It has no downtime. Facials with extractions are a little different, because some redness afterward is normal. It fades within a few hours after the Signature Deep Cleanse and the Men's Deep Clean, and settles within a day after the Clear Skin Facial. If you have somewhere important to be, tell me when you book.
 
-Come with or without makeup. The double cleanse takes care of it.
+## How often will I make this drive?
 
-## How long are the visits after that?
+Most clients come back every four to six weeks. For breakouts, most start with six visits, two weeks apart. If you're weighing a package, my note on [how long three or six Deep Cleanse sessions take](/blog/deep-cleanse-package-sessions-fair-oaks/) does that sum for you.
 
-It depends on the facial. You leave your first visit with a clear recommendation for which facial to book next, and how often to come. Most clients come back every four to six weeks.
+## What do I settle before I leave the house?
 
-My Gold River page lists two more good places to start:
-
-- Signature Deep Cleanse: $180, 90 minutes.
-- [Facial Sculpting Therapy](/services/facial-sculpting-therapy/): $150, 80 minutes, for dry or mature skin.
-
-Curious how other facials match a skin concern? My [which facial page](/which-facial/) lays them out.
-
-## What should I sort out before I drive over?
-
-Tell me about any allergies, prescriptions, or recent skin treatments when you book. That's the main thing.
-
-A few practical details:
-
+- Tell me about any allergies, prescriptions or recent skin treatments when you book.
+- Come with or without makeup. The double cleanse takes care of it.
 - The New Client Signature Facial lists a $50 deposit. Whatever the booking screen shows is the one to follow.
 - Please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.
-- Parking is free. There's plenty on site, and street parking too.
 - I take cash and credit cards.
 - I speak English, Russian and Ukrainian, so we can talk in whichever is easiest for you.
 
-## Is a facial a medical treatment?
-
-No. My facials are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see a qualified healthcare professional.
+There's no Gold River location. Every appointment is at 7996 California Ave, Suite A, Fair Oaks, and I do every facial myself.
 
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick the New Client Signature Facial and a time.
+Use Book now on this page. It opens the booking page for the New Client Signature Facial, where you pick a time. Want to ask something first? Text me at (916) 304-3810.
 
-Want to ask something first? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks.
+These are cosmetic facials, not medical treatment, and results vary.
