@@ -8,7 +8,7 @@ Take Fair Oaks Boulevard east. It runs from Carmichael straight into Fair Oaks. 
 
 ## What should I book if razors irritate my skin?
 
-Book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s $180 and 90 minutes. Men’s skin tends to be thicker and oilier, and shaving adds irritation on top. It’s for clogged pores and razor irritation, with extra attention to the places where razor bumps show up.
+Book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s $180 and 90 minutes. Shaving adds irritation on top of everyday skin. It’s for clogged pores and razor irritation, with extra attention to the places where razor bumps show up.
 
 Shave the day before, not the morning of your visit. Beards are welcome. Mild redness after extractions is normal and fades within a few hours. I wrote a full guide to [a men’s facial for shaving-sensitive skin](/blog/mens-facial-shaving-sensitive-carmichael/) for Carmichael clients.
 

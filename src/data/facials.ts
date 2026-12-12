@@ -268,7 +268,7 @@ export const services: Service[] = [
     focus: '50% 28%',
     lead: 'A deep cleansing facial for men, with extra care for the beard and shaving areas.',
     intro: [
-      'Men’s skin tends to be thicker and oilier, and shaving adds irritation on top. This facial clears clogged pores and gives extra attention to the places where razor bumps show up.',
+      'Shaving adds irritation on top of everyday skin. This facial clears clogged pores and gives extra attention to the places where razor bumps show up.',
       'Never had a facial? This is an easy one to start with. Ninety minutes, no fuss.',
     ],
     includes: [
