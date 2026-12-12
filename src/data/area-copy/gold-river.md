@@ -12,11 +12,11 @@ Book the [Facial Sculpting Therapy](/services/facial-sculpting-therapy/). It’s
 
 I choose the steps for your skin on the day, so your facial may include some or all of the steps listed. Hydrodermabrasion isn’t part of this one. If you’d rather focus on hydration, the [Korean Glass Skin Facial](/services/korean-glass-skin/) is $165 and 75 minutes. My post on [hydrating facials](/blog/hydration-focused-facials/) compares what’s included.
 
+For men’s skin, book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s ninety minutes, no fuss. For a back that breaks out, the [Back Reset](/services/back-reset/) gives it the same steps your face gets in a facial.
+
 ## What if I only want a facial massage?
 
 Ask about the [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/). It’s $110 and 70 minutes. It’s a hands-on facial massage that eases puffiness and facial tension. It’s a cosmetic massage, not medical lymphatic drainage, and the de-puffing effect is temporary. My post on [facial massage or a facial](/blog/facial-massage-or-facial-fair-oaks/) explains how to choose.
-
-For men’s skin, book the [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s ninety minutes, no fuss. For a back that breaks out, the [Back Reset](/services/back-reset/) gives it the same steps your face gets in a facial.
 
 ## Where do I start if I’m new?
 

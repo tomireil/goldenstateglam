@@ -157,7 +157,7 @@ export const areas: Area[] = [
     drive: "about 20 to 25 minutes",
     driveShort: "20-25 min",
     route: "Head south on Sunrise Avenue, which becomes Sunrise Boulevard, and follow it down through Citrus Heights to Fair Oaks.",
-    note: "From Roseville you can skip the freeway and stay on Sunrise the whole way.",
+    note: "From Roseville you can skip the freeway and stay on Sunrise most of the way.",
     alsoSlug: "sculpt-drain-facial",
     metaTail: "Follow Sunrise south. Free parking.",
     faq: {

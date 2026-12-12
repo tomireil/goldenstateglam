@@ -4,7 +4,7 @@ About 20 to 25 minutes by car. The studio is at 7996 California Ave, Suite A, Fa
 
 ## Which road should I take?
 
-Head south on Sunrise Avenue, which becomes Sunrise Boulevard. Follow it down through Citrus Heights to Fair Oaks. You can skip the freeway and stay on Sunrise the whole way. If you’re starting at Royer Park, take Douglas Boulevard to Sunrise Avenue first. Parking is free, with plenty on site and street parking too.
+Head south on Sunrise Avenue, which becomes Sunrise Boulevard. Follow it down through Citrus Heights to Fair Oaks. You can skip the freeway and stay on Sunrise most of the way. If you’re starting at Royer Park, take Douglas Boulevard to Sunrise Avenue first. Parking is free, with plenty on site and street parking too.
 
 ## What should I book for a puffy face or facial tension?
 
@@ -12,11 +12,11 @@ Book the [Sculpt & Drain Facial](/services/sculpt-drain-facial/). It’s $150 an
 
 Your face can feel relaxed. Results vary, and any change is temporary. It’s a cosmetic massage, not medical lymphatic drainage. It’s not recommended over active breakouts or irritated skin. Drink plenty of water afterward.
 
+Here for men’s skin or razor irritation? That’s the [Men’s Deep Clean Facial](/services/mens-deep-clean/). When breakouts show up on your back, choose the [Back Reset](/services/back-reset/).
+
 ## Which massage is right for me?
 
 The [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/) is $110 and 70 minutes. It’s the most massage-focused visit on the menu, with a gentle cleanse and moisturizer, and no extractions or peels. My post on [facial massage or a facial](/blog/facial-massage-or-facial-fair-oaks/) helps you choose.
-
-Here for men’s skin or razor irritation? That’s the [Men’s Deep Clean Facial](/services/mens-deep-clean/). When breakouts show up on your back, choose the [Back Reset](/services/back-reset/).
 
 ## What if I want a full facial first?
 
