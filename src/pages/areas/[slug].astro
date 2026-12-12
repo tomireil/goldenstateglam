@@ -175,7 +175,9 @@ const jsonLd = [
           ))
         }
       </ul>
-      <p class="small muted">Men start with the <a href="/services/mens-deep-clean/">Men’s Deep Clean Facial</a>.</p>
+      {area.alsoSlug !== 'mens-deep-clean' && (
+        <p class="small muted">Men start with the <a href="/services/mens-deep-clean/">Men’s Deep Clean Facial</a>.</p>
+      )}
       <p class="small muted">
         <a href="/services/">See the full menu</a>, or find <a href="/which-facial/">which facial fits your skin</a>.
         {townPost && (

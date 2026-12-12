@@ -59,7 +59,7 @@ That works out to $170 a visit on the three pack and $165 on the six pack, again
 
 ## Which one should I book if price matters?
 
-Start with the New Client Signature Facial at $150. It includes a consultation, so you leave knowing which facial fits and how often to come. Men start with the Men's Deep Clean Facial. That saves you guessing with the next booking.
+Start with the New Client Signature Facial at $150. It includes a consultation, so you leave knowing which facial fits and how often to come. That saves you guessing with the next booking. Men start with the Men's Deep Clean Facial.
 
 Not sure where your skin fits? See [which facial is right for your skin](/which-facial/).
 
