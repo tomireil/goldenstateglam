@@ -59,7 +59,7 @@ So tell me when you book about allergies, scent sensitivities, recent skin treat
 
 ## Where do these visits happen?
 
-At one studio: 7996 California Ave, Suite A, Fair Oaks. Clients come from Fair Oaks, Folsom, El Dorado Hills, Carmichael, Orangevale, Citrus Heights and Sacramento. There's no second location.
+At one studio: 7996 California Ave, Suite A, Fair Oaks. Clients come from Fair Oaks, Folsom, Carmichael, Orangevale, Citrus Heights and Sacramento. There's no second location.
 
 ## FAQ
 

@@ -15,6 +15,8 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = post;
 const path = `/blog/${post.slug}/`;
+// Show "Updated" next to the date only when the post was changed after it was published.
+const updated = post.updatedDate.getTime() > post.pubDate.getTime();
 // The facial this post features, for the booking strip and card.
 const svc = serviceBySlug(post.service);
 // The photo for the top of the post: its own, or the featured facial's.
@@ -103,6 +105,14 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
             <a href="/about/">{site.owner}</a>, {site.ownerTitle.toLowerCase()}
             <span>
               <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time> · {post.minutes} min read
+              {
+                updated && (
+                  <>
+                    {' · Updated '}
+                    <time datetime={post.updatedDate.toISOString()}>{formatDate(post.updatedDate)}</time>
+                  </>
+                )
+              }
             </span>
           </p>
         </div>

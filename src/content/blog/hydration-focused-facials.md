@@ -6,7 +6,7 @@ updatedDate: 2026-11-08
 image: glowHands
 ---
 
-“Glow” is an aim, not a measurement. The hydration facial at Golden State Glam is the Korean Glass Skin Facial. It is given at 7996 California Ave, Suite A, Fair Oaks. Clients visit that studio from Fair Oaks, Folsom, El Dorado Hills, Carmichael, and Sacramento.
+“Glow” is an aim, not a measurement. The hydration facial at Golden State Glam is the Korean Glass Skin Facial. It is given at 7996 California Ave, Suite A, Fair Oaks. Clients visit that studio from Fair Oaks, Folsom, Carmichael, and Sacramento.
 
 These are cosmetic visits. Skin responds individually. Nothing on the menu promises that a look will last, or that a facial is right for every person.
 

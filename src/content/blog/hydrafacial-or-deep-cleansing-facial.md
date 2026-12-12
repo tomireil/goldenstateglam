@@ -53,6 +53,17 @@ Clogged pores, blackheads, oily skin and uneven texture.
 
 If hydration is your real goal and your pores are fine, look at the [Korean Glass Skin Facial](/services/korean-glass-skin/) instead. It layers hydrating serums and uses nothing harsh.
 
+## How do I compare this with a HydraFacial listing?
+
+If you're searching "HydraFacial near me" to compare studios, four questions sort the listings:
+
+- **Is the brand named, or the method?** A listing can name the brand, or it can describe the water-based method. I use the method, with a Zemits machine.
+- **Is it built in, or an add-on?** At my studio it's built into six facials, so there's nothing to add.
+- **What surrounds the water-based step?** That's where the visits differ: a consultation, extractions, a mask, massage, LED light. My note on [what each facial includes](/blog/led-massage-or-extractions-what-each-facial-includes/) lines those steps up for the six.
+- **Who does the facial?** I do every one myself.
+
+Then check the price and length against the booking screen, which is the one to follow. These are cosmetic facials, and results vary.
+
 ## Is the studio near me?
 
 My one studio is at 7996 California Ave, Suite A, Fair Oaks. From Carmichael or Orangevale it's about 10 minutes by car, and from Folsom about 15. The [areas page](/areas/) lists the other nearby towns.
