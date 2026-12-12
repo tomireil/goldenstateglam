@@ -69,7 +69,7 @@ export const concerns: Concern[] = [
     id: 'uneven-tone',
     ask: 'uneven tone or marks left by breakouts',
     title: 'Uneven tone, dullness or marks left by breakouts',
-    text: 'A Chemical Peel lifts away dull surface skin. New to peels? Start there. For stubborn dark spots or texture, the Advanced Italian Skin Renewal and Exopeel go further.',
+    text: 'A Chemical Peel lifts away dull surface skin. New to peels? I always recommend a facial first: the New Client Signature Facial, or the Men’s Deep Clean Facial for men. Then the peel. For stubborn dark spots or texture, the Advanced Italian Skin Renewal and Exopeel go further.',
     services: ['chemical-peel', 'advanced-italian-skin-renewal', 'exopeel-premium-skin-renewal'],
   },
   {

@@ -105,6 +105,15 @@ const panels = [
   { id: 'includes', label: 'What’s included' },
   { id: 'expect', label: 'What to expect' },
 ];
+// Turns [text](/path/) in an extra section's paragraphs into links.
+const withLinks = (t: string) =>
+  t
+    .split(/(\[[^\]]+\]\(\/[^)\s]+\))/)
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
+      return m ? { text: m[1], href: m[2] } : part;
+    });
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -388,6 +397,21 @@ const jsonLd = [
               </article>
             ))}
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    s.distinct && (
+      <section>
+        <div class="wrap soptions stack" style="gap: 16px">
+          <h2 class="display h-sub">{s.distinct.heading}</h2>
+          {s.distinct.paragraphs.map((p) => (
+            <p class="sabout__p">
+              {withLinks(p).map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}
+            </p>
+          ))}
         </div>
       </section>
     )

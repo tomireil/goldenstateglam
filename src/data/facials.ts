@@ -78,6 +78,11 @@ export interface Service {
   questions?: { q: string; a: string }[];
   /** A pointer to a related service, shown under "Best for": the text, then a link to that service. */
   seeAlso?: { text: string; slug: string };
+  /**
+   * An extra page section with its own heading, shown above the questions. It is shown on the page only:
+   * it is not in llms.txt or the structured data. Links are written [text](/services/slug/).
+   */
+  distinct?: { heading: string; paragraphs: string[] };
   /** The plain search term for this treatment when the booking name doesn't say it, e.g. "back facial". Shown in the page heading. */
   term?: string;
   /** Page title for search results, when the default "<name> in Fair Oaks | Golden State Glam" would miss the search term. Keep it to 60 characters. */
@@ -585,8 +590,8 @@ export const services: Service[] = [
     focus: '50% 55%',
     lead: 'A professional chemical peel that lifts away dull surface skin for a smoother, more even tone.',
     intro: [
-      'A peel uses skincare acids to loosen the dull top layer of skin so fresher skin shows through. I look at your skin first, then choose the peel that suits it.',
-      'New to peels? Start here. For stubborn dark spots or texture, the Advanced Italian Skin Renewal goes further.',
+      'A peel uses skincare acids to loosen the dull top layer of skin so fresher skin shows through. I look at your skin first, then recommend the peel that suits it.',
+      'New to peels? I always recommend a facial first: the New Client Signature Facial, or the Men’s Deep Clean Facial for men. Then the peel. For stubborn dark spots or texture, the Advanced Italian Skin Renewal goes further.',
     ],
     includes: [
       'Skin assessment',
@@ -602,6 +607,13 @@ export const services: Service[] = [
     ],
     goodToKnow: [peelAftercare, peelNotFor],
     bestFor: 'dullness, uneven tone, fine lines, and marks left by breakouts',
+    distinct: {
+      heading: 'Who the Chemical Peel is for, and what makes it different',
+      paragraphs: [
+        'I always recommend a facial first, then the peel. It’s 45 minutes, from $120, and you pick one of the six peels when you book. Expect mild flaking for two to five days. I recommend the peel that fits your skin type and concern.',
+        'It’s for dullness, uneven tone, fine lines and marks left by breakouts. For stubborn dark spots or texture, the [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) goes further. The [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/) is the one to read about if you want my most advanced peel. Results vary.',
+      ],
+    },
     // The six 45-minute peels on the booking menu, with their prices. The booking menu also has a $450, 120-minute
     // "Peeling System + microneedling with Exosomes" option, left off here while the microneedling pages are on hold.
     options: [
@@ -633,7 +645,7 @@ export const services: Service[] = [
     focus: '50% 65%',
     lead: 'A stronger professional peel, with four Italian formulas for dark spots, texture, aging skin or body areas.',
     intro: [
-      'This is a step up from a standard chemical peel. Each of the four formulas targets a different concern, and I assess your skin before choosing one.',
+      'This is a step up from a standard chemical peel. Each of the four formulas targets a different concern, and I assess your skin before recommending one.',
       'Expect more flaking than a standard peel, and a more noticeable change in how tone and texture look once it settles.',
     ],
     includes: [
@@ -649,11 +661,18 @@ export const services: Service[] = [
       'Flaking for three to seven days, then a visibly more even tone and smoother texture.',
     ],
     goodToKnow: [
-      'New to peels? I start you with a facial or a Chemical Peel first.',
+      'I always recommend a facial first, then the peel. If you’re new to the studio, that facial is the New Client Signature Facial, or the Men’s Deep Clean Facial for men.',
       peelAftercare,
       peelNotFor,
     ],
     bestFor: 'stubborn uneven tone, dark spots, and rough texture',
+    distinct: {
+      heading: 'Who the Advanced Italian Skin Renewal is for, and what makes it different',
+      paragraphs: [
+        'The Advanced Italian Skin Renewal is built around four Italian formulas. Each one targets a different concern: the Radiance Brightening Peel for dark spots and uneven-looking pigmentation, Restructa Skin Texture & Clarity for oily, combination and congested skin, Juvena Advanced Age-Defying Renewal for mature and sun-damaged skin, and the Intima Specialized Body Brightening Peel for small body areas such as the underarms, elbows and knees. I assess your skin before recommending one.',
+        'I always recommend a facial first, then the peel. I recommend the formula that fits your skin type and concern. It’s for stubborn uneven tone, dark spots and rough texture, and it’s a step up from a standard chemical peel. For a different approach, see the [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/). Results vary.',
+      ],
+    },
     options: [
       {
         name: 'Radiance Brightening Peel',
@@ -710,11 +729,18 @@ export const services: Service[] = [
     ],
     goodToKnow: [
       'Plan this at least two weeks before any event.',
-      'New clients start with a New Client Signature Facial.',
+      'New clients start with a New Client Signature Facial, or the Men’s Deep Clean Facial for men.',
       peelAftercare,
       peelNotFor,
     ],
     bestFor: 'anyone who wants a visible change in tone and texture and can plan for a few days of recovery',
+    distinct: {
+      heading: 'Who the Exopeel is for, and what makes it different',
+      paragraphs: [
+        'The Exopeel is my most advanced peel, a professional peel system from Europe. I always recommend a facial first, then the peel. It’s one protocol: after the skin assessment I select it for your skin type and concern, so unlike the Chemical Peel and the Advanced Italian Skin Renewal there is no menu of peels or formulas to choose from. It’s for the look of tone, texture and fine lines. It asks more of your skin than my other peels, so plan for a few days of recovery, and plan this at least two weeks before any event.',
+        'It’s for anyone who wants a visible change in tone and texture and can plan for a few days of recovery. See the [Chemical Peel](/services/chemical-peel/) and the [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) to compare. Results vary.',
+      ],
+    },
   },
 
   // ---- Advanced treatments (no category on the booking menu)
