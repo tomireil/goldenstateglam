@@ -256,6 +256,7 @@ export const services: Service[] = [
         a: 'I see clients Monday, Wednesday, Friday and Saturday, from 10 AM to 6 PM. Book now on this page. It opens the booking page for the Men’s Deep Clean Facial, where you pick a time. Not every hour on an open day is free, so the booking page has the final word. If you have a question first, text me at (916) 304-3810.',
       },
       { q: 'Should I shave before a men’s facial?', a: 'Shave the day before, not the morning of your visit. Beards are welcome.' },
+      { q: 'Is it okay to come in with a beard?', a: 'Yes. A beard is not a problem, but a trimmed beard makes it easier.' },
     ],
     name: 'Men’s Deep Clean Facial',
     short: 'Men’s Deep Clean',
