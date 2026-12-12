@@ -8,7 +8,7 @@ service: new-client-signature
 town: gold-river
 ---
 
-From Gold River, plan on about 100 to 110 minutes door to door for a first visit. That's the 80-minute [New Client Signature Facial](/services/new-client-signature/) plus a drive of about 10 to 15 minutes each way to my Fair Oaks studio. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), so a man's first visit runs longer. My other facials run 60 to 90 minutes, so the same sum gives a range of 80 to 120 minutes.
+From Gold River, plan on about 100 to 110 minutes door to door for most first visits. That's the 80-minute [New Client Signature Facial](/services/new-client-signature/) plus a drive of about 10 to 15 minutes each way to my Fair Oaks studio. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), so a man's first visit runs longer. My other facials run 60 to 90 minutes, so the same sum gives a range of 80 to 120 minutes.
 
 This note is about time alone. Work it out before you pick a day, and the rest of your schedule gets easier to arrange.
 
