@@ -2,7 +2,7 @@
 title: "What Is an Acne Facial? Breakout-Prone Skin in Fair Oaks"
 description: "What an acne facial includes at Golden State Glam in Fair Oaks: the Clear Skin Facial, $160 for 75 minutes, for breakout-prone skin. What to expect and ask."
 pubDate: 2026-11-30
-updatedDate: 2026-12-10
+updatedDate: 2026-12-11
 service: clear-skin-facial
 image: clearSkin
 ---
@@ -43,6 +43,12 @@ You also leave with a simple routine for home, so you know what to do between vi
 ## Will my skin look red afterward?
 
 It can. Some redness after extractions is normal, and it settles within a day. If you have plans, keep that in mind when you pick a time.
+
+## Can I get a facial while I have active breakouts?
+
+Yes. The Clear Skin Facial is built for skin that breaks out, and it starts with a skin assessment, so I see what your skin is doing that day before anything else. It's cosmetic skincare, and it can be a fit while your skin is breaking out. Results vary.
+
+The extractions are gentle, and the calming mask comes after them.
 
 ## When should I see a dermatologist first?
 
