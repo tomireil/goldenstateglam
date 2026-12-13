@@ -2,11 +2,11 @@
 title: "How Much Does a Facial Cost in Fair Oaks?"
 description: "Facial prices at Golden State Glam in Fair Oaks: every facial, peel and massage with its price, length and deposit, plus what the packages save you."
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-12-13
 image: facialMask
 ---
 
-At my Fair Oaks studio, facials run from $110 to $185. Chemical peels start at $120. Here's every price in one place, as of November 2026.
+At my Fair Oaks studio, facials run from $110 to $185. Chemical peels start at $120. Here's every price in one place, as of December 2026. You can also see the full menu on my [services page](/services/).
 
 I'm Veronika. I do every treatment myself, and I'd rather you know the price before you book than find out at checkout.
 
@@ -59,9 +59,9 @@ That works out to $170 a visit on the three pack and $165 on the six pack, again
 
 ## Which one should I book if price matters?
 
-Start with the New Client Signature Facial at $150. It includes a consultation, so you leave knowing which facial fits and how often to come. That saves you guessing with the next booking. Men start with the Men's Deep Clean Facial.
+Start with the New Client Signature Facial at $150 for 80 minutes. It includes a consultation, so you leave knowing which facial fits and how often to come. That saves you guessing with the next booking. Men start with the Men's Deep Clean Facial, $180 and 90 minutes.
 
-Not sure where your skin fits? See [which facial is right for your skin](/which-facial/).
+Not sure where your skin fits? See [which facial is right for your skin](/which-facial/). Buying for someone else? My [gift cards page](/gift-cards/) explains how gift cards work.
 
 ## Ready to book?
 
