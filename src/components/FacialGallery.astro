@@ -386,7 +386,12 @@ import { bookUrl } from '../data/booking';
     const rail = gallery.querySelector<HTMLElement>('[data-pills]');
     const header = document.querySelector<HTMLElement>('.site-header');
     // Height of the pinned header on phones and tablets, 0 where it scrolls away.
-    const pinned = () => (header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0);
+    // Anything we scroll to sits below the top of the page, where the bar is in its shorter state.
+    const pinned = () => {
+      if (!header) return 0;
+      const cs = getComputedStyle(header);
+      return cs.position === 'sticky' ? header.offsetHeight - (parseFloat(cs.getPropertyValue('--header-shrink')) || 0) : 0;
+    };
     const isPhone = window.matchMedia('(max-width: 1023px)');
     const canHover = window.matchMedia('(hover: hover) and (min-width: 1024px)');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -66,11 +66,13 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 <script is:inline>
   // On phones the header Book button stays hidden at the top of the page and fades in once you scroll.
   // Without JavaScript the class is never added, so the button is simply always there.
+  // The pinned bar also gets shorter as soon as the page starts to move (styles in global.css).
   (function () {
     var header = document.querySelector('[data-header]');
     if (!header) return;
     var update = function () {
       header.classList.toggle('is-top', window.scrollY < 120);
+      header.classList.toggle('is-small', window.scrollY > 24);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -84,8 +86,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     if (!menu) return;
     menu.addEventListener('toggle', function () {
       var header = document.querySelector('[data-header]');
-      // The sheet starts where the header ends.
-      if (header) document.documentElement.style.setProperty('--header-h', header.getBoundingClientRect().bottom + 'px');
+      // The sheet starts where the bar ends, which is higher up once the bar has got shorter.
+      if (header) {
+        var shrink = header.classList.contains('is-small') ? parseFloat(getComputedStyle(header).getPropertyValue('--header-shrink')) || 0 : 0;
+        document.documentElement.style.setProperty('--header-h', header.getBoundingClientRect().bottom - shrink + 'px');
+      }
       document.documentElement.classList.toggle('menu-open', menu.open);
       menu.querySelector('summary').setAttribute('aria-label', menu.open ? 'Close menu' : 'Open menu');
     });

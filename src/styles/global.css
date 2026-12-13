@@ -357,14 +357,93 @@ button {
 /* Phones and tablets: the header stays pinned so Book is always one tap away. */
 @media (max-width: 979px) {
   html {
-    scroll-padding-top: 96px;
+    scroll-padding-top: 68px;
   }
 
   .site-header {
     position: sticky;
     top: 0;
     z-index: 30;
+    /* How much shorter the bar gets once the page is scrolled. Header.astro and FacialGallery.astro read it too. */
+    --header-shrink: 28px;
+    /* And how far the logo and buttons scale down with it. */
+    --header-scale: 0.76;
+    background: none;
+    /* The bar is drawn by ::before, so taps on the strip it gives back go to the page. */
+    pointer-events: none;
+  }
+
+  .site-header__inner > * {
+    pointer-events: auto;
+  }
+
+  /* The bar itself. The header keeps its full height in the page, so nothing below it jumps
+     when the bar gets shorter. Only this layer and the things on it move. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ivory);
     border-bottom: 1px solid var(--line);
+    transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .site-header.is-small::before {
+    bottom: var(--header-shrink);
+  }
+
+  .logo,
+  .site-header__book,
+  .menu summary {
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease,
+      visibility 0.25s,
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  /* Scrolled: everything on the bar stays, scaled down, and rides up into the shorter bar. */
+  .logo {
+    transform-origin: left center;
+  }
+
+  .site-header__book,
+  .menu summary {
+    transform-origin: right center;
+  }
+
+  .site-header.is-small .logo,
+  .site-header.is-small .site-header__book,
+  .site-header.is-small .menu summary {
+    transform: translateY(calc(var(--header-shrink) / -2)) scale(var(--header-scale));
+  }
+
+  /* The menu button shrinks toward the edge, so Book follows it to keep the same gap. */
+  .site-header.is-small .site-header__book {
+    transform: translate(calc(44px * (1 - var(--header-scale))), calc(var(--header-shrink) / -2)) scale(var(--header-scale));
+  }
+
+  /* The buttons look smaller but keep a full-size tap area. */
+  .site-header__book {
+    position: relative;
+  }
+
+  .site-header.is-small .site-header__book::after,
+  .site-header.is-small .menu summary::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header::before,
+    .logo,
+    .site-header__book,
+    .menu summary {
+      transition: none;
+    }
   }
 
   .site-header__inner {
