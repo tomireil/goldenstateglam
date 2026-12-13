@@ -369,20 +369,24 @@ const moreTiles = [
       align-items: stretch;
       gap: 0;
       padding-top: 0;
-      padding-bottom: 28px;
+      padding-bottom: 32px;
+      /* Fill the first screen under the header, so the button always lands near the bottom. */
+      flex-wrap: nowrap;
+      min-height: calc(100svh - var(--header-h, 81px));
     }
 
     .hero__art {
       order: -1;
-      flex: none;
       /* exactly the screen's width, so it can't land a fraction of a pixel past the edge */
       width: 100vw;
       max-width: none;
       margin-inline: calc(50% - 50vw);
       aspect-ratio: auto;
-      /* Sized so the rating, headline and button all fit on the first screen. */
-      height: 300px;
-      height: clamp(200px, calc(100svh - 345px), 560px);
+      /* Takes whatever height is left once the rating, headline and button are placed. */
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 200px;
+      max-height: 640px;
     }
 
     .hero__art::after {
