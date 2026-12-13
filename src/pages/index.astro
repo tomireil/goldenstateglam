@@ -387,6 +387,9 @@ const moreTiles = [
       height: auto;
       min-height: 200px;
       max-height: 640px;
+      /* The photo eases in slightly enlarged. Without this its bottom edge shows as a line under the fade. */
+      overflow: hidden;
+      overflow: clip;
     }
 
     .hero__art::after {
@@ -1113,6 +1116,44 @@ const moreTiles = [
       background: transparent;
       border-color: rgb(255 255 255 / 0.55);
       color: var(--ivory);
+    }
+  }
+
+  /* The top of the page arrives in order: photo, rating, headline, button, then Veronika's tag.
+     CSS only, so nothing waits on a script, and it stands still for people who ask for less motion. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes hero-photo {
+    from {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__art :global(.hero__main) {
+      animation: hero-photo 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero__text > * {
+      animation: hero-rise 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero__text > :nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .hero__text > :nth-child(3) {
+      animation-delay: 0.45s;
+    }
+
+    .hero__host {
+      animation: hero-rise 0.9s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
   }
 
