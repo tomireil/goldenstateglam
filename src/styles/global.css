@@ -367,7 +367,7 @@ button {
     /* How much shorter the bar gets once the page is scrolled. Header.astro and FacialGallery.astro read it too. */
     --header-shrink: 28px;
     /* And how far the logo and buttons scale down with it. */
-    --header-scale: 0.76;
+    --header-scale: 0.74;
     background: none;
     /* The bar is drawn by ::before, so taps on the strip it gives back go to the page. */
     pointer-events: none;
@@ -378,26 +378,49 @@ button {
   }
 
   /* The bar itself. The header keeps its full height in the page, so nothing below it jumps
-     when the bar gets shorter. Only this layer and the things on it move. */
-  .site-header::before {
+     when the bar gets shorter. Only these two layers and the things on the bar move, and they
+     all move with transforms on one shared timing, so the phone can animate them without redoing layout. */
+  .site-header {
+    --header-ease: 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .site-header::before,
+  .site-header::after {
     content: '';
     position: absolute;
-    inset: 0;
+    inset-inline: 0;
     z-index: -1;
+    transition: transform var(--header-ease);
+  }
+
+  /* the fill */
+  .site-header::before {
+    top: 0;
+    height: calc(100% - var(--header-shrink));
+    background: var(--ivory);
+    /* under the strip, so the hairline stays on top when the strip slides up over it */
+    z-index: -2;
+  }
+
+  /* the strip that tucks away, with the hairline on its lower edge */
+  .site-header::after {
+    bottom: 0;
+    height: var(--header-shrink);
     background: var(--ivory);
     border-bottom: 1px solid var(--line);
-    transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .site-header.is-small::before {
-    bottom: var(--header-shrink);
+  .site-header.is-small::after {
+    transform: translateY(calc(var(--header-shrink) * -1));
   }
 
-  .logo,
-  .site-header__book,
-  .menu summary {
+  /* Written with the header in front so these win over the buttons' own transition rules further down.
+     Without that, Book and the menu button jumped to their new size while the logo eased. */
+  .site-header .logo,
+  .site-header .site-header__book,
+  .site-header .menu summary {
     transition:
-      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      transform var(--header-ease),
       opacity 0.25s ease,
       visibility 0.25s,
       background-color 0.25s ease,
@@ -434,14 +457,15 @@ button {
   .site-header.is-small .menu summary::after {
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: -8px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .site-header::before,
-    .logo,
-    .site-header__book,
-    .menu summary {
+    .site-header::after,
+    .site-header .logo,
+    .site-header .site-header__book,
+    .site-header .menu summary {
       transition: none;
     }
   }
