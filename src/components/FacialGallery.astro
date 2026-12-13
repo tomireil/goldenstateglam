@@ -9,8 +9,106 @@ const SHOWN_ON_PHONES = 5;
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { galleryItems, services } from '../data/facials';
+import { concerns } from '../data/concerns';
 import { images } from '../data/images';
+import type { ImageKey } from '../data/images';
 import { bookUrl } from '../data/booking';
+
+// The rest of the menu, as pills after the skin needs: peels, facial massage, the back facial, microneedling
+// and hydrodermabrasion. Each opens a card in the same spot as the facials. Their cards stay out of the way until picked.
+// Prices and counts are read from the menu. The wording is the same wording used on the "which facial" page.
+const low = (slugs: string[]) =>
+  Math.min(...slugs.map((x) => parseInt(services.find((s) => s.slug === x)!.price.replace(/\D/g, ''), 10)));
+const inCategory = (...ids: string[]) => services.filter((s) => ids.includes(s.category));
+// A concern's text, or only some of its sentences (negative numbers count from the end).
+const say = (id: string, pick?: number[]) => {
+  const text = concerns.find((c) => c.id === id)!.text;
+  if (!pick) return text;
+  const sentences = text.match(/[^.?!]+[.?!]+/g)!.map((x) => x.trim());
+  return pick.map((i) => sentences.at(i)).join(' ');
+};
+const withHydro = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i)));
+const back = services.find((s) => s.slug === 'back-reset')!;
+const peels = inCategory('peels', 'premium');
+const needling = inCategory('advanced');
+const massage = ['lymphatic-drainage-facial-massage', 'sculpt-drain-facial', 'facial-sculpting-therapy'];
+
+interface Group {
+  id: string;
+  label: string;
+  name: string;
+  price: string;
+  tag: string;
+  side: string;
+  desc: string;
+  image: ImageKey;
+  cta: string;
+  href: string;
+  more?: string;
+}
+const groups: Group[] = [
+  {
+    id: 'peels',
+    label: 'Chemical peels',
+    name: 'Chemical peels',
+    price: `from $${low(peels.map((s) => s.slug))}`,
+    tag: 'Peels',
+    side: `${peels.length} peels`,
+    desc: say('uneven-tone', [0, -1]),
+    image: 'chemicalPeel',
+    cta: 'See the peels',
+    href: '/services/#peels',
+  },
+  {
+    id: 'massage',
+    label: 'Facial massage',
+    name: 'Facial massage',
+    price: `from $${low(massage)}`,
+    tag: 'Massage',
+    side: '',
+    desc: say('puffiness'),
+    image: 'sculptDrain',
+    cta: 'See facial massage',
+    href: '/services/#glow',
+  },
+  {
+    id: 'back',
+    label: 'Back facial',
+    name: back.name,
+    price: back.price,
+    tag: 'Back facial',
+    side: back.time,
+    desc: say('back-breakouts'),
+    image: 'backReset',
+    cta: 'Book this treatment',
+    href: bookUrl(back.slug),
+    more: `/services/${back.slug}/`,
+  },
+  {
+    id: 'microneedling',
+    label: 'Microneedling',
+    name: 'Microneedling',
+    price: `from $${low(needling.map((s) => s.slug))}`,
+    tag: 'Advanced',
+    side: `${needling.length} options`,
+    desc: say('texture-scars'),
+    image: 'microneedling',
+    cta: 'See microneedling',
+    href: '/services/#advanced',
+  },
+  {
+    id: 'hydrodermabrasion',
+    label: 'Hydrodermabrasion',
+    name: 'Hydrodermabrasion',
+    price: '',
+    tag: 'Water-based',
+    side: `In ${withHydro.length} facials`,
+    desc: `A gentle, water-based exfoliation that lifts dead skin and debris without scrubbing. I do it with a Zemits machine, and it’s part of ${withHydro.length} of my facials.`,
+    image: 'facialMask',
+    cta: 'See how it works',
+    href: '/hydrodermabrasion/',
+  },
+];
 ---
 
 <div class="gallery" data-gallery>
@@ -19,7 +117,17 @@ import { bookUrl } from '../data/booking';
     {
       galleryItems.map((f, i) => (
         <button class:list={['chip', { 'is-extra': i >= SHOWN_ON_PHONES }]} type="button" data-pill={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <Image class="chip__img" src={images[f.image].src} alt="" widths={[84, 126]} sizes="42px" loading="lazy" style={`object-position: ${f.focus}`} />
           {f.need}
+        </button>
+      ))
+    }
+    <span class="gallery__sep" aria-hidden="true"></span>
+    {
+      groups.map((g) => (
+        <button class="chip" type="button" data-pill={`group-${g.id}`} aria-pressed="false">
+          <Image class="chip__img" src={images[g.image].src} alt="" widths={[84, 126]} sizes="42px" loading="lazy" />
+          {g.label}
         </button>
       ))
     }
@@ -69,6 +177,43 @@ import { bookUrl } from '../data/booking';
         </article>
       ))
     }
+    {
+      groups.map((g) => (
+        <article class="panel is-group" data-panel={`group-${g.id}`} data-name={g.name} data-price={g.price}>
+          <Image
+            class="panel__img"
+            src={images[g.image].src}
+            alt={images[g.image].alt}
+            quality={images[g.image].quality}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 620px, 100vw"
+            loading="lazy"
+          />
+          <div class="panel__scrim" aria-hidden="true" />
+          <div class="panel__card" id={`facial-group-${g.id}`}>
+            <div class="panel__meta">
+              <span>{g.tag}</span>
+              <span>{g.side}</span>
+            </div>
+            <div class="panel__head">
+              <h3>{g.name}</h3>
+              {g.price && <span class="panel__cost">{g.price}</span>}
+            </div>
+            <p>{g.desc}</p>
+            <div class="actions">
+              <a class="btn btn--sm" href={g.href}>
+                {g.cta} <Arrow />
+              </a>
+              {g.more && (
+                <a class="link" href={g.more}>
+                  Learn more<span class="sr-only"> about the {g.name}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))
+    }
   </div>
   <a class="gallery__all" href="/services/">
     View all {services.length} services <Arrow />
@@ -86,10 +231,11 @@ import { bookUrl } from '../data/booking';
   .gallery__pills {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     overflow-x: auto;
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 2px var(--gutter) 6px;
+    /* Room under the row for the pills' shadow, taken back with the margin so the spacing stays the same. */
+    margin: 0 calc(var(--gutter) * -1) -20px;
+    padding: 2px var(--gutter) 20px;
     scroll-behavior: smooth;
     scroll-margin-top: 20px;
     scrollbar-width: none;
@@ -103,8 +249,45 @@ import { bookUrl } from '../data/booking';
     display: none;
   }
 
+  /* Each pill carries a small photo of its facial and sits on ivory, so it reads as a button. */
   .gallery__pills .chip {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 5px 20px 5px 5px;
+    font-size: 16px;
+    background: var(--ivory);
+    border-color: transparent;
+    box-shadow: 0 8px 20px -14px rgba(43, 26, 23, 0.5);
+  }
+
+  .gallery__pills .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .gallery__pills :global(.chip__img) {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .gallery__pills .chip[aria-pressed='true'] :global(.chip__img) {
+    outline: 1.5px solid #e3c08a;
+    outline-offset: -1.5px;
+  }
+
+  /* A hairline between the skin needs and the rest of the menu. */
+  .gallery__sep {
+    flex: none;
+    width: 1px;
+    height: 30px;
+    margin: 0 6px;
+    background: rgba(43, 26, 23, 0.25);
   }
 
   .gallery__list {
@@ -157,6 +340,11 @@ import { bookUrl } from '../data/booking';
 
   .panel.is-top {
     order: -1;
+  }
+
+  /* Cards for the rest of the menu only take up room once their pill is picked. */
+  .panel.is-group:not(.is-open) {
+    display: none;
   }
 
   .panel :global(.panel__img) {
@@ -298,12 +486,41 @@ import { bookUrl } from '../data/booking';
       flex-wrap: wrap;
       gap: 10px;
       overflow: visible;
-      margin-inline: 0;
+      margin: 0;
       padding: 0;
     }
 
+    /* The lead takes its own line, which leaves the full width for the seven pills. */
     .gallery__pills .chips__lead {
-      display: inline;
+      display: block;
+      flex-basis: 100%;
+      margin: 0 0 4px;
+    }
+
+    /* A little tighter here so all seven sit on one row. */
+    .gallery__pills {
+      gap: 8px;
+    }
+
+    /* The rest of the menu starts its own row. */
+    .gallery__sep {
+      flex-basis: 100%;
+      width: auto;
+      height: 0;
+      margin: 0;
+      background: none;
+    }
+
+    .gallery__pills .chip {
+      gap: 8px;
+      min-height: 46px;
+      padding: 4px 16px 4px 4px;
+      font-size: 15px;
+    }
+
+    .gallery__pills :global(.chip__img) {
+      width: 38px;
+      height: 38px;
     }
 
     .gallery__list {
@@ -360,6 +577,15 @@ import { bookUrl } from '../data/booking';
       padding: 28px 30px;
       gap: 12px;
       border-radius: 20px;
+    }
+
+    /* A card from the rest of the menu opens first in the row, with all seven facials still beside it. */
+    .panel.is-group.is-open {
+      order: -1;
+    }
+
+    .panel.is-group .panel__card {
+      width: min(500px, calc(min(100vw, var(--wrap)) - 2 * var(--gutter) - 7 * var(--strip) - 70px - 48px));
     }
 
     .panel__meta {

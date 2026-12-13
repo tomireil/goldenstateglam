@@ -14,41 +14,6 @@ import { priceFrom, priceTo, services } from '../data/facials';
 
 const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.owner}. Facials, peels and skin treatments from ${priceFrom} to ${priceTo} at one studio. Book online.`;
 
-// Three photo tiles under the picker for what it doesn't show. Prices are read from the menu.
-const low = (slugs: string[]) =>
-  Math.min(...slugs.map((x) => parseInt(services.find((s) => s.slug === x)!.price.replace(/\D/g, ''), 10)));
-const moreTiles = [
-  {
-    name: 'Chemical peels',
-    note: `from $${low(['chemical-peel', 'advanced-italian-skin-renewal', 'exopeel-premium-skin-renewal'])}`,
-    href: '/services/#peels',
-    image: 'chemicalPeel' as const,
-  },
-  {
-    name: 'Facial massage',
-    note: `from $${low(['lymphatic-drainage-facial-massage', 'sculpt-drain-facial', 'facial-sculpting-therapy'])}`,
-    href: '/services/#glow',
-    image: 'sculptDrain' as const,
-  },
-  {
-    name: 'Back facial',
-    note: `$${low(['back-reset'])}`,
-    href: '/services/back-reset/',
-    image: 'backReset' as const,
-  },
-  {
-    name: 'Microneedling',
-    note: `from $${low(['microneedling', 'exosome-therapy-microneedling'])}`,
-    href: '/services/#advanced',
-    image: 'microneedling' as const,
-  },
-  {
-    name: 'Hydrodermabrasion',
-    note: `in ${services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i))).length} of my services`,
-    href: '/hydrodermabrasion/',
-    image: 'facialMask' as const,
-  },
-];
 ---
 
 <Base path="/" description={description}>
@@ -98,27 +63,7 @@ const moreTiles = [
     </div>
     <FacialGallery />
     <div class="more reveal">
-      <h3 class="eyebrow more__label">More on the menu</h3>
       <div class="more__row">
-        <div class="more__grid">
-          {
-            moreTiles.map((m) => (
-              <a class="more__tile" href={m.href}>
-                <Image
-                  src={images[m.image].src}
-                  alt=""
-                  widths={[320, 640]}
-                  sizes="(min-width: 1024px) 220px, 62vw"
-                  loading="lazy"
-                />
-                <span class="more__text">
-                  <strong class:list={{ 'is-long': m.name.length > 15 }}>{m.name}</strong>
-                  <span>{m.note}</span>
-                </span>
-              </a>
-            ))
-          }
-        </div>
         <a class="more__quiz" href="/which-facial/">
           <span class="eyebrow">Not sure?</span>
           <strong>Find your facial by skin concern</strong>
@@ -523,85 +468,10 @@ const moreTiles = [
     margin-top: 28px;
   }
 
-  .more__label {
-    font-weight: 400;
-  }
-
   .more__row {
     display: flex;
     flex-direction: column;
     gap: 28px;
-  }
-
-  /* phones: one swipe row of photo cards */
-  .more__grid {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-  }
-
-  .more__grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .more__tile {
-    position: relative;
-    display: block;
-    flex: 0 0 62%;
-    aspect-ratio: 1 / 1.05;
-    border-radius: 24px;
-    overflow: hidden;
-    color: #fff;
-    text-decoration: none;
-    background: var(--ink);
-    scroll-snap-align: start;
-  }
-
-  .more__tile :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .more__tile:hover :global(img) {
-    transform: scale(1.04);
-  }
-
-  .more__tile::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(27 16 14 / 0.86) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
-  }
-
-  .more__text {
-    position: absolute;
-    inset: auto 20px 18px;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 15px;
-  }
-
-  /* a long single word still has to fit the tile on a phone */
-  .more__text strong.is-long {
-    font-size: 21px;
-  }
-
-  .more__text strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 26px;
-    line-height: 1.1;
   }
 
   /* phones: a dark card with a round gold arrow */
@@ -662,25 +532,6 @@ const moreTiles = [
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr);
       gap: 12px;
-    }
-
-    .more__grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
-    }
-
-    .more__tile {
-      aspect-ratio: auto;
-      height: 200px;
-      border-radius: 22px;
-    }
-
-    .more__text {
-      inset: auto 18px 16px;
     }
 
     .more__quiz {
