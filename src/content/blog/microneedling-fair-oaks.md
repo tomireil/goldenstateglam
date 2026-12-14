@@ -2,12 +2,12 @@
 title: "Microneedling in Fair Oaks: Price, Visit and Who It Suits"
 description: "Microneedling at Golden State Glam in Fair Oaks: what my $320, 120-minute session includes, how it differs from the shorter visit, and how to book."
 pubDate: 2026-12-04
-updatedDate: 2026-12-07
+updatedDate: 2026-12-14
 service: new-client-signature
 image: microneedling
 ---
 
-My [Microneedling](/services/microneedling/) session is $320 and 120 minutes, with an $80 deposit for new clients. I also offer a shorter visit, [Exosome Therapy + Microneedling](/services/exosome-therapy-microneedling/), at $300 and 90 minutes. This note covers what each one includes, how they differ, and how to choose.
+My [Microneedling](/services/microneedling/) session is $320 and 120 minutes, with an $80 deposit for new clients. I also offer a shorter visit, [Exosome Therapy + Microneedling](/services/exosome-therapy-microneedling/), at $300 and 90 minutes.
 
 ## What is microneedling?
 
@@ -39,7 +39,7 @@ My [which facial page](/which-facial/) lines this up with the rest of the menu i
 
 It is the shorter visit: 90 minutes, at $300. It starts with a deep cleanse and gentle exfoliation, then a hydro or deep pore cleanse if needed. After that comes an exosome infusion, a facial and scalp massage, LED light and a hydrating jelly mask. It ends with finishing skincare and SPF.
 
-It is best for fine lines, dull or tired-looking skin and uneven texture or tone. If you want the longer session with numbing, choose Microneedling. I don't list a deposit for the shorter visit. Confirm the price, length and any deposit on the booking screen before you reserve.
+It is best for fine lines, dull or tired-looking skin and uneven texture or tone. The longer session, Microneedling, is the one with numbing. I don't list a deposit for the shorter visit. Confirm the price, length and any deposit on the booking screen before you reserve.
 
 ## What should I tell you before I book?
 
@@ -47,7 +47,7 @@ Tell me about any recent skin treatments, prescriptions or allergies when you bo
 
 ## Should I start with a facial instead?
 
-You can. If you are new to me, or not sure what your skin needs, the [New Client Signature Facial](/services/new-client-signature/) is $150 and 80 minutes. It is a consultation and a full custom facial in one visit. Men start with the Men's Deep Clean Facial.
+Yes, you can. If you're new to my studio, or not sure what your skin needs, start with the [New Client Signature Facial](/services/new-client-signature/). It's $150 and 80 minutes. It is a consultation and a full custom facial in one visit. Men start with the Men's Deep Clean Facial.
 
 For a medical skin concern, see a qualified healthcare professional first.
 
@@ -55,6 +55,10 @@ For a medical skin concern, see a qualified healthcare professional first.
 
 Yes. I have one studio, in Fair Oaks. The published drive times are about 10 minutes from [Orangevale](/areas/orangevale/) and [Carmichael](/areas/carmichael/), and about 10 to 15 minutes from [Citrus Heights](/areas/citrus-heights/). The other towns I serve are on my [areas page](/areas/).
 
+## Is there a deposit, and what if I need to cancel?
+
+Yes. Microneedling lists an $80 deposit for new clients. I don't list a deposit for Exosome Therapy + Microneedling, so check the booking screen. Whatever the booking screen shows is the one to follow. Please give me at least 24 hours’ notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.
+
 ## Ready to book?
 
-Use Book now on the Microneedling page. It opens my booking site, where you pick a time. Not sure which visit fits? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks, with free parking. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.
+Use Book now on the [Microneedling page](/services/microneedling/). It opens my booking site, where you pick a time. Not sure which visit fits? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks, with free parking. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.
