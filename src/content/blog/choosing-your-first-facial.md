@@ -16,7 +16,7 @@ The menu is a set of cosmetic facials. It is not a medical visit, and it does no
 
 **Hydration.** The [Korean Glass Skin Facial](/services/korean-glass-skin/) is $165 and 75 minutes, with serum, a hydrating mask, and facial massage.
 
-**Relaxation.** [Facial massage and relaxation](/services/#glow) is the slower end of the menu. The Lymphatic Drainage Facial Massage is $110 and 70 minutes, with a $50 deposit. The Deep Relax & Sleep Ritual is $180 and 90 minutes, with an $80 deposit for new clients. Facial Sculpting Therapy is $150 and 80 minutes, a moisture-first facial for dry or mature skin with facial massage. The Deep Relax & Sleep Ritual is self-care, with massage, warm towels, and aromatherapy. It is not a treatment for anxiety or sleep disorders.
+**Relaxation.** [Facial massage and relaxation](/services/#glow) is the slower end of the menu. The [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/) is $110 and 70 minutes, with a $50 deposit. The Deep Relax & Sleep Ritual is $180 and 90 minutes, with an $80 deposit for new clients. Facial Sculpting Therapy is $150 and 80 minutes, a moisture-first facial for dry or mature skin with facial massage. The Deep Relax & Sleep Ritual is self-care, with massage, warm towels, and aromatherapy. It is not a treatment for anxiety or sleep disorders.
 
 ## Match the time you actually have
 

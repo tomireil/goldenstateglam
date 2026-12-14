@@ -38,6 +38,16 @@ Object.assign(lastmod, {
   '/uk/': '2026-11-28',
 });
 const menuSynced = read('./src/data/facials.ts').match(/Last synced with GlossGenius: (\d{4}-\d{2}-\d{2})/)?.[1];
+// Home and menu pages: dates kept by hand in src/data/lastmod.json, from each page's own content history.
+const pageDates = JSON.parse(read('./src/data/lastmod.json'));
+// Stop the build if a date is not a real YYYY-MM-DD day, so a typo can't silently drop the sitemap.
+for (const [path, value] of Object.entries(pageDates)) {
+  if (path === '_comment') continue;
+  const parsed = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00Z`) : null;
+  if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+    throw new Error(`src/data/lastmod.json: ${path} has an invalid date ${JSON.stringify(value)}. Use YYYY-MM-DD.`);
+  }
+}
 
 // Static site, deployed to Cloudflare Pages. Build output: dist/
 // The booking site is a separate website that Google also indexes. This site is the one that should rank,
@@ -72,7 +82,7 @@ export default defineConfig({
     sitemap({
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const date = lastmod[path] ?? (path === '/' || path.startsWith('/services/') ? menuSynced : undefined);
+        const date = lastmod[path] ?? pageDates[path] ?? (path === '/' || path.startsWith('/services/') ? menuSynced : undefined);
         if (date) item.lastmod = new Date(date).toISOString();
         return item;
       },

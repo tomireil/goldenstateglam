@@ -33,7 +33,7 @@ Plan for some redness afterward: a few hours after the Signature Deep Cleanse or
 
 Three list it: Signature Deep Cleanse, Lift & Firm and New Client Signature. Lift & Firm's is a lifting massage. Clear Skin, Men's Deep Clean and Korean Glass Skin don't list massage.
 
-Want massage as the main event? That's a different kind of visit, covered in [this note on facial massage versus a facial](/blog/facial-massage-or-facial-fair-oaks/).
+Want massage as the main event? That's a different kind of visit, covered in [this note on facial massage versus a facial](/blog/facial-massage-or-facial-fair-oaks/). If you want gua sha too, the [Sculpt & Drain Facial](/services/sculpt-drain-facial/) pairs it with massage for your face, neck and shoulders.
 
 ## Which facial has the steps I want together?
 
