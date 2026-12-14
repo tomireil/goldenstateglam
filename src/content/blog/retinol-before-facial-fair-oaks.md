@@ -1,6 +1,6 @@
 ---
-title: "Using Retinol? What to Know Before a Facial in Fair Oaks"
-description: "Using retinol or tretinoin? Before a facial at Golden State Glam in Fair Oaks, tell me about your retinoid. Here’s what to share and when to ask a doctor."
+title: "Can You Get a Facial on Retinol? What to Know in Fair Oaks"
+description: "Can you get a facial while using retinol or tretinoin? What to tell me before a facial in Fair Oaks, when to ask your doctor, and which facial to start with."
 pubDate: 2026-11-17
 updatedDate: 2026-12-11
 image: exosome
