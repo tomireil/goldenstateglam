@@ -2,7 +2,7 @@
 title: "How Much Does a Facial Cost in Fair Oaks?"
 description: "Facial prices at Golden State Glam in Fair Oaks: every facial, peel and massage with its price, length and deposit, plus what the packages save you."
 pubDate: 2026-11-28
-updatedDate: 2026-12-13
+updatedDate: 2026-12-15
 image: facialMask
 ---
 
@@ -35,6 +35,11 @@ The [Back Reset](/services/back-reset/) is $160 for 60 minutes.
 - [Chemical Peel](/services/chemical-peel/): $120 to $170, depending on the peel I recommend for your skin. 45 minutes.
 - [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/): from $220, 80 minutes
 - [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/): $450, 105 minutes
+
+## What do the advanced treatments cost?
+
+- [Exosome Therapy + Microneedling](/services/exosome-therapy-microneedling/): $300, 90 minutes
+- [Microneedling](/services/microneedling/): $320, 120 minutes
 
 ## Why do the prices differ?
 
