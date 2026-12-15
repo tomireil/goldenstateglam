@@ -26,6 +26,12 @@ The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 m
 
 I will. I’m Veronika Reil, a licensed esthetician with more than 10 years of experience in Europe and the United States, and I do every facial myself. You can read more [about me](/about/).
 
+## Your esthetician near Carmichael
+
+You don’t need to know a treatment name before you ask me about it. Tell me how your skin feels, and we start there. From Carmichael, the studio is about 10 minutes by car.
+
+My Google reviews are 5.0 from 26 reviews (as of Dec 2026). You can read [word-for-word quotes on my reviews page](/reviews/) before you book. Facials are cosmetic skincare, not medical treatment, and results vary.
+
 ## Before you come
 
 I’m open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. Tell me about any allergies, prescriptions or anything done to your skin recently when you book. Text me at (916) 304-3810 with any question. Please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.
