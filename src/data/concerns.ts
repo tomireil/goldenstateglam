@@ -13,6 +13,8 @@ export interface Concern {
   text: string;
   /** Service slugs, best match first. */
   services: string[];
+  /** Optional: turns one phrase inside text into a link on the page. The FAQ answer and its JSON-LD keep the plain text. */
+  link?: { text: string; href: string };
 }
 
 export const concerns: Concern[] = [
@@ -43,6 +45,7 @@ export const concerns: Concern[] = [
     title: 'Dull, dry or dehydrated skin',
     text: 'The Korean Glass Skin Facial layers hydrating serums for smooth, dewy skin. For dry or mature skin that needs moisture put back, look at Facial Sculpting Therapy.',
     services: ['korean-glass-skin', 'facial-sculpting-therapy'],
+    link: { text: 'dry or mature skin', href: '/blog/dry-winter-skin-facial-fair-oaks/' },
   },
   {
     id: 'fine-lines',

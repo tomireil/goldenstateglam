@@ -19,7 +19,7 @@ It's a name for a style of facial. It isn't a promise that your skin will look a
 
 It's best for dull, dehydrated or rough-feeling skin. Choose it when your skin feels tight, flaky or tired.
 
-It's also gentle enough for sensitive skin. Nothing harsh is used, so redness is unlikely and there's no downtime. That makes it a good choice in winter, after travel, or before photos.
+It's also gentle enough for sensitive skin. Nothing harsh is used, so redness is unlikely and there's no downtime. That makes it a good choice in [winter](/blog/dry-winter-skin-facial-fair-oaks/), after travel, or before photos.
 
 ## When should I book a different facial?
 

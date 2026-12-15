@@ -42,6 +42,7 @@ const jsonLd = [
         concerns.map((c, i) => {
           const first = serviceBySlug(c.services[0]);
           const last = i === concerns.length - 1;
+          const [before, after = ''] = c.link ? c.text.split(c.link.text) : [c.text];
           return (
             <article class:list={['concern', { 'concern--dark': last }]} id={c.id}>
               <div class="concern__photo">
@@ -59,7 +60,15 @@ const jsonLd = [
               </div>
               <div class="concern__body">
                 <h2>{c.title}</h2>
-                <p>{c.text}</p>
+                {c.link ? (
+                  <p>
+                    {before}
+                    <a href={c.link.href}>{c.link.text}</a>
+                    {after}
+                  </p>
+                ) : (
+                  <p>{c.text}</p>
+                )}
                 <ul>
                   {c.services.map((slug) => {
                     const s = serviceBySlug(slug);
