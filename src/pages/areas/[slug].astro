@@ -26,6 +26,9 @@ const path = `/areas/${area.slug}/`;
 const titleOverrides: Record<string, string> = {
   carmichael: 'Carmichael Facials near Fair Oaks | Golden State Glam',
   orangevale: 'Orangevale Facials near Fair Oaks | Golden State Glam',
+  sacramento: 'Esthetician near Sacramento | Golden State Glam, Fair Oaks',
+  roseville: 'Facials near Roseville, CA | Golden State Glam, Fair Oaks',
+  folsom: 'Facials near Folsom, CA | Golden State Glam, Fair Oaks',
 };
 const title = local
   ? 'Facials in Fair Oaks, CA | Golden State Glam'
@@ -35,9 +38,19 @@ const driveFrom = area.drive.includes('from downtown')
   ? `${area.drive} ${area.name}`
   : `${area.drive} from ${area.name}`;
 const driveAway = area.drive.includes('from downtown') ? area.drive : `${area.drive} away`;
+// Descriptions chosen on purpose for these towns; every other town keeps the default pattern.
+const descriptionOverrides: Record<string, string> = {
+  sacramento:
+    'Looking for an esthetician near Sacramento? I’m Veronika Reil, a licensed esthetician with more than 10 years of experience. My studio is in Fair Oaks.',
+  roseville:
+    'Looking for a facial near Roseville, CA? Golden State Glam is in Fair Oaks, about 20 to 25 minutes away. Stay on Sunrise most of the way. Free parking.',
+  folsom:
+    'Looking for a facial near Folsom, CA? Golden State Glam is about 15 minutes away in Fair Oaks. You can stay on surface streets. Free parking.',
+};
 const description = local
   ? 'Facials, peels and facial massage in Fair Oaks by licensed esthetician Veronika Reil. Free parking. See the menu, prices and how to book.'
-  : `Looking for a facial near ${area.name}? Golden State Glam is ${driveAway} in Fair Oaks. ${area.metaTail ?? "Facials, peels and facial massage, with free parking."}`;
+  : descriptionOverrides[area.slug] ??
+    `Looking for a facial near ${area.name}? Golden State Glam is ${driveAway} in Fair Oaks. ${area.metaTail ?? "Facials, peels and facial massage, with free parking."}`;
 
 const picks = ['new-client-signature', 'signature-deep-cleanse', area.alsoSlug].map(serviceBySlug);
 const others = areas.filter((a) => a.slug !== area.slug);
@@ -86,7 +99,17 @@ const jsonLd = [
   <section class="ahero bg-sand">
     <div class="wrap ahero__in">
       <h1 class="display h-page">
-        {local ? 'Facials in' : 'Facials near'} <em>{area.name}</em>
+        {
+          area.slug === 'sacramento' ? (
+            <>
+              Esthetician near <em>{area.name}</em>
+            </>
+          ) : (
+            <>
+              {local ? 'Facials in' : 'Facials near'} <em>{area.name}{area.slug === 'roseville' || area.slug === 'folsom' ? ', CA' : ''}</em>
+            </>
+          )
+        }
       </h1>
       <p class="ahero__sub">
         {

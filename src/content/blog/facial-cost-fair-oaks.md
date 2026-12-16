@@ -70,4 +70,4 @@ Not sure where your skin fits? See [which facial is right for your skin](/which-
 
 ## Ready to book?
 
-Use Book now on this page. It opens my booking site, where you pick a service and a time. Prices can change, so check the booking screen before you reserve.
+Use Book now on this page. It opens the booking page for the New Client Signature Facial, where you pick a time. Prices can change, so check the booking screen before you reserve.

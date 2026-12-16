@@ -1,8 +1,8 @@
 ---
 title: "Microneedling in Fair Oaks: Price, Visit and Who It Suits"
-description: "Microneedling at Golden State Glam in Fair Oaks: what my $320, 120-minute session includes, how it differs from the shorter visit, and how to book."
+description: "Microneedling at Golden State Glam in Fair Oaks: what the two-hour session includes, how it differs from the shorter exosome visit, and how to book."
 pubDate: 2026-12-04
-updatedDate: 2026-12-14
+updatedDate: 2026-12-15
 service: new-client-signature
 image: microneedling
 ---
@@ -53,7 +53,7 @@ For a medical skin concern, see a qualified healthcare professional first.
 
 ## Can I come from outside Fair Oaks?
 
-Yes. I have one studio, in Fair Oaks. The published drive times are about 10 minutes from [Orangevale](/areas/orangevale/) and [Carmichael](/areas/carmichael/), and about 10 to 15 minutes from [Citrus Heights](/areas/citrus-heights/). The other towns I serve are on my [areas page](/areas/).
+Yes. I have one studio, in Fair Oaks. The published drive times are about 10 minutes from [Orangevale](/areas/orangevale/) and [Carmichael](/areas/carmichael/), about 10 to 15 minutes from [Citrus Heights](/areas/citrus-heights/), and about 25 minutes from downtown [Sacramento](/areas/sacramento/) by car. The other towns I serve are on my [areas page](/areas/).
 
 ## Is there a deposit, and what if I need to cancel?
 
@@ -61,4 +61,6 @@ Yes. Microneedling lists an $80 deposit for new clients. I don't list a deposit 
 
 ## Ready to book?
 
-Use Book now on the [Microneedling page](/services/microneedling/). It opens my booking site, where you pick a time. Not sure which visit fits? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks, with free parking. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.
+New here? Start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the Men's Deep Clean Facial.
+
+Use Book now on the [Microneedling page](/services/microneedling/). It opens the booking page for Microneedling, where you pick a time. Not sure which visit fits? Text me at (916) 304-3810. The studio is at 7996 California Ave, Suite A, Fair Oaks, with free parking. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM.

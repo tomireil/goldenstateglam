@@ -815,6 +815,14 @@ export const services: Service[] = [
       'Tell us about any recent skin treatments, prescriptions or allergies when you book.',
     ],
     bestFor: 'rough texture, enlarged pores, and fine lines',
+    seoTitle: 'Microneedling near Sacramento | Golden State Glam, Fair Oaks',
+    distinct: {
+      heading: 'Microneedling near Sacramento',
+      paragraphs: [
+        'My studio is at 7996 California Ave, Suite A, Fair Oaks, CA 95628, and every appointment happens here. From Sacramento, the drive is about 25 minutes from downtown by car. Take Highway 50 east to Sunrise Boulevard, then head north over the river to Fair Oaks. The [Sacramento page](/areas/sacramento/) has more on the route.',
+        'I do every treatment myself. I’m Veronika Reil, a licensed esthetician. Microneedling here is a two-hour cosmetic session with numbing, an exosome infusion and LED light. Want the shorter session? See [Exosome Therapy + Microneedling](/services/exosome-therapy-microneedling/).',
+      ],
+    },
   },
 ];
 

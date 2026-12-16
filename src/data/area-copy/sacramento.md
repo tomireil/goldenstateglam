@@ -24,9 +24,9 @@ The [Signature Deep Cleanse](/services/signature-deep-cleanse/) is $180 and 90 m
 
 Men’s skin gets the [Men’s Deep Clean Facial](/services/mens-deep-clean/). If your back is the concern, book the [Back Reset](/services/back-reset/), my back facial.
 
-## Who will do my facial?
+## Looking for an esthetician near Sacramento?
 
-I will. I’m Veronika Reil, a licensed esthetician, and some clients know me as Nicole or Nikol. That’s still me. More is [on the about page](/about/).
+I’m Veronika Reil, a licensed esthetician with more than 10 years of experience in Europe and the United States, and I trained in Italy, France, Ukraine, Dubai and the United States. Some clients know me as Nicole or Nikol. That’s still me. More is [on the about page](/about/).
 
 ## Before you come
 
