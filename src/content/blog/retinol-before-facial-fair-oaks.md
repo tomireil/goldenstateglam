@@ -2,7 +2,7 @@
 title: "Can You Get a Facial on Retinol? What to Know in Fair Oaks"
 description: "Can you get a facial while using retinol or tretinoin? What to tell me before a facial in Fair Oaks, when to ask your doctor, and which facial to start with."
 pubDate: 2026-11-17
-updatedDate: 2026-12-11
+updatedDate: 2026-12-15
 image: exosome
 ---
 
@@ -16,7 +16,7 @@ Retinoids keep working even when you can’t see it. The [American Academy of De
 
 A facial can include exfoliation. My [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/) does, along with cleansing, hydration and finishing SPF, with extractions only when they’re appropriate. Exfoliation on skin that’s already reacting to a retinoid is exactly the kind of thing to talk about first.
 
-If you’re new to my studio, or not sure which facial fits while you use a retinoid, start with the [New Client Signature Facial](/services/new-client-signature/). It’s a skin consultation and a full custom facial in one visit, and it’s where we can talk through your retinoid before I plan your facial. Men start with the Men’s Deep Clean Facial.
+If you’re new to my studio, or not sure which facial fits while you use a retinoid, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. It’s a skin consultation and a full custom facial in one visit, and it’s where we can talk through your retinoid before I plan your facial. Men start with the Men’s Deep Clean Facial.
 
 ## What should I tell you before my facial?
 
@@ -26,7 +26,7 @@ Add any sensitivities, allergies and recent procedures. My [FAQ](/faq/) asks for
 
 ## Should I stop retinol before a facial?
 
-I won’t give you a set number of days here. That depends on your product, your skin and the facial. If your retinoid is prescribed, don’t stop or change it without asking the person who prescribed it. If it’s over the counter, tell me about it before your appointment so we can talk it through.
+It depends on the facial. Before a [Signature Deep Cleanse](/services/signature-deep-cleanse/), skip retinol and exfoliating acids for three days before your visit. Before a peel, stop them five days ahead. If your retinoid is prescribed, don’t stop or change it without asking the person who prescribed it. If it’s over the counter, tell me about it before your appointment so we can talk it through.
 
 ## What if I take isotretinoin?
 
@@ -56,4 +56,6 @@ Talk to your dermatologist before booking any facial while taking isotretinoin o
 
 ## Ready to book?
 
-Use Book now on this page. It opens the studio’s booking site, where you can choose your facial and an open time. Just remember to mention your retinoid before your appointment.
+If you’re new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the Men’s Deep Clean Facial.
+
+Use Book now on this page. It opens the booking page for the Signature Deep Cleanse, where you pick a time. Just remember to mention your retinoid before your appointment.
