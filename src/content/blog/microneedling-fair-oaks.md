@@ -2,7 +2,7 @@
 title: "Microneedling in Fair Oaks: Price, Visit and Who It Suits"
 description: "Microneedling at Golden State Glam in Fair Oaks: what the two-hour session includes, how it differs from the shorter exosome visit, and how to book."
 pubDate: 2026-12-04
-updatedDate: 2026-12-15
+updatedDate: 2026-12-16
 service: new-client-signature
 image: microneedling
 ---
@@ -35,11 +35,11 @@ It's offered for cosmetic concerns such as rough texture, enlarged pores and fin
 
 My [which facial page](/which-facial/) lines this up with the rest of the menu if you are comparing options.
 
-## How is Exosome Therapy + Microneedling different?
+## Is there an exosome facial in Fair Oaks?
 
-It is the shorter visit: 90 minutes, at $300. It starts with a deep cleanse and gentle exfoliation, then a hydro or deep pore cleanse if needed. After that comes an exosome infusion, a facial and scalp massage, LED light and a hydrating jelly mask. It ends with finishing skincare and SPF.
+Yes. [Exosome Therapy + Microneedling](/services/exosome-therapy-microneedling/) is an exosome infusion with microneedling and LED light, for smoother, firmer, brighter-looking skin. It is the shorter visit: 90 minutes, at $300. It starts with a deep cleanse and gentle exfoliation, then a hydro or deep pore cleanse if needed. After that comes an exosome infusion, a facial and scalp massage, LED light and a hydrating jelly mask. It ends with finishing skincare and SPF.
 
-It is best for fine lines, dull or tired-looking skin and uneven texture or tone. The longer session, Microneedling, is the one with numbing. I don't list a deposit for the shorter visit. Confirm the price, length and any deposit on the booking screen before you reserve.
+It is best for fine lines, dull or tired-looking skin and uneven texture or tone. The longer session, [Microneedling](/services/microneedling/), is the one with numbing. I don't list a deposit for the shorter visit. Confirm the price, length and any deposit on the booking screen before you reserve.
 
 ## What should I tell you before I book?
 
