@@ -416,6 +416,7 @@
   },
   "/blog/retinol-before-facial-fair-oaks/": {
     "title": "Using Retinol? What to Know Before a Facial in Fair Oaks",
+    "seoTitle": "Retinol and Facials: What to Know in Fair Oaks",
     "description": "Using retinol or tretinoin? Before a facial at Golden State Glam in Fair Oaks, tell me about your retinoid. Here’s what to share and when to ask a doctor.",
     "ogType": "article",
     "jsonld": [
@@ -464,6 +465,15 @@
         ]
       }
     ]
+  },
+  "/services/microneedling/": {
+    "description": "Microneedling in Fair Oaks: a two-hour cosmetic session with numbing, an exosome infusion and LED light, for rough texture, enlarged pores and fine lines."
+  },
+  "/services/exosome-therapy-microneedling/": {
+    "description": "Exosome Therapy + Microneedling in Fair Oaks: an exosome infusion with microneedling and LED light, plus a deep cleanse and a face and scalp massage."
+  },
+  "/services/advanced-italian-skin-renewal/": {
+    "description": "Advanced Italian Skin Renewal in Fair Oaks: a stronger professional peel, with four Italian formulas for dark spots, texture, aging skin or body areas."
   },
   "/contact/": {
     "title": "Contact & Book a Facial in Fair Oaks, CA | Golden State Glam",

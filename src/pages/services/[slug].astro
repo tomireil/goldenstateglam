@@ -123,6 +123,10 @@ const title = s.seoTitle ?? (fullTitle.length <= 60 ? fullTitle : `${s.name} in 
 const longDesc = `${s.name} in Fair Oaks: ${s.price} for ${s.time}. ${s.lead}`;
 const descBase = longDesc.length <= 160 ? longDesc : `${s.name}: ${s.price}, ${s.time}. ${s.lead}`;
 const description = `${descBase}${descBase.length < 132 ? ' Book online.' : ''}`;
+// A meta description set for this page in seo.json replaces the generated one. Only the meta tags use it.
+import seo from '../../data/seo.json';
+const metaOverride: string | undefined = (seo as Record<string, any>)[path]?.description;
+const metaDescription = metaOverride || description;
 
 // A plain service type for search engines, in place of the menu's own category labels.
 const massageLed = ['lymphatic-drainage-facial-massage', 'deep-relax-sleep-ritual', 'sculpt-drain-facial'];
@@ -179,7 +183,7 @@ const jsonLd = [
 ];
 ---
 
-<Base path={path} jsonLd={jsonLd} title={title} description={description} ogImage={ogImage} ogImageAlt={images[s.image].alt}>
+<Base path={path} jsonLd={jsonLd} title={title} description={metaDescription} ogImage={ogImage} ogImageAlt={images[s.image].alt}>
   <section class="shero bg-sand">
     <div class="wrap shero__in">
       <div class="shero__text">

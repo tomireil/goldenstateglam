@@ -9,7 +9,7 @@ image: glassSkin
 
 A Korean glass skin facial suits skin that feels tight, flaky, dull or tired. It's a hydrating facial, not a breakout facial or a peel. Mine is the [Korean Glass Skin Facial](/services/korean-glass-skin/), $165 / 75 min, at my one studio in Fair Oaks, about 25 minutes from downtown Sacramento. This note is about who it's for, and when to book something else.
 
-## What does "glass skin" mean?
+## What is Korean glass skin?
 
 "Glass skin" is the Korean skincare term for skin so hydrated it looks smooth and reflective. The facial works toward that look by layering lightweight hydrating serums, not by using strong exfoliants.
 
