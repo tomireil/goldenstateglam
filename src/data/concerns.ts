@@ -88,6 +88,7 @@ export const concerns: Concern[] = [
     title: 'Stress, and trouble switching off',
     text: 'The Deep Relax & Sleep Ritual is a relaxation facial with face, scalp, neck and shoulder massage and a guided sleep meditation.',
     services: ['deep-relax-sleep-ritual'],
+    link: { text: 'scalp', href: '/blog/facial-scalp-massage-citrus-heights/' },
   },
   {
     id: 'not-sure',
