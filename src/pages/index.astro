@@ -103,30 +103,30 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
         <p class="eyebrow">Facials, peels &amp; facial massage</p>
         <h2 class="display h-section">Find the treatment that <em>fits your skin</em></h2>
       </div>
+      <a class="link menu-section__all" href="/services/">See the full menu of {services.length} services</a>
     </div>
     <FacialGallery />
-    <div class="more reveal">
-      <div class="more__row">
-        <div class="quiz">
-          <div class="quiz__photo">
-            <Image src={images.facialHands.src} alt="" widths={[480, 720, 1000, 1200, 1600]} sizes="(min-width: 1024px) 660px, 100vw" loading="lazy" />
-          </div>
-          <div class="quiz__body">
-            <p class="eyebrow">Not sure what to book?</p>
-            <h3 class="display quiz__title">Find the right treatment by <em>skin concern</em></h3>
-            <p class="quiz__label">Or start with what bothers you</p>
-            <ul class="quiz__chips">
-              {quizConcerns.map((c) => (
-                <li><a href={`/which-facial/#${c.id}`}>{c.label}</a></li>
-              ))}
-            </ul>
-            <a class="btn quiz__btn" href="/which-facial/">Show me <Arrow /></a>
-          </div>
-        </div>
-      </div>
-      <a class="link more__full" href="/services/">See the full menu of {services.length} services</a>
-    </div>
    </div>
+  </section>
+
+  <!-- Not sure what to book? Its own section, on ivory, between the sand picker and the dark gift band. -->
+  <section id="skin-concern" class="wrap section quiz-section reveal">
+    <div class="quiz">
+      <div class="quiz__photo">
+        <Image src={images.facialHands.src} alt="" widths={[480, 720, 1000, 1200, 1600]} sizes="(min-width: 1024px) 660px, 100vw" loading="lazy" />
+      </div>
+      <div class="quiz__body">
+        <p class="eyebrow">Not sure what to book?</p>
+        <h3 class="display quiz__title">Find the right treatment by <em>skin concern</em></h3>
+        <p class="quiz__label">Or start with what bothers you</p>
+        <ul class="quiz__chips">
+          {quizConcerns.map((c) => (
+            <li><a href={`/which-facial/#${c.id}`}>{c.label}</a></li>
+          ))}
+        </ul>
+        <a class="btn quiz__btn" href="/which-facial/">Show me <Arrow /></a>
+      </div>
+    </div>
   </section>
 
   <!-- Gift cards -->
@@ -641,18 +641,13 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     max-width: 380px;
   }
 
-  /* under the picker: three photo tiles and a "not sure" card */
-  .more {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 28px;
+  /* The full-menu link sits beside the heading on desktop. Phones have their own button under the picker. */
+  .menu-section__all {
+    display: none;
   }
 
-  .more__row {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+  .quiz-section {
+    padding-block: clamp(48px, 7vw, 96px);
   }
 
   /* "Not sure what to book?": a light card across the full width, a photo on one side and the concerns as pills. */
@@ -745,15 +740,28 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     }
   }
 
-  .more__full {
-    display: none;
-    align-self: flex-start;
-  }
-
   @media (min-width: 1024px) {
-    .more {
-      margin-top: 0;
-      gap: 16px;
+    /* The picker fills exactly one screen under the menu bar: heading, pills and panels, nothing to scroll past. */
+    .menu-band {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100svh - var(--hero-top, 85px));
+    }
+
+    .menu-band .menu-section {
+      width: 100%;
+      padding-block: 34px 30px;
+      gap: 22px;
+    }
+
+    .menu-section__head .stack {
+      gap: 10px !important;
+    }
+
+    .menu-section__all {
+      display: inline-flex;
+      white-space: nowrap;
     }
 
     .quiz {
@@ -791,9 +799,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       margin-top: 14px;
     }
 
-    .more__full {
-      display: inline-flex;
-    }
   }
 
   /* visit */
