@@ -100,7 +100,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
         <a class="post-hero__back" href="/blog/"><span aria-hidden="true">←</span> Journal</a>
         <h1 class="display h-page">{post.title}</h1>
         <div class="byline">
-          <Image class="byline__face" src={images.studioCover.src} alt="" widths={[96]} sizes="44px" />
+          <Image class="byline__face" src={images.studioCover.src} alt="" widths={[96, 192, 288]} sizes="44px" />
           <p>
             <a href="/about/">{site.owner}</a>, {site.ownerTitle.toLowerCase()}
             <span>
@@ -122,8 +122,8 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           quality={heroPhoto.quality}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 980px) 520px, 100vw"
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 980px) 780px, 100vw"
           loading="eager"
           fetchpriority="high"
         />
@@ -150,8 +150,8 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
           src={images[svc.image].src}
           alt={images[svc.image].alt}
           quality={images[svc.image].quality}
-          widths={[420, 800]}
-          sizes="(min-width: 740px) 300px, 100vw"
+          widths={[420, 800, 1200, 1600]}
+          sizes="(min-width: 740px) 450px, 100vw"
           style={`object-position: ${svc.focus}`}
         />
       </a>
@@ -179,7 +179,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     </aside>
 
       <div class="author">
-        <Image class="author__face" src={images.studioCover.src} alt="" widths={[160, 320]} sizes="88px" />
+        <Image class="author__face" src={images.studioCover.src} alt="" widths={[160, 320, 640, 960]} sizes="88px" />
         <div>
           <p class="eyebrow">Written by</p>
           <p class="author__name">{site.owner}</p>
@@ -230,8 +230,8 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
                 <Image
                   src={images[p.image ?? 'facialMask'].src}
                   alt=""
-                  widths={[420, 800]}
-                  sizes="(min-width: 900px) 360px, 100vw"
+                  widths={[420, 800, 1200, 1600]}
+                  sizes="(min-width: 900px) 540px, 100vw"
                   loading="lazy"
                 />
               </span>

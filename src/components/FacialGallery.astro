@@ -120,7 +120,7 @@ const groups: Group[] = [
     {
       galleryItems.map((f, i) => (
         <button class:list={['chip', { 'is-extra': i >= SHOWN_ON_PHONES }]} type="button" data-pill={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-          <Image class="chip__img" src={images[f.image].src} alt="" widths={[84, 126]} sizes="42px" loading="lazy" style={`object-position: ${f.focus}`} />
+          <Image class="chip__img" src={images[f.image].src} alt="" widths={[84, 126, 252, 378]} sizes="42px" loading="lazy" style={`object-position: ${f.focus}`} />
           {f.need}
         </button>
       ))
@@ -129,7 +129,7 @@ const groups: Group[] = [
     {
       groups.map((g) => (
         <button class="chip" type="button" data-pill={`group-${g.id}`} aria-pressed="false">
-          <Image class="chip__img" src={images[g.image].src} alt="" widths={[84, 126]} sizes="42px" loading="lazy" />
+          <Image class="chip__img" src={images[g.image].src} alt="" widths={[84, 126, 252, 378]} sizes="42px" loading="lazy" />
           {g.label}
         </button>
       ))
@@ -148,8 +148,8 @@ const groups: Group[] = [
             src={images[f.image].src}
             alt={images[f.image].alt}
             quality={images[f.image].quality}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 1024px) 620px, 100vw"
+            widths={[480, 800, 1200, 1600]}
+            sizes="(min-width: 1024px) 930px, 100vw"
             loading={i === 0 ? 'eager' : 'lazy'}
             style={`object-position: ${f.focus}`}
           />
@@ -191,8 +191,8 @@ const groups: Group[] = [
             src={images[g.image].src}
             alt={images[g.image].alt}
             quality={images[g.image].quality}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 1024px) 620px, 100vw"
+            widths={[480, 800, 1200, 1600]}
+            sizes="(min-width: 1024px) 930px, 100vw"
             loading="lazy"
           />
           <div class="panel__scrim" aria-hidden="true" />

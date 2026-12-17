@@ -50,8 +50,8 @@ const jsonLd = [
                   src={images[first.image].src}
                   alt={images[first.image].alt}
                   quality={images[first.image].quality}
-                  widths={[420, 640, 840]}
-                  sizes="(min-width: 900px) 420px, 100vw"
+                  widths={[420, 640, 840, 1200, 1600]}
+                  sizes="(min-width: 900px) 630px, 100vw"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchpriority={i === 0 ? 'high' : undefined}
                   style={`object-position: ${first.focus}`}

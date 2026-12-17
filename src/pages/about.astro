@@ -50,8 +50,8 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
         <Image
           src={images.studioCover.src}
           alt={images.studioCover.alt}
-          widths={[480, 920]}
-          sizes="(min-width: 980px) 440px, 90vw"
+          widths={[480, 920, 1200, 1600]}
+          sizes="(min-width: 980px) 660px, 90vw"
           loading="eager"
           fetchpriority="high"
           style="object-position: 78% 30%"
@@ -107,8 +107,8 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
               src={images[s.image].src}
               alt=""
               quality={images[s.image].quality}
-              widths={[400, 800]}
-              sizes="(min-width: 980px) 380px, 70vw"
+              widths={[400, 800, 1200, 1600]}
+              sizes="(min-width: 980px) 570px, 70vw"
               loading="lazy"
               style={`object-position: ${s.focus}`}
             />

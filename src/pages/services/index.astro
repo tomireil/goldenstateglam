@@ -47,7 +47,7 @@ const jsonLd = [
     <div class="wrap menu-hero__in">
       <h1 class="display h-page">Facials, peels <em>&amp;&nbsp;facial&nbsp;massage</em></h1>
       <a class="qcard" href="/which-facial/">
-        <Image src={images.glassSkin.src} alt="" widths={[160]} sizes="72px" />
+        <Image src={images.glassSkin.src} alt="" widths={[160, 320, 480]} sizes="110px" />
         <span class="qcard__text">
           <span class="eyebrow">Not sure?</span>
           <strong>Find your facial by skin concern</strong>
@@ -87,8 +87,8 @@ const jsonLd = [
                     src={images[s.image].src}
                     alt={images[s.image].alt}
                     quality={images[s.image].quality}
-                    widths={[420, 800]}
-                    sizes="(min-width: 1100px) 400px, (min-width: 740px) 50vw, 100vw"
+                    widths={[420, 800, 1200, 1600]}
+                    sizes="(min-width: 1100px) 600px, (min-width: 740px) 50vw, 100vw"
                     loading={gi === 0 && si === 0 ? 'eager' : 'lazy'}
                     fetchpriority={gi === 0 && si === 0 ? 'high' : undefined}
                     style={`object-position: ${s.focus}`}
@@ -141,8 +141,8 @@ const jsonLd = [
                   src={images[p.image].src}
                   alt={images[p.image].alt}
                   quality={images[p.image].quality}
-                  widths={[420, 800]}
-                  sizes="(min-width: 1100px) 400px, (min-width: 740px) 50vw, 100vw"
+                  widths={[420, 800, 1200, 1600]}
+                  sizes="(min-width: 1100px) 600px, (min-width: 740px) 50vw, 100vw"
                 />
               </div>
               <div class="svc__body" id={`svc-${p.id}`}>
