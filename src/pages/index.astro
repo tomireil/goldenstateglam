@@ -25,6 +25,19 @@ const quizConcerns = [
   { id: 'stress', label: 'Stress' },
 ].filter((c) => concerns.some((x) => x.id === c.id));
 
+// The review wall: three columns of Google reviews with a score tile and a photo mixed in.
+// Phones show the tiles without `more` and open the rest with the button.
+const byName = (n: string) => reviews.find((r) => r.name === n)!;
+type WallTile = { kind: 'score' } | { kind: 'photo' } | { kind: 'review'; name: string; text: string; more?: boolean };
+const tile = (n: string, more = false): WallTile => ({ kind: 'review', name: n, text: byName(n).text, more });
+const reviewWall: WallTile[][] = [
+  [{ kind: 'score' }, tile('Daniel M'), tile('Anastasia Generalova', true)],
+  [tile('Hannah'), { kind: 'photo' }, tile("Karen O'Connor", true)],
+  [tile('Kristina Bobylieva', true), tile('Robert Viera', true), tile('Arina Paramonova', true)],
+];
+
+const star = 'M8 1.5l2 4.2 4.6.6-3.4 3.2.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.3 6 5.7z';
+
 const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.owner}. Facials, peels and skin treatments from ${priceFrom} to ${priceTo} at one studio. Book online.`;
 
 ---
@@ -151,31 +164,74 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
 
   <!-- Reviews -->
   <section id="reviews" class="bg-sand">
-   <div class="wrap section stack" style="gap: clamp(32px, 4vw, 56px)">
-    <div class="reviews__head reveal">
-      <a class="link" href={site.reviewsUrl} style="text-decoration: none" aria-label="Read the Google reviews"><Stars /></a>
+   <div class="wrap section">
+    <div class="rwall__head reveal">
       <h2 class="display h-section">Kind words from <em>clients</em></h2>
+      <a class="btn btn--outline btn--sm rwall__google" href={site.reviewsUrl}>All {site.reviewCount} on Google</a>
     </div>
-    <div class="reviews reveal" role="region" aria-label="Client reviews" tabindex="0">
+    <div class="rwall reveal" id="review-wall">
       {
-        reviews.map((r, i) => (
-          <figure class:list={['review', { 'review--dark': i % 3 === 1, 'review--more': i >= 6 }]}>
-            <div class="review__mark" aria-hidden="true">
-              “
-            </div>
-            <blockquote>{r.text}</blockquote>
-            <figcaption>{r.name ? `${r.name} · Google review` : 'Google review'}</figcaption>
-          </figure>
+        reviewWall.map((col) => (
+          <div class="rwall__col">
+            {col.map((t) =>
+              t.kind === 'score' ? (
+                <a class="rscore" href={site.reviewsUrl} aria-label={`${site.rating} out of 5 on Google, from ${site.reviewCount} reviews`}>
+                  <span class="rscore__num">{site.rating}</span>
+                  <svg class="rstars" width="110" height="21" viewBox="0 0 84 16" aria-hidden="true">
+                    {[0, 17, 34, 51, 68].map((x) => <path transform={`translate(${x})`} d={star} />)}
+                  </svg>
+                  <span class="rscore__text">Average rating on Google, from {site.reviewCount} reviews</span>
+                </a>
+              ) : t.kind === 'photo' ? (
+                <div class="rphoto">
+                  <Image
+                    src={images.sculptDrain.src}
+                    alt={images.sculptDrain.alt}
+                    widths={[480, 640, 840, 1200]}
+                    sizes="(min-width: 980px) 570px, 100vw"
+                  />
+                </div>
+              ) : (
+                <figure class:list={['rcard', { 'rcard--more': t.more }]}>
+                  <svg class="rstars" width="78" height="15" viewBox="0 0 84 16" role="img" aria-label="5 out of 5 stars">
+                    {[0, 17, 34, 51, 68].map((x) => <path transform={`translate(${x})`} d={star} />)}
+                  </svg>
+                  <blockquote>{t.text}</blockquote>
+                  <figcaption>
+                    <span class="rcard__initial" aria-hidden="true">{t.name[0]}</span>
+                    <span>
+                      <b>{t.name}</b>
+                      <i>Google review</i>
+                    </span>
+                  </figcaption>
+                </figure>
+              ),
+            )}
+          </div>
         ))
       }
     </div>
+    <button class="btn btn--outline btn--block rwall__toggle" type="button" aria-controls="review-wall" aria-expanded="false">Show more reviews</button>
     <p class="reviews__all">
       <a class="link" href="/reviews/">Read more reviews</a>
-      <span aria-hidden="true"> · </span>
-      <a class="link" href={site.reviewsUrl}>All {site.reviewCount} on Google</a>
+      <span class="rwall__google-text">
+        <span aria-hidden="true">&nbsp;·&nbsp;</span>
+        <a class="link" href={site.reviewsUrl}>All {site.reviewCount} on Google</a>
+      </span>
     </p>
    </div>
   </section>
+
+  <script>
+    // Phones: the button opens the rest of the review wall.
+    const wall = document.getElementById('review-wall');
+    const toggle = document.querySelector<HTMLButtonElement>('.rwall__toggle');
+    toggle?.addEventListener('click', () => {
+      wall?.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.hidden = true;
+    });
+  </script>
 
   <!-- Studio -->
   <section id="studio" class="wrap section">
@@ -845,120 +901,214 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     border-radius: 28px;
   }
 
-  /* reviews */
-  .reviews__head {
+  /* reviews: a wall of cards with a score tile and a photo */
+  .rwall__head {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    text-align: center;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: clamp(24px, 4vw, 52px);
   }
 
-  .reviews {
+  .rwall {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .rwall__col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .rstars {
+    fill: var(--gold);
+    flex: none;
+  }
+
+  .rcard {
+    margin: 0;
+    padding: 30px 30px 26px;
+    background: var(--cream);
+    border: 1px solid #e6dccd;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rcard blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .rcard figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .rcard__initial {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--bronze);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 21px;
+  }
+
+  .rcard figcaption b {
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .rcard figcaption i {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .rscore {
+    padding: 34px 30px;
+    background: var(--ink);
+    color: var(--ivory);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-decoration: none;
+    box-shadow: 0 30px 60px -30px rgba(43, 26, 23, 0.7);
+  }
+
+  .rscore:hover {
+    color: var(--ivory);
+  }
+
+  .rscore__num {
+    font-family: var(--serif);
+    font-size: 104px;
+    line-height: 0.85;
+  }
+
+  .rscore .rstars {
+    fill: var(--champagne);
+  }
+
+  .rscore__text {
+    font-size: 16px;
+    color: var(--on-dark);
+  }
+
+  .rphoto {
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .rphoto :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 40%;
+  }
+
+  .rwall__toggle {
+    display: none;
   }
 
   .reviews__all {
     display: flex;
     justify-content: center;
+    margin: clamp(20px, 3vw, 36px) 0 0;
   }
 
-  @media (min-width: 980px) {
-    .reviews {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* desktop has the Google button in the heading row */
+  .rwall__google-text {
+    display: none;
+  }
+
+  /* phones and small tablets: one column, the first few tiles, then a button for the rest */
+  @media (max-width: 899px) {
+    .rwall__head {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    /* desktop shows six; phones swipe through all of them */
-    .reviews .review--more {
+    .rwall__google {
       display: none;
     }
 
-    .review {
-      padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px);
+    .rwall__google-text {
+      display: inline-flex;
+      align-items: center;
     }
 
-    .review blockquote {
-      font-size: clamp(21px, 2vw, 26px);
-    }
-  }
-
-  /* phones and tablets: swipe through the reviews instead of stacking three tall cards */
-  @media (max-width: 979px) {
-    .reviews {
-      display: flex;
+    .rwall {
+      grid-template-columns: 1fr;
       gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(var(--gutter) * -1);
-      padding: 0 var(--gutter) 28px;
-      scroll-padding-left: var(--gutter);
-      scrollbar-width: none;
     }
 
-    .reviews::-webkit-scrollbar {
+    .rwall__col {
+      gap: 14px;
+    }
+
+    .rwall:not(.is-open) .rcard--more,
+    .rwall:not(.is-open) .rwall__col:last-child {
       display: none;
     }
 
-    .review {
-      flex: none;
-      width: min(82vw, 320px);
-      padding: 30px 26px;
-      scroll-snap-align: start;
+    .rcard {
+      padding: 24px;
     }
 
-    .review blockquote {
-      font-size: 23px;
+    .rcard blockquote {
+      font-size: 21px;
     }
-  }
 
-  .review {
-    padding: 40px 36px;
-    background: var(--cream);
-    border: 1px solid #e6dccd;
-    border-radius: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
+    .rscore {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      padding: 24px;
+    }
 
-  .review--dark {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--ivory);
-    box-shadow: 0 30px 60px -30px rgba(43, 26, 23, 0.7);
-  }
+    .rscore__num {
+      font-size: 72px;
+    }
 
-  .review__mark {
-    font-family: var(--serif);
-    font-size: 84px;
-    line-height: 0.6;
-    padding-top: 22px;
-    color: var(--gold);
-  }
+    .rscore__text {
+      width: 100%;
+    }
 
-  .review--dark .review__mark {
-    color: #f1d9b0;
-  }
+    .rphoto {
+      aspect-ratio: 16 / 9;
+    }
 
-  .review blockquote {
-    flex: 1;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 26px;
-    line-height: 1.25;
-  }
+    .rwall__toggle {
+      display: flex;
+      margin-top: 16px;
+    }
 
-  .review figcaption {
-    font-size: 13px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .review--dark figcaption {
-    color: var(--champagne);
+    .rwall__toggle[hidden] {
+      display: none;
+    }
   }
 
   /* faq */
