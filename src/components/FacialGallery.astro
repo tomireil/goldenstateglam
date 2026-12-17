@@ -112,8 +112,11 @@ const groups: Group[] = [
 ---
 
 <div class="gallery" data-gallery>
+  <div class="gallery__bar">
+  <span class="chips__lead gallery__lead" aria-hidden="true">My skin needs</span>
+  <div class="gallery__rail" data-rail>
+  <button class="gallery__nudge gallery__nudge--prev" type="button" data-nudge="-1" aria-label="Earlier choices" tabindex="-1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"></path></svg></button>
   <div class="gallery__pills" role="group" aria-label="What does your skin need?" data-pills>
-    <span class="chips__lead">My skin needs</span>
     {
       galleryItems.map((f, i) => (
         <button class:list={['chip', { 'is-extra': i >= SHOWN_ON_PHONES }]} type="button" data-pill={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -131,6 +134,9 @@ const groups: Group[] = [
         </button>
       ))
     }
+  </div>
+  <button class="gallery__nudge gallery__nudge--next" type="button" data-nudge="1" aria-label="More choices" tabindex="-1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"></path></svg></button>
+  </div>
   </div>
 
   <div class="gallery__list">
@@ -245,8 +251,15 @@ const groups: Group[] = [
     display: none;
   }
 
-  .gallery__pills .chips__lead {
+  .gallery__lead,
+  .gallery__nudge {
     display: none;
+  }
+
+  /* Lets the bar's children sit straight in the gallery's column on phones, as before. */
+  .gallery__bar,
+  .gallery__rail {
+    display: contents;
   }
 
   /* Each pill carries a small photo of its facial and sits on ivory, so it reads as a button. */
@@ -482,45 +495,94 @@ const groups: Group[] = [
       display: none;
     }
 
-    .gallery__pills {
-      flex-wrap: wrap;
-      gap: 10px;
-      overflow: visible;
-      margin: 0;
-      padding: 0;
+    .gallery__bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
     }
 
-    /* The lead takes its own line, which leaves the full width for the seven pills. */
-    .gallery__pills .chips__lead {
+    .gallery__lead {
       display: block;
-      flex-basis: 100%;
-      margin: 0 0 4px;
-    }
-
-    /* A little tighter here so all seven sit on one row. */
-    .gallery__pills {
-      gap: 8px;
-    }
-
-    /* The rest of the menu starts its own row. */
-    .gallery__sep {
-      flex-basis: 100%;
-      width: auto;
-      height: 0;
       margin: 0;
-      background: none;
+    }
+
+    .gallery__rail {
+      display: block;
+      position: relative;
+      min-width: 0;
+    }
+
+    /* One line of plain pills, no photos. When they don't all fit, the line slides sideways. */
+    .gallery__pills {
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 0 -20px;
+      padding: 2px 2px 20px;
+      scroll-margin-top: 0;
+    }
+
+    .gallery__rail.can-next .gallery__pills {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 110px), transparent calc(100% - 34px));
+      mask-image: linear-gradient(to right, #000 calc(100% - 110px), transparent calc(100% - 34px));
+    }
+
+    .gallery__rail.can-prev .gallery__pills {
+      -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 110px), transparent calc(100% - 34px));
+      mask-image: linear-gradient(to left, #000 calc(100% - 110px), transparent calc(100% - 34px));
+    }
+
+    .gallery__rail.can-prev.can-next .gallery__pills {
+      -webkit-mask-image: linear-gradient(to right, transparent 34px, #000 110px, #000 calc(100% - 110px), transparent calc(100% - 34px));
+      mask-image: linear-gradient(to right, transparent 34px, #000 110px, #000 calc(100% - 110px), transparent calc(100% - 34px));
+    }
+
+    .gallery__sep {
+      height: 24px;
+      margin: 0 6px;
     }
 
     .gallery__pills .chip {
-      gap: 8px;
-      min-height: 46px;
-      padding: 4px 16px 4px 4px;
+      gap: 0;
+      min-height: 44px;
+      padding: 0 18px;
       font-size: 15px;
     }
 
     .gallery__pills :global(.chip__img) {
-      width: 38px;
-      height: 38px;
+      display: none;
+    }
+
+    /* Round arrows at the ends of the line, only while there is more to slide to. */
+    .gallery__nudge {
+      position: absolute;
+      top: 2px;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--ivory);
+      color: var(--ink);
+      box-shadow: 0 8px 20px -12px rgba(43, 26, 23, 0.55);
+      cursor: pointer;
+    }
+
+    .gallery__nudge--prev {
+      left: -6px;
+    }
+
+    .gallery__nudge--next {
+      right: -6px;
+    }
+
+    .gallery__rail.can-prev .gallery__nudge--prev,
+    .gallery__rail.can-next .gallery__nudge--next {
+      display: inline-flex;
     }
 
     .gallery__list {
@@ -666,5 +728,33 @@ const groups: Group[] = [
       });
     });
     pills.forEach((b) => b.addEventListener('click', () => open(b.dataset.pill!, 'pill')));
+
+    // Desktop: the pills are one line. When it is wider than the page, arrows slide it and the edges fade.
+    const railBox = gallery.querySelector<HTMLElement>('[data-rail]');
+    if (rail && railBox) {
+      const sync = () => {
+        const max = rail.scrollWidth - rail.clientWidth;
+        railBox.classList.toggle('can-prev', rail.scrollLeft > 4);
+        railBox.classList.toggle('can-next', rail.scrollLeft < max - 4);
+      };
+      rail.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      window.addEventListener('load', sync);
+      sync();
+      railBox.querySelectorAll<HTMLButtonElement>('[data-nudge]').forEach((b) =>
+        b.addEventListener('click', () =>
+          rail.scrollBy({ left: Number(b.dataset.nudge) * rail.clientWidth * 0.6, behavior: reduceMotion.matches ? 'auto' : 'smooth' }),
+        ),
+      );
+      // A pill picked with the keyboard or half hidden at an edge slides fully into view.
+      pills.forEach((b) =>
+        b.addEventListener('click', () => {
+          if (isPhone.matches) return;
+          const left = b.offsetLeft - rail.scrollLeft;
+          if (left < 60) rail.scrollBy({ left: left - 60, behavior: 'smooth' });
+          else if (left + b.offsetWidth > rail.clientWidth - 60) rail.scrollBy({ left: left + b.offsetWidth - rail.clientWidth + 60, behavior: 'smooth' });
+        }),
+      );
+    }
   });
 </script>

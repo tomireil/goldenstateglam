@@ -252,7 +252,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
             //   internal_button_click  every other button, FAQ or menu toggle, and button-style or card link
             // Params: page_path, button_location, button_text (100 chars), link_url. No personal data.
             (function () {
-              var CARD = 'article.svc, .pcard, .jcard, .mcard, .scard, .panel, .panel__card, .more__tile, .more__quiz, .atile, .mtile, .qcard, .gstrip, .hstrip, .bookcard, .sidebook, article.concern, .gidea, .lpick';
+              var CARD = 'article.svc, .pcard, .jcard, .mcard, .scard, .panel, .panel__card, .more__tile, .more__quiz, .quiz__chips a, .atile, .mtile, .qcard, .gstrip, .hstrip, .bookcard, .sidebook, article.concern, .gidea, .lpick';
               var CTA_LINK = '.more__full, .gallery__all, .smore__all';
               var HERO = '.hero, .menu-hero, .shero, .ghero, .which-hero, .lhero, .post-hero, .ahero, .hd-hero, .jhero';
               function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }

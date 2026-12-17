@@ -354,6 +354,26 @@ button {
   background: var(--ivory);
 }
 
+/* Desktop: the header stays at the top of the screen too. A hairline appears once the page has moved under it. */
+@media (min-width: 980px) {
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .site-header.is-small {
+    border-bottom-color: var(--line);
+    box-shadow: 0 14px 30px -26px rgba(43, 26, 23, 0.55);
+  }
+}
+
 /* Phones and tablets: the header stays pinned so Book is always one tap away. */
 @media (max-width: 979px) {
   html {

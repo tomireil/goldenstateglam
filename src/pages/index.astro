@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import GiftStrip from '../components/GiftStrip.astro';
+import GiftFeature from '../components/GiftFeature.astro';
 import Arrow from '../components/Arrow.astro';
 import Stars from '../components/Stars.astro';
 import FacialGallery from '../components/FacialGallery.astro';
@@ -11,6 +11,19 @@ import { cities, reviews, site, visitSteps, visitFrom, years } from '../data/sit
 import { bookingMenuUrl } from '../data/booking';
 import { faqJsonLd, homeFaqs } from '../data/faqs';
 import { priceFrom, priceTo, services } from '../data/facials';
+import { concerns } from '../data/concerns';
+
+// Short names for the concerns on the "Not sure what to book?" card. Each goes to its part of the "which facial" page.
+const quizConcerns = [
+  { id: 'clogged-pores', label: 'Clogged pores' },
+  { id: 'breakouts', label: 'Breakouts' },
+  { id: 'dull-dry', label: 'Dull or dry skin' },
+  { id: 'fine-lines', label: 'Fine lines' },
+  { id: 'puffiness', label: 'Puffiness' },
+  { id: 'uneven-tone', label: 'Uneven tone' },
+  { id: 'texture-scars', label: 'Rough texture' },
+  { id: 'stress', label: 'Stress' },
+].filter((c) => concerns.some((x) => x.id === c.id));
 
 const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.owner}. Facials, peels and skin treatments from ${priceFrom} to ${priceTo} at one studio. Book online.`;
 
@@ -31,8 +44,8 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
         class="hero__main"
         src={images.hero.src}
         alt={images.hero.alt}
-        widths={[420, 640, 840, 1200]}
-        sizes="(min-width: 980px) 420px, (min-width: 700px) 70vw, 100vw"
+        widths={[420, 640, 840, 1200, 1600, 2000, 2600, 3200]}
+        sizes="(min-width: 1024px) 64vw, (min-width: 700px) 70vw, 100vw"
         loading="eager"
         fetchpriority="high"
       />
@@ -52,6 +65,23 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     </div>
   </section>
 
+  <script is:inline>
+    // The header's height. On desktop the top section starts behind the header and is one screen tall.
+    (function () {
+      var hero = document.querySelector('.hero');
+      if (!hero) return;
+      var header = document.querySelector('[data-header]');
+      function set() {
+        document.documentElement.style.setProperty('--hero-top', (header ? header.offsetHeight : 84) + 'px');
+      }
+      set();
+      window.addEventListener('resize', set);
+      window.addEventListener('load', set);
+      // The header can change height after the first paint, for example once its font arrives.
+      if (header && 'ResizeObserver' in window) new ResizeObserver(set).observe(header);
+    })();
+  </script>
+
   <!-- Facial menu -->
   <section id="facials" class="bg-sand menu-band">
    <div class="wrap section menu-section">
@@ -64,19 +94,30 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     <FacialGallery />
     <div class="more reveal">
       <div class="more__row">
-        <a class="more__quiz" href="/which-facial/">
-          <span class="eyebrow">Not sure?</span>
-          <strong>Find your facial by skin concern</strong>
-          <span class="more__go">
-            <span>Show me</span> <Arrow />
-          </span>
-        </a>
+        <div class="quiz">
+          <div class="quiz__photo">
+            <Image src={images.facialHands.src} alt="" widths={[480, 720, 1000]} sizes="(min-width: 1024px) 440px, 100vw" loading="lazy" />
+          </div>
+          <div class="quiz__body">
+            <p class="eyebrow">Not sure what to book?</p>
+            <h3 class="display quiz__title">Find the right treatment by <em>skin concern</em></h3>
+            <p class="quiz__label">Or start with what bothers you</p>
+            <ul class="quiz__chips">
+              {quizConcerns.map((c) => (
+                <li><a href={`/which-facial/#${c.id}`}>{c.label}</a></li>
+              ))}
+            </ul>
+            <a class="btn quiz__btn" href="/which-facial/">Show me <Arrow /></a>
+          </div>
+        </div>
       </div>
       <a class="link more__full" href="/services/">See the full menu of {services.length} services</a>
-      <GiftStrip />
     </div>
    </div>
   </section>
+
+  <!-- Gift cards -->
+  <GiftFeature />
 
   <!-- About -->
   <section id="about">
@@ -307,6 +348,90 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     color: var(--muted);
   }
 
+  /* Desktop: the top section is exactly one screen tall and starts behind the header.
+     The photo has no frame: it runs to the top, right and bottom edges and fades into the page on its left. */
+  @media (min-width: 1024px) {
+    /* The photo runs to the window's edge, scrollbar included. This keeps the page from scrolling sideways. */
+    :global(#content) {
+      overflow-x: clip;
+      margin-top: calc(var(--hero-top, 84px) * -1);
+    }
+
+    /* At the top of the page the header is see-through, so the photo shows behind it. Once the page moves it turns ivory. */
+    :global(body:has(.hero) .site-header) {
+      transition:
+        background-color 0.4s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    :global(body:has(.hero) .site-header:not(.is-small)) {
+      background: transparent;
+    }
+
+    .hero {
+      --hero-pad: clamp(24px, 5vh, 72px);
+      position: relative;
+      flex-wrap: nowrap;
+      min-height: 100svh;
+      padding-block: calc(var(--hero-top, 84px) + var(--hero-pad)) calc(var(--hero-pad) + 40px);
+    }
+
+    .hero__text {
+      flex: 0 1 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__text .h-hero {
+      font-size: clamp(44px, 5vw, 78px);
+    }
+
+    .hero__art {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      bottom: 0;
+      left: calc(36vw - (100vw - 100%) / 2);
+      right: calc((100% - 100vw) / 2);
+      aspect-ratio: auto;
+      max-width: none;
+      margin: 0;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    .hero__art :global(.hero__main) {
+      border-radius: 0;
+      box-shadow: none;
+      object-position: 35% 45%;
+    }
+
+    /* The fade: ivory on the left where the headline sits, and a lighter wash along the top for the menu. */
+    .hero__art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--ivory) 0%, rgb(250 245 239 / 0.75) 14%, rgb(250 245 239 / 0) 40%),
+        linear-gradient(180deg, rgb(250 245 239 / 0.85) 0, rgb(250 245 239 / 0) 130px);
+      pointer-events: none;
+    }
+
+    .hero__host {
+      left: auto;
+      right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+      bottom: 84px;
+    }
+
+    /* The menu section's rounded top laps over the bottom of the photo. */
+    .hero ~ .menu-band {
+      position: relative;
+      z-index: 1;
+      margin-top: -44px;
+    }
+  }
+
   /* Phones: photo first and full width, text over its faded lower edge. */
   @media (max-width: 699px) {
     .hero {
@@ -474,47 +599,94 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     gap: 28px;
   }
 
-  /* phones: a dark card with a round gold arrow */
-  .more__quiz {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 4px 16px;
-    padding: 22px 24px;
-    border-radius: 24px;
-    background: var(--ink);
-    border: 1px solid var(--ink);
-    color: var(--ivory);
-    text-decoration: none;
+  /* "Not sure what to book?": a light card across the full width, a photo on one side and the concerns as pills. */
+  .quiz {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    box-shadow: 0 30px 60px -44px rgba(43, 26, 23, 0.6);
   }
 
-  .more__quiz .eyebrow {
-    grid-column: 1 / -1;
-    color: var(--champagne);
+  .quiz__photo {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
 
-  .more__quiz strong {
+  .quiz__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  .quiz__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 26px 24px 28px;
+  }
+
+  .quiz__title {
+    font-size: clamp(32px, 8.6vw, 40px);
+    line-height: 1.02;
+  }
+
+  .quiz__label {
+    margin-top: 6px;
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.15;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--bronze);
   }
 
-  .more__go {
+  .quiz__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .quiz__chips a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
+    min-height: 44px;
+    padding: 0 16px;
     border-radius: 999px;
-    background: var(--champagne);
+    border: 1px solid var(--line-strong);
+    background: var(--ivory);
     color: var(--ink);
     font-size: 15px;
+    text-decoration: none;
     white-space: nowrap;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
   }
 
-  .more__go > span {
-    display: none;
+  .quiz__chips a:hover,
+  .quiz__chips a:focus-visible {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ivory);
+  }
+
+  .quiz__btn {
+    margin-top: 10px;
+  }
+
+  @media (max-width: 699px) {
+    .quiz__btn {
+      width: 100%;
+    }
   }
 
   .more__full {
@@ -528,44 +700,39 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       gap: 16px;
     }
 
-    .more__row {
+    .quiz {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr);
-      gap: 12px;
+      grid-template-columns: 38% minmax(0, 1fr);
+      border-radius: 32px;
     }
 
-    .more__quiz {
-      grid-template-columns: 1fr;
-      align-content: center;
+    .quiz__photo {
+      aspect-ratio: auto;
+      min-height: 440px;
+      position: relative;
+    }
+
+    .quiz__photo :global(img) {
+      position: absolute;
+      inset: 0;
+    }
+
+    .quiz__body {
+      justify-content: center;
+      gap: 18px;
+      padding: clamp(40px, 4.4vw, 64px) clamp(40px, 5vw, 72px);
+    }
+
+    .quiz__title {
+      font-size: clamp(40px, 4vw, 58px);
+    }
+
+    .quiz__chips {
       gap: 10px;
-      padding: 24px 28px;
-      border-radius: 22px;
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--ivory);
     }
 
-    .more__quiz .eyebrow {
-      color: var(--champagne);
-    }
-
-    .more__quiz strong {
-      font-size: 28px;
-    }
-
-    .more__go {
-      justify-self: start;
-      width: auto;
-      height: auto;
-      min-height: 44px;
-      padding: 0 18px;
-      gap: 8px;
-      background: var(--champagne);
-      color: var(--ink);
-    }
-
-    .more__go > span {
-      display: inline;
+    .quiz__btn {
+      margin-top: 14px;
     }
 
     .more__full {
@@ -975,43 +1142,43 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   @keyframes hero-rise {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(26px);
     }
   }
 
   @keyframes hero-photo {
     from {
       opacity: 0;
-      transform: scale(1.05);
+      transform: scale(1.08);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero__art :global(.hero__main) {
-      animation: hero-photo 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: hero-photo 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero__text > * {
-      animation: hero-rise 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: hero-rise 1.6s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero__text > :nth-child(2) {
-      animation-delay: 0.3s;
+      animation-delay: 0.65s;
     }
 
     .hero__text > :nth-child(3) {
-      animation-delay: 0.45s;
+      animation-delay: 0.95s;
     }
 
     .hero__host {
-      animation: hero-rise 0.9s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: hero-rise 1.6s 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 
   @keyframes reveal-in {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(40px);
     }
   }
 
@@ -1024,7 +1191,7 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       /* Kept as its own rule on purpose. Folded into the shorthand above, browsers drop the whole thing. */
       section .reveal {
         animation-timeline: view();
-        animation-range: entry 0% cover 24%;
+        animation-range: entry 0% cover 38%;
       }
     }
   }
