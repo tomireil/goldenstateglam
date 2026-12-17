@@ -110,21 +110,23 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   </section>
 
   <!-- Not sure what to book? Its own section, on ivory, between the sand picker and the dark gift band. -->
-  <section id="skin-concern" class="wrap section quiz-section reveal">
-    <div class="quiz">
-      <div class="quiz__photo">
-        <Image src={images.facialHands.src} alt="" widths={[480, 720, 1000, 1200, 1600]} sizes="(min-width: 1024px) 660px, 100vw" loading="lazy" />
-      </div>
-      <div class="quiz__body">
-        <p class="eyebrow">Not sure what to book?</p>
-        <h3 class="display quiz__title">Find the right treatment by <em>skin concern</em></h3>
-        <p class="quiz__label">Or start with what bothers you</p>
-        <ul class="quiz__chips">
-          {quizConcerns.map((c) => (
-            <li><a href={`/which-facial/#${c.id}`}>{c.label}</a></li>
-          ))}
-        </ul>
-        <a class="btn quiz__btn" href="/which-facial/">Show me <Arrow /></a>
+  <section id="skin-concern" class="band bg-ivory">
+    <div class="wrap section quiz-section reveal">
+      <div class="quiz">
+        <div class="quiz__photo">
+          <Image src={images.facialHands.src} alt="" widths={[480, 720, 1000, 1200, 1600]} sizes="(min-width: 1024px) 660px, 100vw" loading="lazy" />
+        </div>
+        <div class="quiz__body">
+          <p class="eyebrow">Not sure what to book?</p>
+          <h3 class="display quiz__title">Find the right treatment by <em>skin concern</em></h3>
+          <p class="quiz__label">Or start with what bothers you</p>
+          <ul class="quiz__chips">
+            {quizConcerns.map((c) => (
+              <li><a href={`/which-facial/#${c.id}`}>{c.label}</a></li>
+            ))}
+          </ul>
+          <a class="btn quiz__btn" href="/which-facial/">Show me <Arrow /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -133,7 +135,7 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   <GiftFeature />
 
   <!-- About -->
-  <section id="about">
+  <section id="about" class="band bg-ivory">
     <div class="wrap section split">
       <div class="stack reveal">
         <!-- One heading: "Meet your esthetician Veronika Reil". The label and the name are styled separately. -->
@@ -163,7 +165,7 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   </section>
 
   <!-- Reviews -->
-  <section id="reviews" class="bg-sand">
+  <section id="reviews" class="band bg-sand">
    <div class="wrap section">
     <div class="rwall__head reveal">
       <h2 class="display h-section">Kind words from <em>clients</em></h2>
@@ -234,38 +236,40 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   </script>
 
   <!-- Studio -->
-  <section id="studio" class="wrap section">
-    <div class="studio reveal">
-      <Image
-        class="studio__photo"
-        src={images.stillLife.src}
-        alt={images.stillLife.alt}
-        widths={[640, 1200, 1600]}
-        sizes="(min-width: 980px) 900px, 100vw"
-        style="object-position: 50% 76%"
-      />
-      <div class="studio__body stack">
-        <h2 class="display h-sub">I’d love to welcome you to my <em>Fair Oaks studio</em></h2>
-        <address>
-          <ul class="facts">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-              <span>{site.fullAddress}</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-              <span>{site.hoursShort}</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
-              <span>Free parking on site</span>
-            </li>
-          </ul>
-          <span class="small studio__from">{visitFrom}</span>
-        </address>
-        <div class="actions">
-          <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-          <a class="btn btn--outline" href={site.mapsUrl}>Directions</a>
+  <section id="studio" class="band bg-ivory">
+    <div class="wrap section">
+      <div class="studio reveal">
+        <Image
+          class="studio__photo"
+          src={images.stillLife.src}
+          alt={images.stillLife.alt}
+          widths={[640, 1200, 1600]}
+          sizes="(min-width: 980px) 900px, 100vw"
+          style="object-position: 50% 76%"
+        />
+        <div class="studio__body stack">
+          <h2 class="display h-sub">I’d love to welcome you to my <em>Fair Oaks studio</em></h2>
+          <address>
+            <ul class="facts">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+                <span>{site.fullAddress}</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+                <span>{site.hoursShort}</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+                <span>Free parking on site</span>
+              </li>
+            </ul>
+            <span class="small studio__from">{visitFrom}</span>
+          </address>
+          <div class="actions">
+            <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
+            <a class="btn btn--outline" href={site.mapsUrl}>Directions</a>
+          </div>
         </div>
       </div>
     </div>
@@ -608,7 +612,33 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
      The sections below alternate: Veronika on ivory, reviews on sand, studio on ivory. */
   .menu-band {
     margin-top: clamp(20px, 3vw, 40px);
-    border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+    border-radius: var(--band-round) var(--band-round) 0 0;
+  }
+
+  /* Every section after the picker has the same rounded top and laps over the end of the one before it.
+     The one before grows by the same amount, in its own colour, so nothing is covered. */
+  :global(.band) {
+    --band-round: clamp(28px, 4vw, 56px);
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--band-round) * -1);
+    border-radius: var(--band-round) var(--band-round) 0 0;
+  }
+
+  :global(.bg-ivory) {
+    background: var(--ivory);
+  }
+
+  .menu-band,
+  :global(.band:has(+ .band)) {
+    --band-round: clamp(28px, 4vw, 56px);
+  }
+
+  .menu-band::after,
+  :global(.band:has(+ .band))::after {
+    content: '';
+    display: block;
+    height: var(--band-round);
   }
 
   .menu-band .menu-section {
@@ -746,7 +776,7 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: calc(100svh - var(--hero-top, 85px));
+      min-height: calc(100svh - var(--hero-top, 85px) + var(--band-round));
     }
 
     .menu-band .menu-section {
