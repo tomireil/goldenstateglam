@@ -45,6 +45,8 @@ interface Group {
   cta: string;
   href: string;
   more?: string;
+  // Where the photo's subject sits, so it stays clear of the info card.
+  focus?: string;
 }
 const groups: Group[] = [
   {
@@ -67,7 +69,8 @@ const groups: Group[] = [
     tag: 'Massage',
     side: '',
     desc: say('puffiness'),
-    image: 'sculptDrain',
+    image: 'massageGroup',
+    focus: '40% 36%',
     cta: 'See facial massage',
     href: '/services/#glow',
   },
@@ -104,7 +107,7 @@ const groups: Group[] = [
     tag: 'Water-based',
     side: `In ${withHydro.length} facials`,
     desc: `A gentle, water-based exfoliation that lifts dead skin and debris without scrubbing. I do it with a Zemits machine, and it’s part of ${withHydro.length} of my facials.`,
-    image: 'facialMask',
+    image: 'hydro',
     cta: 'See how it works',
     href: '/hydrodermabrasion/',
   },
@@ -193,6 +196,7 @@ const groups: Group[] = [
             widths={[480, 800, 1200, 1600]}
             sizes="(min-width: 1024px) 930px, 100vw"
             loading="lazy"
+            style={g.focus ? `object-position: ${g.focus}` : undefined}
           />
           <div class="panel__scrim" aria-hidden="true" />
           <div class="panel__card" id={`facial-group-${g.id}`}>

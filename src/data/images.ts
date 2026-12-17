@@ -1,25 +1,27 @@
 import type { ImageMetadata } from 'astro';
 import type { ImageKey } from './facials';
 import facialHands from '../assets/facial-hands.jpg';
-import facialMask from '../assets/facial-mask.jpg';
-import glassSkin from '../assets/glass-skin.jpg';
+import facialMask from '../assets/room-clay-brush.jpg';
+import glassSkin from '../assets/room-dewy-skin.jpg';
 import mensFacial from '../assets/mens-facial.jpg';
 import stillLife from '../assets/still-life.jpg';
-import facialSculpt from '../assets/facial-sculpt.jpg';
+import facialSculpt from '../assets/room-head-massage.jpg';
 import facialMassage from '../assets/facial-massage.jpg';
-import glowHands from '../assets/glow-hands.jpg';
+import glowHands from '../assets/room-lift-hands.jpg';
 import studioCover from '../assets/studio-cover.jpg';
-import firstVisit from '../assets/first-visit.jpg';
-import deepCleanseFoam from '../assets/deep-cleanse-foam.jpg';
-import guaSha from '../assets/gua-sha.jpg';
+import firstVisit from '../assets/room-jar-brush.jpg';
+import deepCleanseFoam from '../assets/room-cleanser-hands.jpg';
+import guaSha from '../assets/room-face-massage.jpg';
 import backTreatment from '../assets/back-treatment.jpg';
-import peelBrush from '../assets/peel-brush.jpg';
+import peelBrush from '../assets/room-mask-rest.jpg';
 import goldMask from '../assets/gold-mask.jpg';
 import serumBottle from '../assets/serum-bottle.jpg';
 import serumDropper from '../assets/serum-dropper.jpg';
 import microneedling from '../assets/microneedling.jpg';
 import maskApply from '../assets/mask-apply.jpg';
 import rolledTowels from '../assets/rolled-towels.jpg';
+import shoulderMassage from '../assets/room-shoulder-massage.jpg';
+import maskClose from '../assets/room-mask-close.jpg';
 import heroClayMask from '../assets/hero-clay-mask.jpg';
 
 // studio-cover.jpg is Veronika's own portrait. Every other photo here is a stock photo, and the alt text says so.
@@ -28,22 +30,20 @@ import heroClayMask from '../assets/hero-clay-mask.jpg';
 // Credits (Unsplash License, free for commercial use, no attribution required):
 //   still-life.jpg        Mediamodifier     https://unsplash.com/photos/reed-diffuser-with-candles-and-towel-W7AyAs7azHc
 //   facial-massage.jpg    Anna Keibalo      photo-1706795033728-9232ef548a16
-//   glow-hands.jpg        Dominique Rivas   photo-1643684391140-c5056cfd3436
-//   first-visit.jpg       kimia kazemi      https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-u93nTfWqR9w
-//   deep-cleanse-foam.jpg kimia kazemi      https://unsplash.com/photos/womans-face-with-cleansing-foam-during-facial-treatment-J6Hg_YH2tFk
-//   peel-brush.jpg        kimia kazemi      https://unsplash.com/photos/facial-treatment-with-brush-applying-white-cream-to-face-Xxs9WvkUPLo
 //   gold-mask.jpg         kimia kazemi      https://unsplash.com/photos/beautician-applying-facial-mask-to-womans-face-2OVrIfOXDDY
 //   mask-apply.jpg        kimia kazemi      https://unsplash.com/photos/a-person-receiving-a-facial-treatment-RbIcMsh0NSk
 //   mens-facial.jpg       Emiliano Vittoriosi https://unsplash.com/photos/sleeping-man-while-having-massage-qTu9DppC3mM
-//   glass-skin.jpg        Fleur Kaan        https://unsplash.com/photos/woman-in-white-tank-top-w4Dj3MshHQ0
 //   facial-hands.jpg      Angélica Echeverry https://unsplash.com/photos/person-with-gold-ring-on-neck-5KY5LP_zc44
-//   gua-sha.jpg           Cherrydeck        https://unsplash.com/photos/a-woman-holding-a-green-object-in-her-hand-4p77t8fzGFo
 //   back-treatment.jpg    Jakub Klucký      https://unsplash.com/photos/massage-therapist-giving-a-back-massage-7yeqemd-p90
 //   serum-bottle.jpg      Avtar Singh       https://unsplash.com/photos/amber-glass-dropper-bottle-with-blank-label-on-concrete-block-MkuwnDkT1s0
 //   serum-dropper.jpg     Mathilde Langevin https://unsplash.com/photos/person-holding-black-glass-bottle-FDRaYqiTY1k
 //   microneedling.jpg     Patient Perfect   https://unsplash.com/photos/woman-receiving-microneedling-facial-treatment-2LxO1Wef8wQ
 //                         (glove colour toned down from bright pink to match the site)
 //   hero-clay-mask.jpg    Midtrack (Pexels License, free for commercial use)  https://www.pexels.com/photo/14996838/  (original 1668px wide, enlarged to 2400px)
+//   room-*.jpg            Arina Krasnikova (Pexels License, free for commercial use): one shoot, so the treatment photos match.
+//                         jar-brush 6663373, clay-brush 6663374, cleanser-hands 6663368, dewy-skin 6663359, lift-hands 6663361,
+//                         head-massage 6663371, mask-rest 6663369, face-massage 6663367, mask-close 6663382, shoulder-massage 6663372
+//                         (https://www.pexels.com/photo/<id>/)
 //   rolled-towels.jpg     iridial           https://unsplash.com/photos/stack-of-white-rolled-towels-0Qv4fUvlSrI
 const reference = 'Reference photo, not the Fair Oaks studio.';
 
@@ -55,11 +55,11 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   },
   facialMask: {
     src: facialMask,
-    alt: `A person reclines with eyes closed while a mask is brushed onto the forehead. ${reference}`,
+    alt: `A clay mask is brushed onto a person’s cheek with a flat wooden brush. ${reference}`,
   },
   glassSkin: {
     src: glassSkin,
-    alt: `A woman with dewy, glowing skin stands in soft sunlight with her eyes closed. ${reference}`,
+    alt: `A person lies with eyes closed and bare, dewy skin while a hand rests on the forehead. ${reference}`,
   },
   mensFacial: {
     src: mensFacial,
@@ -71,14 +71,14 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
     src: stillLife,
     alt: `A rolled white towel, two lit candles and a reed diffuser on a pale surface. ${reference}`,
   },
-  facialSculpt: { src: facialSculpt, alt: `Hands rest along a person’s jaw during a face massage. ${reference}` },
+  facialSculpt: { src: facialSculpt, alt: `A person lies back with eyes closed while hands massage the neck and scalp. ${reference}` },
   facialMassage: {
     src: facialMassage,
     alt: `A person lies under a blanket with eyes closed while hands massage their temples. ${reference}`,
   },
   glowHands: {
     src: glowHands,
-    alt: `Close view of dewy skin along a jaw and neck, with fingertips resting on the face. ${reference}`,
+    alt: `Two hands lift along a person’s brow and jaw during a facial massage. ${reference}`,
   },
   studioCover: {
     src: studioCover,
@@ -86,20 +86,20 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   },
   newClient: {
     src: firstVisit,
-    alt: `An esthetician cups a client’s face in both hands during a facial. ${reference}`,
+    alt: `An esthetician leans over a client and brushes on a mask from a small jar. ${reference}`,
   },
   clearSkin: {
     src: deepCleanseFoam,
-    alt: `Side view of a person’s face covered in cleansing foam during a facial. ${reference}`,
+    alt: `Fingertips work a creamy cleanser into a person’s forehead and cheeks. ${reference}`,
   },
   sculptDrain: {
     src: guaSha,
-    alt: `A woman with her eyes closed holds a gua sha stone to her cheekbone. ${reference}`,
+    alt: `Hands cradle a person’s head and jaw during a facial massage. ${reference}`,
   },
   backReset: { src: backTreatment, alt: `Two hands press into a person’s upper back in warm light. ${reference}` },
   chemicalPeel: {
     src: peelBrush,
-    alt: `A soft brush spreads a treatment across a person’s cheek. ${reference}`,
+    alt: `A person rests with eyes closed under an even pale mask and a soft headband. ${reference}`,
   },
   italianPeel: {
     src: goldMask,
@@ -122,6 +122,14 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
     alt: `Gloved hands smooth a cream mask over a person’s chin and jaw. ${reference}`,
   },
   package6: { src: rolledTowels, alt: `A stack of rolled white towels on a wooden surface. ${reference}` },
+  massageGroup: {
+    src: shoulderMassage,
+    alt: `A person lies with eyes closed while one hand rests on the forehead and another presses the shoulder. ${reference}`,
+  },
+  hydro: {
+    src: maskClose,
+    alt: `Close view of a person resting with eyes closed under a pale clay mask. ${reference}`,
+  },
   hero: {
     src: heroClayMask,
     alt: `An esthetician brushes a green clay mask onto a client’s face with a fan brush. ${reference}`,

@@ -31,6 +31,8 @@ export type ImageKey =
   | 'microneedling'
   | 'package3'
   | 'package6'
+  | 'hydro'
+  | 'massageGroup'
   | 'hero';
 
 export type CategoryId = 'signature' | 'glow' | 'body' | 'peels' | 'premium' | 'advanced';
@@ -112,7 +114,7 @@ export const services: Service[] = [
     time: '80 min',
     deposit: '$50 deposit',
     image: 'newClient',
-    focus: '50% 40%',
+    focus: '50% 62%',
     lead: 'The first-visit facial: a skin consultation and a full custom facial in one 80-minute appointment.',
     intro: [
       'Not sure what your skin needs? That’s what this visit is for. I look closely at your skin, ask about your routine, and build the facial around what I find.',
@@ -159,7 +161,7 @@ export const services: Service[] = [
     time: '90 min',
     deposit: '$50 deposit for new clients',
     image: 'facialMask',
-    focus: '32% 50%',
+    focus: '65% 45%',
     lead: 'A 90-minute deep cleansing facial with extractions, for clogged pores, blackheads and dull skin.',
     intro: [
       'This is my most thorough clean. Exfoliation loosens what’s sitting in your pores, extractions clear it out, and a targeted mask calms everything down.',
@@ -216,7 +218,7 @@ export const services: Service[] = [
     time: '75 min',
     deposit: '$50 deposit for new clients',
     image: 'clearSkin',
-    focus: '45% 45%',
+    focus: '60% 45%',
     lead: 'An acne facial for breakouts, blackheads and congested skin, with gentle extractions and a calming mask.',
     intro: [
       'Built for skin that breaks out. I clear congestion without stripping or over-drying your skin, then soothe it.',
@@ -311,7 +313,7 @@ export const services: Service[] = [
     time: '75 min',
     deposit: '$50 deposit for new clients',
     image: 'glassSkin',
-    focus: '50% 30%',
+    focus: '50% 50%',
     lead: 'A hydrating facial that layers serums for smooth, dewy, glass-like skin.',
     intro: [
       '“Glass skin” is the Korean skincare term for skin so hydrated it looks smooth and reflective. This facial gets you there by layering lightweight hydrating serums, not by using strong exfoliants.',
@@ -359,7 +361,7 @@ export const services: Service[] = [
     time: '75 min',
     deposit: '$50 deposit for new clients',
     image: 'glowHands',
-    focus: '55% 25%',
+    focus: '45% 45%',
     lead: 'A firming facial with peptides, sculpting massage and LED light, for skin that’s lost some bounce.',
     intro: [
       'A facial for fine lines and skin that looks tired. An enzyme exfoliation clears the surface, then a peptide treatment and a firming mask do the skincare work.',
@@ -395,7 +397,7 @@ export const services: Service[] = [
     time: '70 min',
     deposit: '$50 deposit',
     image: 'facialSculpt',
-    focus: '60% 40%',
+    focus: '45% 40%',
     lead: 'A 70-minute hands-on facial massage that eases puffiness and facial tension.',
     intro: [
       'Slow, light massage strokes follow the natural drainage paths of your face and neck. Sculpting techniques then work along the jaw, cheeks and brow, chosen for your face.',
@@ -503,7 +505,7 @@ export const services: Service[] = [
     time: '60 min',
     deposit: '$50 deposit',
     image: 'sculptDrain',
-    focus: '50% 30%',
+    focus: '45% 50%',
     lead: 'A 60-minute gua sha and lymphatic massage facial for puffiness and facial tension.',
     intro: [
       'Gua sha is a smooth stone tool that glides over the skin to ease puffiness and relax tight facial muscles. Here it’s paired with lymphatic-style massage for your face, neck and shoulders.',
@@ -587,7 +589,7 @@ export const services: Service[] = [
     time: '45 min',
     deposit: '$50 deposit for new clients',
     image: 'chemicalPeel',
-    focus: '50% 55%',
+    focus: '40% 45%',
     lead: 'A professional chemical peel that lifts away dull surface skin for a smoother, more even tone.',
     intro: [
       'A peel uses skincare acids to loosen the dull top layer of skin so fresher skin shows through. I look at your skin first, then recommend the peel that suits it.',
@@ -923,8 +925,10 @@ export interface GalleryItem {
 
 // The picker's info card covers the lower part of each photo, so a few facials use a photo with the subject up top.
 const galleryPhoto: Record<string, { image: ImageKey; focus: string }> = {
-  'new-client-signature': { image: 'facialHands', focus: '50% 15%' },
-  'deep-relax-sleep-ritual': { image: 'facialSculpt', focus: '60% 30%' },
+  'new-client-signature': { image: 'newClient', focus: '50% 62%' },
+  'deep-relax-sleep-ritual': { image: 'facialSculpt', focus: '45% 40%' },
+  'korean-glass-skin': { image: 'sculptDrain', focus: '30% 12%' },
+  'lift-firm-facial': { image: 'glowHands', focus: '45% 80%' },
 };
 
 export const galleryItems: GalleryItem[] = services
