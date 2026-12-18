@@ -36,6 +36,10 @@ interface Card {
   details?: boolean;
   image: keyof typeof images;
   focus?: string;
+  /** framing on phones, where the photo is cropped upright */
+  focusPhone?: string;
+  /** mirrored, so the subject sits clear of the info card */
+  flip?: boolean;
   start?: boolean;
 }
 interface Group {
@@ -44,6 +48,26 @@ interface Group {
   note?: string;
   items: Card[];
 }
+// Photos for this page's panels. The info card covers the lower left of an open panel, so each photo is
+// chosen and framed to keep its subject above or beside the card. Anything not listed uses the service's own photo.
+const menuPhoto: Record<string, { image?: keyof typeof images; focus?: string; focusPhone?: string; flip?: boolean }> = {
+  'new-client-signature': { image: 'roomWide', focus: '50% 30%', focusPhone: '44% 50%' },
+  'signature-deep-cleanse': { focusPhone: '82% 45%' },
+  'korean-glass-skin': { image: 'massageGroup', focus: '50% 45%', focusPhone: '50% 40%' },
+  'deep-relax-sleep-ritual': { image: 'roomShoulders', focus: '50% 18%', focusPhone: '50% 20%' },
+  'facial-sculpting-therapy': { focus: '50% 12%', focusPhone: '50% 10%' },
+  'back-reset': { image: 'roomBack', focus: '50% 0%', focusPhone: '40% 0%' },
+  'advanced-italian-skin-renewal': { focus: '50% 72%', focusPhone: '50% 60%' },
+  'exosome-therapy-microneedling': { focus: '50% 72%', focusPhone: '50% 80%', flip: true },
+  'signature-skin-refresh': { image: 'hydro', focus: '50% 40%', focusPhone: '35% 50%', flip: true },
+};
+const photo = (key: string, image: keyof typeof images, focus?: string) => ({
+  image: menuPhoto[key]?.image ?? image,
+  focus: menuPhoto[key]?.focus ?? focus,
+  focusPhone: menuPhoto[key]?.focusPhone ?? menuPhoto[key]?.focus ?? focus,
+  flip: menuPhoto[key]?.flip,
+});
+
 const groups: Group[] = [
   ...categories.map((c) => ({
     id: c.id,
@@ -61,8 +85,7 @@ const groups: Group[] = [
         deposit: s.deposit,
         desc: s.lead,
         details: true,
-        image: s.image,
-        focus: s.focus,
+        ...photo(s.slug, s.image, s.focus),
         start: s.slug === 'new-client-signature',
       })),
   })),
@@ -79,7 +102,7 @@ const groups: Group[] = [
       deposit: packageDeposit,
       desc: p.desc,
       value: p.value,
-      image: p.image,
+      ...photo(p.id, p.image),
     })),
   },
 ].filter((g) => g.items.length > 0);
@@ -193,7 +216,7 @@ const jsonLd = [
                 </header>
                 <div class="xg" data-xg>
                   {g.items.map((c, i) => (
-                    <article class:list={['panel', { 'is-open': i === 0 }]} data-panel id={g.id === 'packages' ? c.key : undefined}>
+                    <article class:list={['panel', { 'is-open': i === 0, 'is-flip': c.flip }]} data-panel id={g.id === 'packages' ? c.key : undefined}>
                       <Image
                         class="panel__img"
                         src={images[c.image].src}
@@ -202,7 +225,7 @@ const jsonLd = [
                         widths={[480, 800, 1200, 1600]}
                         sizes={i === 0 ? PANEL_OPEN : PANEL_CLOSED}
                         loading={ri === 0 && i === 0 ? 'eager' : 'lazy'}
-                        style={c.focus ? `object-position: ${c.focus}` : undefined}
+                        style={`--pos: ${c.focus ?? '50% 50%'}; --pos-m: ${c.focusPhone ?? '50% 50%'}`}
                       />
                       <div class="panel__scrim" aria-hidden="true" />
                       <button class="panel__tab" type="button" data-tab aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${c.key}`}>
@@ -212,7 +235,7 @@ const jsonLd = [
                       </button>
                       <div class="panel__card" id={`svc-${c.key}`}>
                         <div class="panel__meta">
-                          <span>{c.start ? 'Start here' : `${String(i + 1).padStart(2, '0')} · ${g.id === 'packages' ? 'Package' : g.name}`}</span>
+                          {g.id !== 'packages' && <span>{c.start ? 'Start here' : `${String(i + 1).padStart(2, '0')} · ${g.name}`}</span>}
                           <span>{c.time}</span>
                         </div>
                         <div class="panel__head">
@@ -529,6 +552,11 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--pos-m);
+  }
+
+  .panel.is-flip :global(.panel__img) {
+    transform: scaleX(-1);
   }
 
   .panel__scrim {
@@ -627,6 +655,12 @@ const jsonLd = [
     white-space: nowrap;
   }
 
+  .panel__meta span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .panel__head {
     display: flex;
     align-items: baseline;
@@ -705,12 +739,16 @@ const jsonLd = [
     }
 
     .mrow--pair .xg {
-      --panel-h: 440px;
+      --panel-h: 500px;
     }
 
     .panel,
     .panel.is-open {
       height: var(--panel-h);
+    }
+
+    .panel :global(.panel__img) {
+      object-position: var(--pos);
     }
 
     .panel {
@@ -759,6 +797,22 @@ const jsonLd = [
     .mrow--pair .panel__card {
       padding: 22px 24px;
       gap: 9px;
+    }
+
+    /* two-treatment rows are wide and short: a narrower card leaves more of the photo in view */
+    .mrow--short .panel__card {
+      width: min(440px, calc(100cqi - (var(--n) - 1) * (var(--strip) + 10px) - 48px));
+      padding: 24px 26px;
+      gap: 10px;
+    }
+
+    .mrow--short .panel__head h3,
+    .mrow--short .panel__cost {
+      font-size: 28px;
+    }
+
+    .mrow--short .panel__desc {
+      font-size: 15.5px;
     }
 
     .panel__meta {

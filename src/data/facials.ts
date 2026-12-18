@@ -33,6 +33,9 @@ export type ImageKey =
   | 'package6'
   | 'hydro'
   | 'massageGroup'
+  | 'roomWide'
+  | 'roomShoulders'
+  | 'roomBack'
   | 'hero';
 
 export type CategoryId = 'signature' | 'glow' | 'body' | 'peels' | 'premium' | 'advanced';

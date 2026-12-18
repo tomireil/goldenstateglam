@@ -22,6 +22,9 @@ import maskApply from '../assets/mask-apply.jpg';
 import rolledTowels from '../assets/rolled-towels.jpg';
 import shoulderMassage from '../assets/room-shoulder-massage.jpg';
 import maskClose from '../assets/room-mask-close.jpg';
+import roomWide from '../assets/room-table-wide.jpg';
+import roomShoulders from '../assets/room-shoulders-standing.jpg';
+import roomBack from '../assets/room-neck-back.jpg';
 import heroClayMask from '../assets/hero-clay-mask.jpg';
 
 // studio-cover.jpg is Veronika's own portrait. Every other photo here is a stock photo, and the alt text says so.
@@ -42,7 +45,8 @@ import heroClayMask from '../assets/hero-clay-mask.jpg';
 //   hero-clay-mask.jpg    Midtrack (Pexels License, free for commercial use)  https://www.pexels.com/photo/14996838/  (original 1668px wide, enlarged to 2400px)
 //   room-*.jpg            Arina Krasnikova (Pexels License, free for commercial use): one shoot, so the treatment photos match.
 //                         jar-brush 6663373, clay-brush 6663374, cleanser-hands 6663368, dewy-skin 6663359, lift-hands 6663361,
-//                         head-massage 6663371, mask-rest 6663369, face-massage 6663367, mask-close 6663382, shoulder-massage 6663372
+//                         head-massage 6663371, mask-rest 6663369, face-massage 6663367, mask-close 6663382, shoulder-massage 6663372,
+//                         table-wide 6663366, shoulders-standing 6663360, neck-back 6663378
 //                         (https://www.pexels.com/photo/<id>/)
 //   rolled-towels.jpg     iridial           https://unsplash.com/photos/stack-of-white-rolled-towels-0Qv4fUvlSrI
 const reference = 'Reference photo, not the Fair Oaks studio.';
@@ -129,6 +133,18 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   hydro: {
     src: maskClose,
     alt: `Close view of a person resting with eyes closed under a pale clay mask. ${reference}`,
+  },
+  roomWide: {
+    src: roomWide,
+    alt: `An esthetician stands at a treatment table in a warm, softly lit room, working on a client who lies under a blanket. ${reference}`,
+  },
+  roomShoulders: {
+    src: roomShoulders,
+    alt: `An esthetician smiles down at a client on the treatment table while massaging her shoulders. ${reference}`,
+  },
+  roomBack: {
+    src: roomBack,
+    alt: `Two hands work on the upper back and neck of a person lying face down with eyes closed. ${reference}`,
   },
   hero: {
     src: heroClayMask,
