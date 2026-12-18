@@ -868,8 +868,7 @@ const jsonLd = [
     );
   });
 
-  // Expanding panels: one treatment open per category, the first one unless another is picked.
-  // Hover opens on wide screens, a tap opens anywhere.
+  // Expanding panels: one treatment open per category. Hover opens on wide screens, a tap opens anywhere.
   // Without this script the first of each category stays open and every link still works.
   document.querySelectorAll<HTMLElement>('[data-xg]').forEach((row) => {
     const panels = Array.from(row.querySelectorAll<HTMLElement>('[data-panel]'));
@@ -891,10 +890,6 @@ const jsonLd = [
       if (isPhone.matches)
         window.setTimeout(() => target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' }), 600);
     };
-    // Wide screens: once the pointer leaves the row, the first treatment opens again.
-    row.addEventListener('mouseleave', () => {
-      if (canHover.matches && panels[0]) open(panels[0]);
-    });
     panels.forEach((p) => {
       p.querySelector('[data-tab]')?.addEventListener('click', () => open(p));
       p.addEventListener('mouseenter', () => {
