@@ -84,12 +84,12 @@ const groups: Group[] = [
   },
 ].filter((g) => g.items.length > 0);
 
-// Rows of the page. A category with three or more treatments gets a row of its own;
-// smaller ones sit two to a row on wide screens. Packages keep a row, with the add-ons under it.
+// Rows of the page. Every category with two or more treatments gets a full row of its own.
+// Categories with a single treatment sit two to a row on wide screens.
 const rows: Group[][] = [];
 let waiting: Group | undefined;
 for (const g of groups) {
-  if (g.items.length >= 3 || g.id === 'packages') {
+  if (g.items.length > 1) {
     if (waiting) rows.push([waiting]);
     waiting = undefined;
     rows.push([g]);
@@ -169,7 +169,7 @@ const jsonLd = [
   <section class="wrap menu" id="menu" data-menu>
     {
       rows.map((row, ri) => (
-        <div class:list={['mrow', { 'mrow--pair': row[0].items.length < 3 && row[0].id !== 'packages' }]} data-row>
+        <div class:list={['mrow', { 'mrow--pair': row[0].items.length === 1, 'mrow--short': row[0].items.length === 2 }]} data-row>
           {row.map((g) => {
             const title = split(g.name);
             const n = g.items.length;
@@ -786,7 +786,7 @@ const jsonLd = [
       font-size: 15.5px;
     }
 
-    #packages .xg {
+    .mrow--short .xg {
       --panel-h: 440px;
     }
 
