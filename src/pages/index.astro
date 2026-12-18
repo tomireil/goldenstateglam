@@ -236,7 +236,7 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   </script>
 
   <!-- Studio -->
-  <section id="studio" class="band bg-ivory">
+  <section id="studio" class="band bg-ivory" data-pin>
     <div class="wrap section">
       <div class="studio reveal">
         <Image
@@ -278,16 +278,19 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     // This script sits at the end of the page so it doesn't come between two sections (their styles rely on being neighbours).
     // Desktop: where each section marked data-pin rests while the next one slides over it.
     // Under the header if it fits on the screen, otherwise with its end at the bottom of the screen so nothing is hidden.
-    (function () {
+    function pinSections() {
       var pins = [].slice.call(document.querySelectorAll('#content > [data-pin]'));
       if (!pins.length || !('ResizeObserver' in window)) return;
       var header = document.querySelector('[data-header]');
+      var footer = document.querySelector('.site-footer');
+      if (footer) document.documentElement.classList.add('pin-foot');
       function set() {
         var bar = header ? header.offsetHeight : 0;
+        if (footer) document.documentElement.style.setProperty('--foot-h', footer.offsetHeight + 'px');
         pins.forEach(function (el) {
           var next = el.nextElementSibling;
           // The strip the next section's rounded top laps over doesn't count towards the height.
-          var lap = next ? parseFloat(getComputedStyle(next).marginTop) * -1 || 0 : 0;
+          var lap = next && next.tagName === 'SECTION' ? parseFloat(getComputedStyle(next).marginTop) * -1 || 0 : 0;
           el.style.setProperty('--pin-top', Math.min(bar, window.innerHeight - (el.offsetHeight - lap)) + 'px');
         });
       }
@@ -297,7 +300,11 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       var ro = new ResizeObserver(set);
       pins.forEach(function (el) { ro.observe(el); });
       if (header) ro.observe(header);
-    })();
+      if (footer) ro.observe(footer);
+    }
+    // The footer comes later in the page than this script, so wait until the whole page has been read.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pinSections);
+    else pinSections();
   </script>
 </Base>
 
@@ -509,15 +516,9 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       bottom: 84px;
     }
 
-    /* Desktop only: the top section stays put while the treatment section slides up over it.
-       It is exactly one screen tall here, so nothing in it is hidden. Everything after scrolls as usual. */
+    /* Desktop only: a few sections stay put while the next one slides up over them. The rest scroll as usual. */
     @media (prefers-reduced-motion: no-preference) {
-      .hero {
-        position: sticky;
-        top: 0;
-      }
-
-      /* The same for the sections marked data-pin: each stays put while the next one slides over it.
+      /* The sections marked data-pin: each stays put while the next one slides over it.
          Where it rests depends on its height, so a short script at the end of the page sets --pin-top. */
       [data-pin] {
         position: sticky;
@@ -531,6 +532,22 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
 
       #about {
         box-shadow: 0 calc(var(--band-round) * -1) 0 var(--ink);
+      }
+
+      /* The studio is the last section, so the footer is what slides over it. The page keeps the footer's height free
+         under the studio, and the footer starts that much higher, on top. Both are switched on by the script. */
+      /* A spacer, not padding: a pinned section can only stay within the page's content area. */
+      :global(html.pin-foot #content)::after {
+        content: '';
+        display: block;
+        height: var(--foot-h, 0px);
+      }
+
+      :global(html.pin-foot .site-footer) {
+        position: relative;
+        z-index: 2;
+        margin-top: calc(var(--foot-h, 0px) * -1);
+        border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
       }
     }
 
