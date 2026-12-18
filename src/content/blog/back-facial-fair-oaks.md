@@ -1,5 +1,6 @@
 ---
 title: "Planning a Back Facial in Fair Oaks: When to Book Before an Event"
+seoTitle: "Planning a Back Facial in Fair Oaks: When to Book"
 description: "Planning a back facial in Fair Oaks? When to book the Back Reset before a wedding or vacation, what to plan for on the day, and cost and cancellation."
 pubDate: 2026-11-28
 updatedDate: 2026-12-11

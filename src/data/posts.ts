@@ -33,6 +33,8 @@ const raw = import.meta.glob("../content/blog/*.md", {
 export interface Post {
   slug: string;
   title: string;
+  /** A shorter title for search results and browser tabs, when the headline is too long for them. */
+  seoTitle?: string;
   description: string;
   pubDate: Date;
   updatedDate: Date;
@@ -76,6 +78,7 @@ export const posts: Post[] = Object.entries(modules)
   .map(([file, mod]) => ({
     slug: slugOf(file),
     title: mod.frontmatter.title,
+    seoTitle: mod.frontmatter.seoTitle,
     description: mod.frontmatter.description,
     pubDate: new Date(mod.frontmatter.pubDate),
     updatedDate: new Date(

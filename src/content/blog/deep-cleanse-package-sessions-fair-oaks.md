@@ -1,5 +1,6 @@
 ---
 title: "Deep Cleanse Packages in Fair Oaks: How Long Do 3 or 6 Sessions Take?"
+seoTitle: "Deep Cleanse Packages in Fair Oaks: 3 or 6 Sessions"
 description: "How long 3 or 6 Signature Deep Cleanse sessions take at Golden State Glam in Fair Oaks at a four to six week pace, plus the deposit and what to check first."
 pubDate: 2026-12-10
 service: signature-deep-cleanse

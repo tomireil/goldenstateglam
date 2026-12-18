@@ -87,7 +87,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
 <Base
   path={path}
   postExtra={postExtra}
-  title={known?.seoTitle ?? post.title}
+  title={known?.seoTitle ?? post.seoTitle ?? post.title}
   description={post.description}
   jsonLd={jsonLd}
   ogImage={ogImage}
