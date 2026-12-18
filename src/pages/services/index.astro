@@ -1,8 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-// A closed panel is a narrow strip on wide screens, so it asks for a small photo. Opening it asks for the full one.
-const PANEL_OPEN = '(min-width: 1024px) 930px, 100vw';
-const PANEL_CLOSED = '(min-width: 1024px) 480px, 100vw';
 import Base from '../../layouts/Base.astro';
 import GiftStrip from '../../components/GiftStrip.astro';
 import HydroStrip from '../../components/HydroStrip.astro';
@@ -36,10 +33,6 @@ interface Card {
   details?: boolean;
   image: keyof typeof images;
   focus?: string;
-  /** framing on phones, where the photo is cropped upright */
-  focusPhone?: string;
-  /** mirrored, so the subject sits clear of the info card */
-  flip?: boolean;
   start?: boolean;
 }
 interface Group {
@@ -48,25 +41,14 @@ interface Group {
   note?: string;
   items: Card[];
 }
-// Photos for this page's panels. The info card covers the lower left of an open panel, so each photo is
-// chosen and framed to keep its subject above or beside the card. Anything not listed uses the service's own photo.
-const menuPhoto: Record<string, { image?: keyof typeof images; focus?: string; focusPhone?: string; flip?: boolean }> = {
-  'new-client-signature': { image: 'roomWide', focus: '50% 30%', focusPhone: '44% 50%' },
-  'signature-deep-cleanse': { focusPhone: '82% 45%' },
-  'korean-glass-skin': { image: 'massageGroup', focus: '50% 45%', focusPhone: '50% 40%' },
-  'deep-relax-sleep-ritual': { image: 'roomShoulders', focus: '50% 18%', focusPhone: '50% 20%' },
-  'facial-sculpting-therapy': { focus: '50% 12%', focusPhone: '50% 10%' },
-  'back-reset': { image: 'roomBack', focus: '50% 0%', focusPhone: '40% 0%' },
-  'advanced-italian-skin-renewal': { focus: '50% 72%', focusPhone: '50% 60%' },
-  'exosome-therapy-microneedling': { focus: '50% 72%', focusPhone: '50% 80%', flip: true },
-  'signature-skin-refresh': { image: 'hydro', focus: '50% 40%', focusPhone: '35% 50%', flip: true },
+// Photos for this page's cards, where the service's own photo crops badly in the card's wide photo area.
+const menuPhoto: Record<string, { image: keyof typeof images; focus: string }> = {
+  'korean-glass-skin': { image: 'massageGroup', focus: '50% 38%' },
+  'deep-relax-sleep-ritual': { image: 'roomShoulders', focus: '50% 22%' },
+  'back-reset': { image: 'roomBack', focus: '45% 25%' },
+  'advanced-italian-skin-renewal': { image: 'italianPeel', focus: '50% 68%' },
+  'signature-skin-refresh': { image: 'hydro', focus: '40% 45%' },
 };
-const photo = (key: string, image: keyof typeof images, focus?: string) => ({
-  image: menuPhoto[key]?.image ?? image,
-  focus: menuPhoto[key]?.focus ?? focus,
-  focusPhone: menuPhoto[key]?.focusPhone ?? menuPhoto[key]?.focus ?? focus,
-  flip: menuPhoto[key]?.flip,
-});
 
 const groups: Group[] = [
   ...categories.map((c) => ({
@@ -85,7 +67,8 @@ const groups: Group[] = [
         deposit: s.deposit,
         desc: s.lead,
         details: true,
-        ...photo(s.slug, s.image, s.focus),
+        image: menuPhoto[s.slug]?.image ?? s.image,
+        focus: menuPhoto[s.slug]?.focus ?? s.focus,
         start: s.slug === 'new-client-signature',
       })),
   })),
@@ -102,28 +85,30 @@ const groups: Group[] = [
       deposit: packageDeposit,
       desc: p.desc,
       value: p.value,
-      ...photo(p.id, p.image),
+      image: menuPhoto[p.id]?.image ?? p.image,
+      focus: menuPhoto[p.id]?.focus,
     })),
   },
 ].filter((g) => g.items.length > 0);
 
-// Rows of the page. Every category with two or more treatments gets a full row of its own.
-// Categories with a single treatment sit two to a row on wide screens.
+// Rows of the page. A category with three or more treatments gets a row of its own; smaller ones
+// share a row, up to four cards across, so every card on the page keeps the same size.
 const rows: Group[][] = [];
-let waiting: Group | undefined;
+let open: Group[] = [];
+const count = (r: Group[]) => r.reduce((t, g) => t + g.items.length, 0);
 for (const g of groups) {
-  if (g.items.length > 1) {
-    if (waiting) rows.push([waiting]);
-    waiting = undefined;
+  if (g.items.length >= 3) {
+    if (open.length) rows.push(open);
+    open = [];
     rows.push([g]);
-  } else if (waiting) {
-    rows.push([waiting, g]);
-    waiting = undefined;
+  } else if (count(open) + g.items.length <= 4) {
+    open.push(g);
   } else {
-    waiting = g;
+    rows.push(open);
+    open = [g];
   }
 }
-if (waiting) rows.push([waiting]);
+if (open.length) rows.push(open);
 
 // The last word of a heading is set in italics, like the page title.
 const split = (name: string) => {
@@ -192,10 +177,12 @@ const jsonLd = [
   <section class="wrap menu" id="menu" data-menu>
     {
       rows.map((row, ri) => (
-        <div class:list={['mrow', { 'mrow--pair': row[0].items.length === 1, 'mrow--short': row[0].items.length === 2 }]} data-row>
+        <div class:list={['mrow', { 'mrow--pair': row[0].items.length < 3 }]}>
           {row.map((g) => {
             const title = split(g.name);
             const n = g.items.length;
+            // Rows of up to four cards fit the page width on a desktop; longer rows scroll sideways.
+            const fit = n <= 4;
             return (
               <section class="group" id={g.id} data-group={g.id} style={`--n: ${n}`}>
                 <header class="group__hd">
@@ -213,74 +200,88 @@ const jsonLd = [
                     </h2>
                     {g.note && <p class="group__note muted">{g.note}</p>}
                   </div>
-                </header>
-                <div class="xg" data-xg>
-                  {g.items.map((c, i) => (
-                    <article class:list={['panel', { 'is-open': i === 0, 'is-flip': c.flip }]} data-panel id={g.id === 'packages' ? c.key : undefined}>
-                      <Image
-                        class="panel__img"
-                        src={images[c.image].src}
-                        alt={images[c.image].alt}
-                        quality={images[c.image].quality}
-                        widths={[480, 800, 1200, 1600]}
-                        sizes={i === 0 ? PANEL_OPEN : PANEL_CLOSED}
-                        loading={ri === 0 && i === 0 ? 'eager' : 'lazy'}
-                        style={`--pos: ${c.focus ?? '50% 50%'}; --pos-m: ${c.focusPhone ?? '50% 50%'}`}
-                      />
-                      <div class="panel__scrim" aria-hidden="true" />
-                      <button class="panel__tab" type="button" data-tab aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${c.key}`}>
-                        <span class="panel__num">{String(i + 1).padStart(2, '0')}</span>
-                        <span class="panel__name">{c.name}</span>
-                        <span class="panel__price">{c.price}</span>
+                  {n > 1 && (
+                    <div class="group__nav">
+                      <span class="group__count" aria-hidden="true">
+                        <span data-rail-now>1</span> / {n}
+                      </span>
+                      <button class="group__arrow" type="button" data-rail-prev aria-label={`Earlier in ${g.name}`} hidden>
+                        <Arrow />
                       </button>
-                      <div class="panel__card" id={`svc-${c.key}`}>
-                        <div class="panel__meta">
-                          {g.id !== 'packages' && <span>{c.start ? 'Start here' : `${String(i + 1).padStart(2, '0')} · ${g.name}`}</span>}
-                          <span>{c.time}</span>
-                        </div>
-                        <div class="panel__head">
-                          <h3>{c.name}</h3>
-                          <span class="panel__cost">{c.price}</span>
-                        </div>
-                        <p class="panel__desc">{c.desc}</p>
-                        {c.value && <p class="panel__value">{c.value}</p>}
-                        {c.deposit && <p class="panel__dep">{c.deposit}</p>}
-                        <div class="actions">
-                          <a class="btn btn--sm" href={c.book}>
+                      <button class="group__arrow" type="button" data-rail-next aria-label={`More in ${g.name}`} hidden>
+                        <Arrow />
+                      </button>
+                    </div>
+                  )}
+                </header>
+                <div class:list={['rail', { 'rail--fit': fit, 'rail--one': n === 1 }]} data-rail tabindex={fit ? undefined : 0}>
+                  {g.items.map((c) => (
+                    <article class="tc" id={g.id === 'packages' ? c.key : undefined}>
+                      <div class="tc__ph">
+                        <Image
+                          src={images[c.image].src}
+                          alt={images[c.image].alt}
+                          quality={images[c.image].quality}
+                          widths={[420, 640, 960, 1280]}
+                          sizes="(min-width: 740px) 330px, 304px"
+                          loading={ri === 0 ? 'eager' : 'lazy'}
+                          style={c.focus ? `object-position: ${c.focus}` : undefined}
+                        />
+                        <span class="tc__time">{c.time}</span>
+                        {c.start && <span class="tc__start">Start here</span>}
+                      </div>
+                      <div class="tc__in">
+                        <h3>
+                          <a class="tc__link" href={c.href}>
+                            {c.name}
+                          </a>
+                        </h3>
+                        <p class="tc__desc">{c.desc}</p>
+                        {c.value && <p class="tc__value">{c.value}</p>}
+                        {c.details && (
+                          <p class="tc__more" aria-hidden="true">
+                            <span>Details</span> <Arrow />
+                          </p>
+                        )}
+                        <div class="tc__ft">
+                          <p class="tc__price">
+                            {c.price}
+                            {c.deposit && <small>{c.deposit}</small>}
+                          </p>
+                          <a class="tc__book" href={c.book}>
                             Book<span class="sr-only">: {c.name}</span> <Arrow />
                           </a>
-                          {c.details && (
-                            <a class="link" href={c.href}>
-                              See the details<span class="sr-only"> of the {c.name}</span>
-                            </a>
-                          )}
                         </div>
                       </div>
                     </article>
                   ))}
                 </div>
+                {n > 1 && (
+                  <div class="group__prog" aria-hidden="true">
+                    <span data-rail-bar style={`width: ${100 / n}%`} />
+                  </div>
+                )}
                 {g.id === 'signature' && <HydroStrip />}
               </section>
             );
           })}
-          {row[0].id === 'packages' && (
-            <div class="addons" data-with="packages">
-              <h3>Package add-ons</h3>
-              <dl>
-                {packageAddOns.map((a) => (
-                  <div>
-                    <dt>{a.name}</dt>
-                    <dd>{a.desc}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p class="small muted">{packageAddOnNote}</p>
-              <p class="small muted">{packageTerms}</p>
-            </div>
-          )}
         </div>
       ))
     }
+
+    <div class="addons" data-with="packages">
+      <h3>Package add-ons</h3>
+      <dl>
+        {packageAddOns.map((a) => (
+          <div>
+            <dt>{a.name}</dt>
+            <dd>{a.desc}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="small muted">{packageAddOnNote}</p>
+      <p class="small muted">{packageTerms}</p>
+    </div>
 
     <GiftStrip />
 
@@ -525,187 +526,285 @@ const jsonLd = [
     font-size: 14.5px;
   }
 
-  /* ---- Expanding photo panels, the same ones as the homepage picker ---- */
-  .xg {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .panel {
-    position: relative;
-    height: 76px;
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--sand-deep);
-    transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    scroll-margin: 150px 0 24px;
-  }
-
-  .panel.is-open {
-    height: min(540px, max(440px, calc(100svh - 220px)));
-  }
-
-  .panel :global(.panel__img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: var(--pos-m);
-  }
-
-  .panel.is-flip :global(.panel__img) {
-    transform: scaleX(-1);
-  }
-
-  .panel__scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(43, 26, 23, 0.58);
-    transition: opacity 0.4s ease;
-  }
-
-  .panel.is-open .panel__scrim {
-    opacity: 0;
-  }
-
-  .panel__tab {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 76px;
-    padding: 0 20px;
-    border: 0;
-    background: transparent;
-    color: var(--ivory);
+  .group__nav {
+    flex: none;
     display: flex;
     align-items: center;
-    gap: 14px;
-    text-align: left;
-    cursor: pointer;
-    transition: opacity 0.3s ease;
-  }
-
-  .panel.is-open .panel__tab {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .panel__num {
-    flex: none;
-    font-family: var(--serif);
-    font-size: 20px;
-    color: var(--champagne);
-  }
-
-  .panel__name {
-    flex: 1;
-    min-width: 0;
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.05;
-  }
-
-  .panel__price {
-    flex: none;
-    font-size: 14px;
-    letter-spacing: 0.04em;
-  }
-
-  .panel__card {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
-    padding: 22px;
-    background: var(--cream);
-    border-radius: 18px;
-    box-shadow: 0 24px 50px -24px rgba(43, 26, 23, 0.6);
-    display: flex;
-    flex-direction: column;
     gap: 10px;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0s linear 0.3s;
+    padding-bottom: 6px;
   }
 
-  .panel.is-open .panel__card {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 0.35s ease 0.3s,
-      visibility 0s linear 0s;
-  }
-
-  .panel__meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .panel__meta span {
+  .group__count {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bronze);
     white-space: nowrap;
   }
 
-  .panel__meta span:first-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .group__arrow {
+    display: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      opacity 0.2s ease;
   }
 
-  .panel__head {
+  .group__arrow:hover {
+    background: var(--sand);
+  }
+
+  .group__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .group__arrow[data-rail-prev] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  /* the row itself: swipe sideways, each card snaps into place */
+  .rail {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    /* room for the cards' shadow and hover lift, which a scrolling row would otherwise clip */
+    margin-block: -8px -34px;
+    padding-block: 8px 34px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
 
-  .panel__head h3 {
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 4px;
+  }
+
+  /* A card: photo on top, details on cream below. */
+  .tc {
+    position: relative;
+    flex: 0 0 min(304px, 80vw);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 26px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -30px rgba(43, 26, 23, 0.45);
+    color: var(--ink);
+    scroll-snap-align: start;
+    scroll-margin-top: 150px;
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .tc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 50px -30px rgba(43, 26, 23, 0.55);
+  }
+
+  .tc__ph {
+    position: relative;
+    flex: none;
+    height: 230px;
+    margin: 8px 8px 0;
+    border-radius: 19px;
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+
+  .tc__ph > :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .tc:hover .tc__ph > :global(img) {
+    transform: scale(1.04);
+  }
+
+  .tc__time,
+  .tc__start {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .tc__time {
+    left: 12px;
+    background: rgba(255, 252, 248, 0.92);
+  }
+
+  .tc__start {
+    right: 12px;
+    background: var(--champagne);
+  }
+
+  .tc__in {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 22px 20px;
+  }
+
+  .tc h3 {
     font-family: var(--serif);
     font-weight: 500;
     font-size: 27px;
-    line-height: 1.04;
+    line-height: 1.08;
+    color: var(--ink);
   }
 
-  .panel__cost {
-    flex: none;
+  .tc__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* the whole card opens the treatment's page; Book sits above it */
+  .tc__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .tc__desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* shows that the card opens the treatment's own page; the card's link does the work */
+  .tc__more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--serif);
-    font-size: 27px;
+    font-style: italic;
+    font-size: 18px;
     line-height: 1;
     color: var(--bronze);
   }
 
-  .panel__desc {
-    font-size: 15px;
-    color: var(--text);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    overflow: hidden;
+  .tc__more span {
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
   }
 
-  .panel__value,
-  .panel__dep {
+  .tc__more :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .tc:hover .tc__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .tc__value {
     font-size: 13.5px;
+    font-weight: 500;
+    color: var(--bronze);
+  }
+
+  .tc__ft {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tc__more,
+  .tc__value {
+    margin-bottom: 8px;
+  }
+
+  .tc__price {
+    display: grid;
+    gap: 5px;
+    font-family: var(--serif);
+    font-size: 29px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .tc__price small {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.25;
     color: var(--muted);
   }
 
-  .panel__value {
-    color: var(--bronze);
+  .tc__book {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-size: 14.5px;
     font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease;
   }
 
-  .panel__card .actions {
-    margin-top: 4px;
+  .tc__book:hover {
+    background: var(--bronze);
+  }
+
+  /* where you are in the row, on phones */
+  .group__prog {
+    position: relative;
+    height: 2px;
+    margin-top: 18px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .group__prog span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 2px;
+    background: var(--bronze);
+    transition: transform 0.25s ease;
   }
 
   .group :global(.hstrip) {
@@ -716,144 +815,77 @@ const jsonLd = [
     .group__title sup {
       display: inline;
     }
+
+    .group__count,
+    .group__prog {
+      display: none;
+    }
+
+    .group__arrow:not([hidden]) {
+      display: grid;
+    }
+
+    .rail {
+      gap: 18px;
+    }
+
+    .tc {
+      flex-basis: 320px;
+    }
+
+    .tc__ph {
+      height: 250px;
+    }
+
+    .rail--one .tc {
+      flex: 0 0 330px;
+    }
   }
 
-  /* wide screens: the panels stand side by side, and small categories sit two to a row */
-  @media (min-width: 1024px) {
+  /* wide screens: short rows fit the page, and small categories sit two to a row */
+  @media (min-width: 1100px) {
+    .menu {
+      container-type: inline-size;
+      --card: calc((100cqi - 54px) / 4);
+    }
+
+    /* small categories share a row; each takes the room of its own cards */
     .mrow--pair {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
-      align-items: start;
+      display: flex;
+      gap: 18px;
+    }
+
+    .mrow--pair .group {
+      flex: 0 0 calc(var(--card) * var(--n) + 18px * (var(--n) - 1));
     }
 
     .mrow--pair .group__title {
-      font-size: 42px;
+      font-size: 40px;
     }
 
-    .xg {
-      --strip: clamp(64px, 6.5vw, 96px);
-      --panel-h: clamp(440px, calc(100svh - 300px), 560px);
-      container-type: inline-size;
-      flex-direction: row;
-      gap: 10px;
+    /* cards in a shared row end level, whichever category they are in */
+    .mrow--pair .rail {
+      flex: 1;
     }
 
-    .mrow--pair .xg {
-      --panel-h: 500px;
+    .rail--fit {
+      margin: 0;
+      padding: 0;
+      overflow: visible;
     }
 
-    .panel,
-    .panel.is-open {
-      height: var(--panel-h);
-    }
-
-    .panel :global(.panel__img) {
-      object-position: var(--pos);
-    }
-
-    .panel {
-      flex: 0 0 var(--strip);
+    /* every card on the page is the same size: four across */
+    .tc,
+    .rail--one .tc {
+      flex: 0 0 var(--card);
       min-width: 0;
-      border-radius: 24px;
-      transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .panel.is-open {
-      flex: 1 1 0%;
-    }
-
-    .panel__tab {
-      inset: 0;
-      height: auto;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 0;
-    }
-
-    .panel__num {
-      font-size: 22px;
-    }
-
-    .panel__name {
-      flex: none;
-      writing-mode: vertical-rl;
-      text-orientation: sideways;
-      transform: rotate(180deg);
-      font-size: 24px;
-      white-space: nowrap;
-    }
-
-    .panel__card {
-      left: 24px;
-      right: auto;
-      bottom: 24px;
-      /* fixed to the open panel's final width, so the text doesn't reflow while the panel slides open */
-      width: min(500px, calc(100cqi - (var(--n) - 1) * (var(--strip) + 10px) - 48px));
-      padding: 26px 28px;
-      gap: 12px;
-      border-radius: 20px;
-    }
-
-    .mrow--pair .panel__card {
-      padding: 22px 24px;
-      gap: 9px;
-    }
-
-    /* two-treatment rows are wide and short: a narrower card leaves more of the photo in view */
-    .mrow--short .panel__card {
-      width: min(440px, calc(100cqi - (var(--n) - 1) * (var(--strip) + 10px) - 48px));
-      padding: 24px 26px;
-      gap: 10px;
-    }
-
-    .mrow--short .panel__head h3,
-    .mrow--short .panel__cost {
-      font-size: 28px;
-    }
-
-    .mrow--short .panel__desc {
-      font-size: 15.5px;
-    }
-
-    .panel__meta {
-      font-size: 13px;
-      letter-spacing: 0.2em;
-    }
-
-    .panel__head h3,
-    .panel__cost {
-      font-size: 32px;
-    }
-
-    .mrow--pair .panel__head h3,
-    .mrow--pair .panel__cost {
-      font-size: 28px;
-    }
-
-    .panel__desc {
-      font-size: 16.5px;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-    }
-
-    .mrow--pair .panel__desc {
-      font-size: 15.5px;
-    }
-
-    .mrow--short .xg {
-      --panel-h: 440px;
-    }
-
-    /* the package names are long, so they are set smaller to fit the closed strip */
-    #packages .panel__name {
-      font-size: 19px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel,
-    .panel__scrim,
-    .panel__card {
+    .tc,
+    .tc__ph > :global(img),
+    .group__prog span {
       transition: none;
     }
   }
@@ -912,6 +944,9 @@ const jsonLd = [
           .querySelectorAll<HTMLElement>('[data-with]')
           .forEach((x) => (x.hidden = goal !== 'all' && x.dataset.with !== goal));
         chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+        // Rows start from their first card again, and the arrows are worked out for the new layout.
+        document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => (rail.scrollLeft = 0));
+        window.dispatchEvent(new Event('resize'));
         // If the bar has followed the page down, bring the top of the list back under it.
         if (menu) {
           const bottom = bar.getBoundingClientRect().bottom;
@@ -922,33 +957,43 @@ const jsonLd = [
     );
   });
 
-  // Expanding panels: one treatment open per category. Hover opens on wide screens, a tap opens anywhere.
-  // Without this script the first of each category stays open and every link still works.
-  document.querySelectorAll<HTMLElement>('[data-xg]').forEach((row) => {
-    const panels = Array.from(row.querySelectorAll<HTMLElement>('[data-panel]'));
-    const canHover = window.matchMedia('(hover: hover) and (min-width: 1024px)');
-    const isPhone = window.matchMedia('(max-width: 1023px)');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const open = (target: HTMLElement) => {
-      if (target.classList.contains('is-open')) return;
-      panels.forEach((p) => {
-        const on = p === target;
-        p.classList.toggle('is-open', on);
-        p.querySelector('[data-tab]')?.setAttribute('aria-expanded', String(on));
-        if (on) {
-          const img = p.querySelector<HTMLImageElement>('.panel__img');
-          if (img && img.sizes !== '(min-width: 1024px) 930px, 100vw') img.sizes = '(min-width: 1024px) 930px, 100vw';
-        }
-      });
-      // Phones: the opened band may shift as the one above it closes, so keep it in view.
-      if (isPhone.matches)
-        window.setTimeout(() => target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' }), 600);
+  // Rows of cards: the arrows on wide screens, and the "2 / 6" counter and line on phones.
+  document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+    const rail = group.querySelector<HTMLElement>('[data-rail]');
+    if (!rail) return;
+    const cards = Array.from(rail.children) as HTMLElement[];
+    const prev = group.querySelector<HTMLButtonElement>('[data-rail-prev]');
+    const next = group.querySelector<HTMLButtonElement>('[data-rail-next]');
+    const now = group.querySelector<HTMLElement>('[data-rail-now]');
+    const bar = group.querySelector<HTMLElement>('[data-rail-bar]');
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth);
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const scrolls = max > 4;
+      if (prev) {
+        prev.hidden = !scrolls;
+        prev.disabled = rail.scrollLeft <= 4;
+      }
+      if (next) {
+        next.hidden = !scrolls;
+        next.disabled = rail.scrollLeft >= max - 4;
+      }
+      const at = rail.scrollLeft >= max - 4 && scrolls ? cards.length - 1 : Math.min(cards.length - 1, Math.round(rail.scrollLeft / step()));
+      if (now) now.textContent = String(at + 1);
+      if (bar) bar.style.transform = `translateX(${at * 100}%)`;
     };
-    panels.forEach((p) => {
-      p.querySelector('[data-tab]')?.addEventListener('click', () => open(p));
-      p.addEventListener('mouseenter', () => {
-        if (canHover.matches) open(p);
-      });
-    });
+    let frame = 0;
+    rail.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', update);
+    prev?.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+    update();
   });
 </script>
