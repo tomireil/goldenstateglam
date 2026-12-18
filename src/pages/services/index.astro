@@ -81,24 +81,24 @@ const groups: Group[] = [
   },
 ].filter((g) => g.items.length > 0);
 
-// Rows of the page. A category with three or more treatments gets a row of its own;
-// smaller ones share a row two at a time, so no card is left alone beside empty space.
+// Rows of the page. A category with three or more treatments gets a row of its own; smaller ones
+// share a row, up to four cards across, so every card on the page keeps the same size.
 const rows: Group[][] = [];
-let waiting: Group | undefined;
+let open: Group[] = [];
+const count = (r: Group[]) => r.reduce((t, g) => t + g.items.length, 0);
 for (const g of groups) {
-  if (g.items.length >= 3 || g.id === 'packages') {
-    if (waiting) rows.push([waiting]);
-    waiting = undefined;
+  if (g.items.length >= 3) {
+    if (open.length) rows.push(open);
+    open = [];
     rows.push([g]);
-  } else if (waiting && waiting.items.length === g.items.length) {
-    rows.push([waiting, g]);
-    waiting = undefined;
+  } else if (count(open) + g.items.length <= 4) {
+    open.push(g);
   } else {
-    if (waiting) rows.push([waiting]);
-    waiting = g;
+    rows.push(open);
+    open = [g];
   }
 }
-if (waiting) rows.push([waiting]);
+if (open.length) rows.push(open);
 
 // The last word of a heading is set in italics, like the page title.
 const split = (name: string) => {
@@ -167,15 +167,14 @@ const jsonLd = [
   <section class="wrap menu" id="menu" data-menu>
     {
       rows.map((row, ri) => (
-        <div class:list={['mrow', { 'mrow--pair': row.length > 1 }]}>
+        <div class:list={['mrow', { 'mrow--pair': row[0].items.length < 3 }]}>
           {row.map((g) => {
             const title = split(g.name);
             const n = g.items.length;
             // Rows of up to four cards fit the page width on a desktop; longer rows scroll sideways.
             const fit = n <= 4;
-            const wide = n <= 2;
             return (
-              <section class="group" id={g.id} data-group={g.id}>
+              <section class="group" id={g.id} data-group={g.id} style={`--n: ${n}`}>
                 <header class="group__hd">
                   <div>
                     <h2 class="group__title">
@@ -213,7 +212,7 @@ const jsonLd = [
                         alt={images[c.image].alt}
                         quality={images[c.image].quality}
                         widths={[420, 640, 960, 1280]}
-                        sizes={wide ? '(min-width: 1100px) 620px, (min-width: 740px) 330px, 304px' : '(min-width: 740px) 330px, 304px'}
+                        sizes="(min-width: 740px) 330px, 304px"
                         loading={ri === 0 ? 'eager' : 'lazy'}
                         style={c.focus ? `object-position: ${c.focus}` : undefined}
                       />
@@ -251,27 +250,26 @@ const jsonLd = [
                   </div>
                 )}
                 {g.id === 'signature' && <HydroStrip />}
-                {g.id === 'packages' && (
-                  <div class="addons">
-                    <h3>Package add-ons</h3>
-                    <dl>
-                      {packageAddOns.map((a) => (
-                        <div>
-                          <dt>{a.name}</dt>
-                          <dd>{a.desc}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p class="small muted">{packageAddOnNote}</p>
-                    <p class="small muted">{packageTerms}</p>
-                  </div>
-                )}
               </section>
             );
           })}
         </div>
       ))
     }
+
+    <div class="addons" data-with="packages">
+      <h3>Package add-ons</h3>
+      <dl>
+        {packageAddOns.map((a) => (
+          <div>
+            <dt>{a.name}</dt>
+            <dd>{a.desc}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="small muted">{packageAddOnNote}</p>
+      <p class="small muted">{packageTerms}</p>
+    </div>
 
     <GiftStrip />
 
@@ -596,7 +594,6 @@ const jsonLd = [
 
   .rail--one .tc {
     flex: 1 1 auto;
-    height: 400px;
   }
 
   .tc > :global(img) {
@@ -810,23 +807,29 @@ const jsonLd = [
     }
 
     .rail--one .tc {
-      height: 400px;
+      flex: 0 0 330px;
     }
   }
 
   /* wide screens: short rows fit the page, and small categories sit two to a row */
   @media (min-width: 1100px) {
-    .mrow--pair {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
+    .menu {
+      container-type: inline-size;
+      --card: calc((100cqi - 54px) / 4);
     }
 
-    .mrow--pair:has(.group.is-dim) {
-      grid-template-columns: minmax(0, 1fr);
+    /* small categories share a row; each takes the room of its own cards */
+    .mrow--pair {
+      display: flex;
+      gap: 18px;
+    }
+
+    .mrow--pair .group {
+      flex: 0 0 calc(var(--card) * var(--n) + 18px * (var(--n) - 1));
     }
 
     .mrow--pair .group__title {
-      font-size: 42px;
+      font-size: 40px;
     }
 
     .rail--fit {
@@ -840,9 +843,8 @@ const jsonLd = [
       min-width: 0;
     }
 
-    .mrow--pair .tc,
-    #packages .tc {
-      height: 400px;
+    .mrow--pair .tc {
+      flex: 0 0 var(--card);
     }
   }
 
@@ -853,8 +855,12 @@ const jsonLd = [
     }
   }
 
+  .addons[hidden] {
+    display: none;
+  }
+
   .addons {
-    margin-top: 22px;
+    margin-top: calc(clamp(44px, 6vw, 76px) * -1 + 22px);
     padding: 28px;
     background: var(--sand);
     border-radius: 28px;
@@ -899,6 +905,9 @@ const jsonLd = [
         const goal = chip.dataset.goal;
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
         groups.forEach((g) => g.classList.toggle('is-dim', goal !== 'all' && g.dataset.group !== goal));
+        document
+          .querySelectorAll<HTMLElement>('[data-with]')
+          .forEach((x) => (x.hidden = goal !== 'all' && x.dataset.with !== goal));
         chip.scrollIntoView({ block: 'nearest', inline: 'center' });
         // Rows start from their first card again, and the arrows are worked out for the new layout.
         document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => (rail.scrollLeft = 0));
