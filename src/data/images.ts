@@ -63,8 +63,8 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   },
   mensFacial: {
     src: mensFacial,
-    // A beard is fine detail, which makes this the heaviest photo on the site. 70 looks the same and is about 40% smaller.
-    quality: 70,
+    // A beard is fine detail, which makes this the heaviest photo on the site. 60 looks the same and is about half the size.
+    quality: 60,
     alt: `A bearded man lies back with his eyes closed while hands massage his forehead. ${reference}`,
   },
   stillLife: {

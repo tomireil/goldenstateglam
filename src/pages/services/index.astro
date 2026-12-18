@@ -76,8 +76,9 @@ const jsonLd = [
           {g.note && <p class="group__note muted">{g.note}</p>}
           <div class="cards">
             {g.items.map((s, si) => (
-              <article class="svc" data-svc>
-                <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${s.slug}`}>
+              // The first band is open in the HTML itself, so the list doesn't jump when the script starts.
+              <article class:list={['svc', { 'is-open': gi === 0 && si === 0 }]} data-svc>
+                <button class="svc__tab" type="button" data-svc-tab aria-expanded={gi === 0 && si === 0 ? 'true' : 'false'} aria-controls={`svc-${s.slug}`}>
                   <span class="svc__tab-name">{s.name}</span>
                   <span class="svc__tab-price">{s.price}</span>
                   <span class="svc__tab-time">{s.time}</span>

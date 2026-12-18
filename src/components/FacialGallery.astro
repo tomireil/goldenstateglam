@@ -6,6 +6,9 @@
 // Phone and tablet: stacked photo bands; tap opens one in place. Picking from a pill opens it right under the pills.
 // Phones and tablets show the first five, then a button to the full menu. The rest stay in the HTML.
 const SHOWN_ON_PHONES = 5;
+// A closed panel on desktop is a narrow strip, so it asks for a small photo. Opening it asks for the full one.
+const PANEL_OPEN = '(min-width: 1024px) 930px, 100vw';
+const PANEL_CLOSED = '(min-width: 1024px) 480px, 100vw';
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { galleryItems, services } from '../data/facials';
@@ -114,7 +117,7 @@ const groups: Group[] = [
 ];
 ---
 
-<div class="gallery" data-gallery>
+<div class="gallery" data-gallery data-open-sizes={PANEL_OPEN}>
   <div class="gallery__bar">
   <div class="gallery__rail" data-rail>
   <button class="gallery__nudge gallery__nudge--prev" type="button" data-nudge="-1" aria-label="Earlier choices" tabindex="-1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"></path></svg></button>
@@ -151,7 +154,7 @@ const groups: Group[] = [
             alt={images[f.image].alt}
             quality={images[f.image].quality}
             widths={[480, 800, 1200, 1600]}
-            sizes="(min-width: 1024px) 930px, 100vw"
+            sizes={i === 0 ? PANEL_OPEN : PANEL_CLOSED}
             loading={i === 0 ? 'eager' : 'lazy'}
             style={`object-position: ${f.focus}`}
           />
@@ -194,7 +197,7 @@ const groups: Group[] = [
             alt={images[g.image].alt}
             quality={images[g.image].quality}
             widths={[480, 800, 1200, 1600]}
-            sizes="(min-width: 1024px) 930px, 100vw"
+            sizes={PANEL_CLOSED}
             loading="lazy"
             style={g.focus ? `object-position: ${g.focus}` : undefined}
           />
@@ -699,6 +702,12 @@ const groups: Group[] = [
       panels.forEach((p) => {
         const on = p === target;
         p.classList.toggle('is-open', on);
+        // An opened panel swaps its small strip photo for the full one. It keeps it after closing.
+        if (on) {
+          const img = p.querySelector<HTMLImageElement>('.panel__img');
+          const full = gallery.dataset.openSizes;
+          if (img && full && img.sizes !== full) img.sizes = full;
+        }
         p.querySelector('[data-tab]')?.setAttribute('aria-expanded', String(on));
         // Phones only: a facial chosen from a pill opens directly under the pills.
         if (from === 'pill') p.classList.toggle('is-top', on);
