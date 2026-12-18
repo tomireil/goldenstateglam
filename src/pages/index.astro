@@ -104,7 +104,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
         <p class="eyebrow">Facials, peels &amp; facial massage</p>
         <h2 class="display h-section">Find the treatment that <em>fits your skin</em></h2>
       </div>
-      <a class="btn menu-section__all" href="/services/">See the full menu of {services.length} services <Arrow /></a>
     </div>
     <FacialGallery />
    </div>
@@ -672,11 +671,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
     max-width: 380px;
   }
 
-  /* The full-menu link sits beside the heading on desktop. Phones have their own button under the picker. */
-  .menu-section__all {
-    display: none;
-  }
-
   .quiz-section {
     padding-block: clamp(48px, 7vw, 96px);
   }
@@ -788,11 +782,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
 
     .menu-section__head .stack {
       gap: 10px !important;
-    }
-
-    .menu-section__all {
-      display: inline-flex;
-      white-space: nowrap;
     }
 
     .quiz {
