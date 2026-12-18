@@ -18,12 +18,95 @@ import { images } from '../../data/images';
 import { site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
 
-const groups = categories.map((c) => ({ ...c, items: services.filter((s) => s.category === c.id) }));
+// One card for everything on the menu: facials and packages share the same photo card.
+interface Card {
+  key: string;
+  name: string;
+  href: string;
+  book: string;
+  price: string;
+  time: string;
+  deposit?: string;
+  desc: string;
+  value?: string;
+  image: keyof typeof images;
+  focus?: string;
+  start?: boolean;
+}
+interface Group {
+  id: string;
+  name: string;
+  note?: string;
+  items: Card[];
+}
+const groups: Group[] = [
+  ...categories.map((c) => ({
+    id: c.id,
+    name: c.name,
+    note: c.note,
+    items: services
+      .filter((s) => s.category === c.id)
+      .map((s) => ({
+        key: s.slug,
+        name: s.name,
+        href: `/services/${s.slug}/`,
+        book: bookUrl(s.slug),
+        price: s.price,
+        time: s.time,
+        deposit: s.deposit,
+        desc: s.lead,
+        image: s.image,
+        focus: s.focus,
+        start: s.slug === 'new-client-signature',
+      })),
+  })),
+  {
+    id: 'packages',
+    name: 'Packages',
+    items: packages.map((p) => ({
+      key: p.id,
+      name: p.name,
+      href: bookUrl(p.id),
+      book: bookUrl(p.id),
+      price: p.price,
+      time: p.sessions,
+      deposit: packageDeposit,
+      desc: p.desc,
+      value: p.value,
+      image: p.image,
+    })),
+  },
+].filter((g) => g.items.length > 0);
+
+// Rows of the page. A category with three or more treatments gets a row of its own;
+// smaller ones share a row two at a time, so no card is left alone beside empty space.
+const rows: Group[][] = [];
+let waiting: Group | undefined;
+for (const g of groups) {
+  if (g.items.length >= 3 || g.id === 'packages') {
+    if (waiting) rows.push([waiting]);
+    waiting = undefined;
+    rows.push([g]);
+  } else if (waiting && waiting.items.length === g.items.length) {
+    rows.push([waiting, g]);
+    waiting = undefined;
+  } else {
+    if (waiting) rows.push([waiting]);
+    waiting = g;
+  }
+}
+if (waiting) rows.push([waiting]);
+
+// The last word of a heading is set in italics, like the page title.
+const split = (name: string) => {
+  const words = name.split(' ');
+  return words.length > 1 ? { lead: words.slice(0, -1).join(' '), last: words[words.length - 1] } : { lead: '', last: name };
+};
 const filters = [
-  { id: 'all', label: 'All' },
-  ...categories.map((c) => ({ id: c.id, label: c.filter })),
-  { id: 'packages', label: 'Packages' },
-];
+  { id: 'all', label: 'All', count: 0 },
+  ...categories.map((c) => ({ id: c.id, label: c.filter, count: services.filter((s) => s.category === c.id).length })),
+  { id: 'packages', label: 'Packages', count: packages.length },
+].filter((f) => f.id === 'all' || f.count > 0);
 
 // The menu as a list, so search engines and AI tools can read every service and its page.
 const jsonLd = [
@@ -43,148 +126,144 @@ const jsonLd = [
 ---
 
 <Base path="/services/" jsonLd={jsonLd}>
-  <section class="menu-hero bg-sand">
-    <div class="wrap menu-hero__in">
-      <h1 class="display h-page">Facials, peels <em>&amp;&nbsp;facial&nbsp;massage</em></h1>
-      <a class="qcard" href="/which-facial/">
-        <Image src={images.glassSkin.src} alt="" widths={[160, 320, 480]} sizes="110px" />
-        <span class="qcard__text">
-          <span class="eyebrow">Not sure?</span>
-          <strong>Find your facial by skin concern</strong>
-        </span>
-        <span class="qcard__go"><Arrow /></span>
-      </a>
-      <div class="chips chips--row" role="group" aria-label="Filter the menu" data-filter>
-        {
-          filters.map((f, i) => (
-            <button class="chip" type="button" data-goal={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              {f.label}
-            </button>
-          ))
-        }
+  <section class="shero">
+    <Image
+      class="shero__photo"
+      src={images.facialMask.src}
+      alt=""
+      widths={[640, 960, 1440, 1920, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="wrap shero__in">
+      <div>
+        <p class="eyebrow shero__eyebrow">The treatment menu · Fair Oaks</p>
+        <h1 class="display shero__title">Facials, peels <br /><em>&amp;&nbsp;facial massage</em></h1>
       </div>
+      <a class="shero__link" href="/which-facial/">
+        <span>Find your facial by skin concern</span>
+        <Arrow />
+      </a>
     </div>
   </section>
 
-  <section class="wrap page-top stack" id="menu" data-menu style="gap: clamp(36px, 5vw, 56px)">
+  <div class="sbar-wrap">
+    <div class="sbar" role="group" aria-label="Filter the menu" data-filter>
+      {
+        filters.map((f, i) => (
+          <button class="sbar__b" type="button" data-goal={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label}
+            {f.count > 0 && <sup aria-hidden="true">{f.count}</sup>}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="wrap menu" id="menu" data-menu>
     {
-      groups.map((g, gi) => (
-        <section class="group" id={g.id} data-group={g.id}>
-          <h2 class="group__title">
-            {g.name} <span>{g.items.length}</span>
-          </h2>
-          {g.note && <p class="group__note muted">{g.note}</p>}
-          <div class="cards">
-            {g.items.map((s, si) => (
-              // The first band is open in the HTML itself, so the list doesn't jump when the script starts.
-              <article class:list={['svc', { 'is-open': gi === 0 && si === 0 }]} data-svc>
-                <button class="svc__tab" type="button" data-svc-tab aria-expanded={gi === 0 && si === 0 ? 'true' : 'false'} aria-controls={`svc-${s.slug}`}>
-                  <span class="svc__tab-name">{s.name}</span>
-                  <span class="svc__tab-price">{s.price}</span>
-                  <span class="svc__tab-time">{s.time}</span>
-                </button>
-                <a class="svc__photo" href={`/services/${s.slug}/`} tabindex="-1">
-                  <Image
-                    src={images[s.image].src}
-                    alt={images[s.image].alt}
-                    quality={images[s.image].quality}
-                    widths={[420, 800, 1200, 1600]}
-                    sizes="(min-width: 1100px) 600px, (min-width: 740px) 50vw, 100vw"
-                    loading={gi === 0 && si === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={gi === 0 && si === 0 ? 'high' : undefined}
-                    style={`object-position: ${s.focus}`}
-                  />
-                </a>
-                <div class="svc__body" id={`svc-${s.slug}`}>
-                  <div class="svc__head">
-                    <h3>
-                      <a href={`/services/${s.slug}/`}>{s.name}</a>
-                    </h3>
-                    <span class="svc__price">{s.price}</span>
+      rows.map((row, ri) => (
+        <div class:list={['mrow', { 'mrow--pair': row.length > 1 }]}>
+          {row.map((g) => {
+            const title = split(g.name);
+            const n = g.items.length;
+            // Rows of up to four cards fit the page width on a desktop; longer rows scroll sideways.
+            const fit = n <= 4;
+            const wide = n <= 2;
+            return (
+              <section class="group" id={g.id} data-group={g.id}>
+                <header class="group__hd">
+                  <div>
+                    <h2 class="group__title">
+                      {title.lead ? (
+                        <Fragment>
+                          {title.lead}{' '}
+                          <em>{title.last}</em>
+                        </Fragment>
+                      ) : (
+                        title.last
+                      )}
+                      <sup aria-hidden="true">{n}</sup>
+                    </h2>
+                    {g.note && <p class="group__note muted">{g.note}</p>}
                   </div>
-                  <p class="svc__time">
-                    {s.time}
-                    {s.deposit && <span class="svc__dep"> · {s.deposit}</span>}
-                  </p>
-                  <p class="svc__desc">{s.lead}</p>
-                  <div class="actions">
-                    <a class="btn btn--sm" href={bookUrl(s.slug)}>
-                      Book <Arrow />
-                    </a>
-                    <a class="link" href={`/services/${s.slug}/`}>
-                      Details<span class="sr-only">: {s.name}</span>
-                    </a>
-                  </div>
+                  {n > 1 && (
+                    <div class="group__nav">
+                      <span class="group__count" aria-hidden="true">
+                        <span data-rail-now>1</span> / {n}
+                      </span>
+                      <button class="group__arrow" type="button" data-rail-prev aria-label={`Earlier in ${g.name}`} hidden>
+                        <Arrow />
+                      </button>
+                      <button class="group__arrow" type="button" data-rail-next aria-label={`More in ${g.name}`} hidden>
+                        <Arrow />
+                      </button>
+                    </div>
+                  )}
+                </header>
+                <div class:list={['rail', { 'rail--fit': fit, 'rail--one': n === 1 }]} data-rail tabindex={fit ? undefined : 0}>
+                  {g.items.map((c) => (
+                    <article class="tc" id={g.id === 'packages' ? c.key : undefined}>
+                      <Image
+                        src={images[c.image].src}
+                        alt={images[c.image].alt}
+                        quality={images[c.image].quality}
+                        widths={[420, 640, 960, 1280]}
+                        sizes={wide ? '(min-width: 1100px) 620px, (min-width: 740px) 330px, 304px' : '(min-width: 740px) 330px, 304px'}
+                        loading={ri === 0 ? 'eager' : 'lazy'}
+                        style={c.focus ? `object-position: ${c.focus}` : undefined}
+                      />
+                      <span class="tc__time">{c.time}</span>
+                      {c.start && <span class="tc__start">Start here</span>}
+                      <div class="tc__in">
+                        <h3>
+                          <a class="tc__link" href={c.href}>
+                            {c.name}
+                          </a>
+                        </h3>
+                        <p class="tc__desc">{c.desc}</p>
+                        {c.value && <p class="tc__value">{c.value}</p>}
+                        <div class="tc__ft">
+                          <p class="tc__price">
+                            {c.price}
+                            {c.deposit && <small>{c.deposit}</small>}
+                          </p>
+                          <a class="tc__book" href={c.book}>
+                            Book<span class="sr-only">: {c.name}</span> <Arrow />
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
-          {gi === 0 && <HydroStrip />}
-        </section>
+                {n > 1 && (
+                  <div class="group__prog" aria-hidden="true">
+                    <span data-rail-bar style={`width: ${100 / n}%`} />
+                  </div>
+                )}
+                {g.id === 'signature' && <HydroStrip />}
+                {g.id === 'packages' && (
+                  <div class="addons">
+                    <h3>Package add-ons</h3>
+                    <dl>
+                      {packageAddOns.map((a) => (
+                        <div>
+                          <dt>{a.name}</dt>
+                          <dd>{a.desc}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p class="small muted">{packageAddOnNote}</p>
+                    <p class="small muted">{packageTerms}</p>
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
       ))
     }
-
-    <section class="group" id="packages" data-group="packages">
-      <h2 class="group__title">
-        Packages <span>{packages.length}</span>
-      </h2>
-      <div class="cards">
-        {
-          packages.map((p) => (
-            <article class="svc" id={p.id} data-svc>
-              <button class="svc__tab" type="button" data-svc-tab aria-expanded="false" aria-controls={`svc-${p.id}`}>
-                <span class="svc__tab-name">{p.name}</span>
-                <span class="svc__tab-price">{p.price}</span>
-                <span class="svc__tab-time">{p.sessions}</span>
-              </button>
-              <div class="svc__photo">
-                <Image
-                  src={images[p.image].src}
-                  alt={images[p.image].alt}
-                  quality={images[p.image].quality}
-                  widths={[420, 800, 1200, 1600]}
-                  sizes="(min-width: 1100px) 600px, (min-width: 740px) 50vw, 100vw"
-                />
-              </div>
-              <div class="svc__body" id={`svc-${p.id}`}>
-                <div class="svc__head">
-                  <h3>
-                    <a href={bookUrl(p.id)}>{p.name}</a>
-                  </h3>
-                  <span class="svc__price">{p.price}</span>
-                </div>
-                <p class="svc__time">
-                  {p.sessions}
-                  <span class="svc__dep"> · {packageDeposit}</span>
-                </p>
-                <p class="svc__desc">{p.desc}</p>
-                <p class="small muted svc__value">{p.value}</p>
-                <div class="actions">
-                  <a class="btn btn--sm" href={bookUrl(p.id)}>
-                    Book <Arrow />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-        <div class="addons">
-          <h3>Package add-ons</h3>
-          <dl>
-            {
-              packageAddOns.map((a) => (
-                <div>
-                  <dt>{a.name}</dt>
-                  <dd>{a.desc}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="small muted">{packageAddOnNote}</p>
-          <p class="small muted">{packageTerms}</p>
-        </div>
-      </div>
-    </section>
 
     <GiftStrip />
 
@@ -197,538 +276,550 @@ const jsonLd = [
 </Base>
 
 <style>
-  .menu-hero {
+  /* ---- Headline area: a photo with the title low on the left ---- */
+  .shero {
+    position: relative;
+    height: clamp(460px, 62svh, 620px);
+    overflow: hidden;
     border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    background: var(--ink);
+    color: #fff;
   }
 
-  .menu-hero__in {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-block: clamp(16px, 2.4vw, 32px) clamp(16px, 2vw, 28px);
-  }
-
-  /* the card sits straight in the column now, so it keeps its own height */
-  .menu-hero__in > .qcard {
-    flex: none;
+  .shero :global(.shero__photo) {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    margin-top: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 40%;
   }
 
-  /* a smaller title than other pages, so the services start higher */
-  .menu-hero h1 {
-    font-size: clamp(30px, 4.2vw, 48px);
+  /* darker on the left and along the bottom, where the words sit */
+  .shero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(43, 26, 23, 0.9) 0, rgba(43, 26, 23, 0.6) 42%, rgba(43, 26, 23, 0.08) 100%),
+      linear-gradient(0deg, rgba(43, 26, 23, 0.55), rgba(43, 26, 23, 0) 45%);
   }
 
-  /* the two cards under the title sit side by side when there's room */
-  .qcards {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 8px 12px;
-    margin-top: 6px;
+  .shero__in {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 clamp(64px, 9vw, 104px);
+    display: grid;
+    gap: 22px;
   }
 
-  /* the "Not sure?" card: small photo, text, gold arrow */
-  .qcard {
-    display: flex;
+  .shero__eyebrow {
+    color: var(--champagne);
+  }
+
+  .shero__title {
+    margin-top: clamp(14px, 2vw, 26px);
+    font-size: clamp(50px, 7.8vw, 112px);
+    line-height: 0.92;
+    color: #fff;
+  }
+
+  .shero__title :global(em) {
+    color: var(--champagne);
+  }
+
+  .shero__link {
+    justify-self: start;
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
-    flex: 1 1 320px;
-    max-width: 460px;
-    padding: 10px 14px 10px 10px;
-    border-radius: 22px;
-    background: var(--ivory);
-    border: 1px solid var(--line);
-    color: var(--ink);
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(232, 207, 166, 0.6);
+    color: var(--champagne);
+    font-size: 16px;
     text-decoration: none;
   }
 
-  .qcard :global(img) {
-    flex: none;
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
-    object-fit: cover;
-  }
-
-  .qcard__text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .qcard__text .eyebrow {
-    color: var(--bronze);
-    font-size: 11px;
-  }
-
-  .qcard__text strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 21px;
-    line-height: 1.15;
-  }
-
-  .qcard__go {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--champagne);
-    color: var(--ink);
+  .shero__link :global(svg) {
     transition: transform 0.2s ease;
   }
 
-  .qcard:hover .qcard__go {
+  .shero__link:hover :global(svg) {
     transform: translateX(3px);
   }
 
-  /* the slimmer second card: a small icon in place of the photo */
-  .qcard--slim {
-    padding: 8px 12px 8px 8px;
-    border-radius: 20px;
+  @media (max-width: 739.98px) {
+    .shero::after {
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.95) 0, rgba(43, 26, 23, 0.7) 45%, rgba(43, 26, 23, 0.15) 100%);
+    }
   }
 
-  .qcard__icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--sand);
-    color: #7a551d;
+  @media (min-width: 900px) {
+    .shero__in {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 60px;
+    }
+
+    .shero__link {
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
   }
 
-  .qcard--slim .qcard__text strong {
-    font-size: 19px;
+  /* ---- The floating category bar: half on the photo, and it follows the page down ---- */
+  .sbar-wrap {
+    position: sticky;
+    top: calc(var(--header-h, 77px) + 10px);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    margin-top: -35px;
+    padding-inline: 14px;
+    pointer-events: none;
   }
 
-  .qcard--slim .qcard__go {
-    width: 34px;
-    height: 34px;
-  }
-
-  .menu-hero__sub {
-    max-width: 52ch;
-    color: var(--text-strong);
-  }
-
-  .page-top {
-    padding-block: clamp(20px, 3vw, 40px) var(--section);
-  }
-
-  .chips--row {
-    flex-wrap: nowrap;
-    gap: 8px;
+  .sbar {
+    pointer-events: auto;
+    display: flex;
+    gap: 2px;
+    max-width: 100%;
+    padding: 8px;
     overflow-x: auto;
     scrollbar-width: none;
-    margin: 10px calc(var(--gutter, 20px) * -1) 0;
-    padding: 4px var(--gutter, 20px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    box-shadow: 0 22px 44px -20px rgba(43, 26, 23, 0.4);
   }
 
-  .chips--row::-webkit-scrollbar {
+  .sbar::-webkit-scrollbar {
     display: none;
   }
 
-  .chips--row .chip {
+  .sbar__b {
     flex: none;
-    min-height: 44px;
+    min-height: 46px;
     padding: 0 18px;
-    background: var(--ivory);
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
   }
 
-  .chips--row .chip[aria-pressed='true'] {
+  .sbar__b:hover {
+    background: var(--sand);
+  }
+
+  .sbar__b[aria-pressed='true'] {
     background: var(--ink);
+    color: #fff;
+  }
+
+  .sbar__b sup {
+    margin-left: 5px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--bronze);
+  }
+
+  .sbar__b[aria-pressed='true'] sup {
+    color: var(--champagne);
+  }
+
+  @media (min-width: 740px) {
+    .sbar__b {
+      padding: 0 20px;
+    }
+  }
+
+  /* ---- The menu: one row of photo cards per category ---- */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(44px, 6vw, 76px);
+    padding-block: clamp(36px, 5vw, 64px) var(--section);
+  }
+
+  .mrow {
+    display: grid;
+    gap: clamp(44px, 6vw, 76px);
+  }
+
+  /* a row is dropped when the picked category isn't in it */
+  .mrow:not(:has(.group:not(.is-dim))) {
+    display: none;
   }
 
   .group {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    scroll-margin-top: 24px;
+    scroll-margin-top: 150px;
   }
 
   .group.is-dim {
     display: none;
   }
 
-  .group__title {
+  .group__hd {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(18px, 2.2vw, 26px);
+  }
+
+  .group__title {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(28px, 3vw, 40px);
-    line-height: 1.1;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
 
-  .group__title span {
-    display: grid;
-    place-items: center;
-    min-width: 30px;
-    height: 30px;
-    padding: 0 8px;
-    border-radius: 999px;
-    background: var(--champagne);
-    font-family: var(--sans);
-    font-size: 14px;
+  .group__title em {
+    color: var(--bronze);
+  }
+
+  .group__title sup {
+    display: none;
+    margin-left: 8px;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--bronze);
+    vertical-align: top;
+    position: relative;
+    top: 10px;
   }
 
   .group__note {
-    display: none;
-    max-width: 70ch;
-    margin-top: -6px;
+    max-width: 52ch;
+    margin-top: 10px;
+    font-size: 14.5px;
   }
 
-  /* phones: compact rows. Photo on the left, the facts on the right. */
-  .cards {
+  .group__nav {
+    flex: none;
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
   }
 
-  .svc {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
-    background: var(--cream);
-    border: 1px solid #e6dccd;
-    border-radius: 22px;
-    overflow: hidden;
-    scroll-margin-top: 24px;
+  .group__count {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bronze);
+    white-space: nowrap;
   }
 
-  .svc__photo {
-    position: relative;
-    display: block;
-    overflow: hidden;
+  .group__arrow {
+    display: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .group__arrow:hover {
     background: var(--sand);
   }
 
-  .svc__photo :global(img) {
+  .group__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .group__arrow[data-rail-prev] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  /* the row itself: swipe sideways, each card snaps into place */
+  .rail {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 4px;
+  }
+
+  .tc {
+    position: relative;
+    flex: 0 0 min(304px, 80vw);
+    height: 436px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--ink);
+    color: #fff;
+    scroll-snap-align: start;
+    scroll-margin-top: 150px;
+  }
+
+  .rail--one .tc {
+    flex: 1 1 auto;
+    height: 400px;
+  }
+
+  .tc > :global(img) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    transition: transform 0.8s ease;
   }
 
-  .svc:hover .svc__photo :global(img) {
+  .tc:hover > :global(img) {
     transform: scale(1.04);
   }
 
-  .svc__body {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px;
-    min-width: 0;
+  .tc::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(43, 26, 23, 0.18) 0, rgba(43, 26, 23, 0) 30%, rgba(43, 26, 23, 0.88) 80%);
+    pointer-events: none;
   }
 
-  .svc__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .svc__head h3 {
-    font-family: var(--serif);
+  .tc__time,
+  .tc__start {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    font-size: 10px;
     font-weight: 500;
-    font-size: 22px;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  .svc__head h3 a {
+  .tc__time {
+    left: 16px;
+    background: rgba(255, 252, 248, 0.92);
+  }
+
+  .tc__start {
+    right: 16px;
+    background: var(--champagne);
+  }
+
+  .tc__in {
+    position: absolute;
+    z-index: 1;
+    inset: auto 22px 20px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .tc h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .tc__link {
+    color: inherit;
     text-decoration: none;
   }
 
-  .svc__price {
-    flex: none;
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1;
-    color: var(--bronze);
+  /* the whole card opens the treatment's page; Book sits above it */
+  .tc__link::after {
+    content: '';
+    position: absolute;
+    inset: -1000px;
   }
 
-  .svc__time {
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* the deposit shows on wider screens; on phones it's on the service's own page */
-  .svc__dep {
-    display: none;
-  }
-
-  .svc__desc {
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--text);
+  .tc__desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--on-dark);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
-  .svc__value {
+  .tc__value {
     font-size: 13px;
+    color: var(--champagne);
   }
 
-  .svc .actions {
-    gap: 16px;
+  .tc__ft {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin-top: 4px;
-    flex-wrap: nowrap;
+    padding-top: 14px;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
   }
 
-  .svc .actions .btn {
+  .tc__price {
+    display: grid;
+    gap: 6px;
+    font-family: var(--serif);
+    font-size: 29px;
+    line-height: 1;
+    color: var(--champagne);
+  }
+
+  .tc__price small {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-dark);
+  }
+
+  .tc__book {
+    position: relative;
+    z-index: 2;
     flex: none;
-    min-height: 38px;
-    padding: 0 16px;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease;
   }
 
-  .svc .actions .link {
-    font-size: 15px;
+  .tc__book:hover {
+    background: #fff;
   }
 
-  .svc__tab {
-    display: none;
+  /* where you are in the row, on phones */
+  .group__prog {
+    position: relative;
+    height: 2px;
+    margin-top: 18px;
+    border-radius: 2px;
+    background: var(--line);
   }
 
-  /* phones: photo bands that open in place. Same sizes and timing as the facial picker on the homepage. */
-  @media (max-width: 739.98px) {
-    .cards {
-      gap: 10px;
-    }
+  .group__prog span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 2px;
+    background: var(--bronze);
+    transition: transform 0.25s ease;
+  }
 
-    .svc {
-      position: relative;
-      display: block;
-      height: 96px;
-      border: 0;
-      border-radius: 20px;
-      background: var(--ink);
-      transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-      scroll-margin: 16px 0 24px;
-    }
+  .group :global(.hstrip) {
+    margin-top: 22px;
+  }
 
-    .svc.is-open {
-      height: min(540px, max(430px, calc(100svh - 200px)));
-    }
-
-    .svc__photo {
-      position: absolute;
-      inset: 0;
-    }
-
-    .svc:hover .svc__photo :global(img) {
-      transform: none;
-    }
-
-    .svc__photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(43, 26, 23, 0.58);
-      transition: opacity 0.4s ease;
-    }
-
-    .svc.is-open .svc__photo::after {
-      opacity: 0;
-    }
-
-    /* the band's label: name, price and length */
-    .svc__tab {
-      position: absolute;
-      left: 0;
-      top: 0;
-      z-index: 1;
-      width: 100%;
-      height: 96px;
-      padding: 0 22px;
-      border: 0;
-      background: transparent;
-      color: #fff;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-content: center;
-      gap: 4px 14px;
-      text-align: left;
-      cursor: pointer;
-      transition: opacity 0.3s ease;
-    }
-
-    .svc.is-open .svc__tab {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .svc__tab-name,
-    .svc__tab-price {
-      font-family: var(--serif);
-      font-size: 24px;
-      line-height: 1.1;
-    }
-
-    .svc__tab-time {
-      grid-column: 1 / -1;
-      font-size: 11.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgb(255 255 255 / 0.85);
-    }
-
-    /* the card that fades in once the band has opened */
-    .svc__body {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      z-index: 1;
-      padding: 22px;
-      gap: 10px;
-      border-radius: 18px;
-      background: var(--cream);
-      box-shadow: 0 24px 50px -24px rgba(43, 26, 23, 0.6);
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        opacity 0.3s ease,
-        visibility 0s linear 0.3s;
-    }
-
-    .svc.is-open .svc__body {
-      opacity: 1;
-      visibility: visible;
-      transition:
-        opacity 0.35s ease 0.3s,
-        visibility 0s linear 0s;
-    }
-
-    .svc__head h3,
-    .svc__price {
-      font-size: 26px;
-    }
-
-    .svc__dep {
+  @media (min-width: 740px) {
+    .group__title sup {
       display: inline;
     }
 
-    .svc__desc {
-      display: block;
-      overflow: visible;
-      font-size: 16px;
+    .group__count,
+    .group__prog {
+      display: none;
     }
 
-    .svc .actions {
-      margin-top: 6px;
+    .group__arrow:not([hidden]) {
+      display: grid;
     }
 
-    .svc .actions .btn {
-      min-height: 46px;
-      padding: 0 22px;
-      font-size: 15px;
+    .rail {
+      gap: 18px;
     }
 
-    /* Without the script nothing opens, so the band is a plain link to the service's page. */
-    [data-menu]:not([data-js]) .svc__tab {
-      pointer-events: none;
+    .tc {
+      flex-basis: 330px;
+      height: 460px;
+    }
+
+    .rail--one .tc {
+      height: 400px;
     }
   }
 
-  /* while a category is being switched, bands snap shut with no animation */
-  :global(.is-resetting) .svc,
-  :global(.is-resetting) .svc__body,
-  :global(.is-resetting) .svc__tab,
-  :global(.is-resetting) .svc__photo::after {
-    transition: none !important;
+  /* wide screens: short rows fit the page, and small categories sit two to a row */
+  @media (min-width: 1100px) {
+    .mrow--pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .mrow--pair:has(.group.is-dim) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mrow--pair .group__title {
+      font-size: 42px;
+    }
+
+    .rail--fit {
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+
+    .rail--fit .tc {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .mrow--pair .tc,
+    #packages .tc {
+      height: 400px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .svc,
-    .svc__body,
-    .svc__tab,
-    .svc__photo::after {
-      transition: none !important;
-    }
-  }
-
-  /* tablets and desktop: photo cards */
-  @media (min-width: 740px) {
-    .group {
-      gap: 22px;
-    }
-
-    .group__note {
-      display: block;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .svc {
-      display: flex;
-      flex-direction: column;
-      border-radius: 26px;
-    }
-
-    .svc__photo {
-      height: 210px;
-    }
-
-    .svc__body {
-      flex: 1;
-      gap: 10px;
-      padding: 22px 24px 24px;
-    }
-
-    .svc__head h3,
-    .svc__price {
-      font-size: 27px;
-    }
-
-    .svc__dep {
-      display: inline;
-    }
-
-    .svc__time {
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
-    }
-
-    .svc__desc {
-      flex: 1;
-      font-size: 16px;
-      display: block;
-      overflow: visible;
-    }
-
-    .svc .actions {
-      margin-top: 6px;
-    }
-
-    .svc .actions .btn {
-      min-height: 44px;
-      padding: 0 20px;
-      font-size: 15px;
+    .tc > :global(img),
+    .group__prog span {
+      transition: none;
     }
   }
 
   .addons {
+    margin-top: 22px;
     padding: 28px;
     background: var(--sand);
     border-radius: 28px;
@@ -767,57 +858,63 @@ const jsonLd = [
   document.querySelectorAll<HTMLElement>('[data-filter]').forEach((bar) => {
     const chips = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-goal]'));
     const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
     chips.forEach((chip) =>
       chip.addEventListener('click', () => {
         const goal = chip.dataset.goal;
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
         groups.forEach((g) => g.classList.toggle('is-dim', goal !== 'all' && g.dataset.group !== goal));
+        chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+        // Rows start from their first card again, and the arrows are worked out for the new layout.
+        document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => (rail.scrollLeft = 0));
+        window.dispatchEvent(new Event('resize'));
+        // If the bar has followed the page down, bring the top of the list back under it.
+        if (menu) {
+          const bottom = bar.getBoundingClientRect().bottom;
+          const top = menu.getBoundingClientRect().top;
+          if (top < bottom) window.scrollTo({ top: window.scrollY + top - bottom, behavior: 'instant' });
+        }
       }),
     );
   });
 
-  // Phones: tap a band to open it in place, one at a time, the same way the homepage picker does.
-  // Without this, each band links to its service page.
-  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
-    const items = Array.from(menu.querySelectorAll<HTMLElement>('[data-svc]'));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const open = (target: HTMLElement, scroll: boolean) => {
-      const already = target.classList.contains('is-open');
-      items.forEach((item) => {
-        const on = item === target;
-        item.classList.toggle('is-open', on);
-        item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', String(on));
-      });
-      // The band may shift as the one above it closes, so bring it back into view once it has opened.
-      if (scroll && !already) {
-        window.setTimeout(
-          () => target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' }),
-          600,
-        );
+  // Rows of cards: the arrows on wide screens, and the "2 / 6" counter and line on phones.
+  document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+    const rail = group.querySelector<HTMLElement>('[data-rail]');
+    if (!rail) return;
+    const cards = Array.from(rail.children) as HTMLElement[];
+    const prev = group.querySelector<HTMLButtonElement>('[data-rail-prev]');
+    const next = group.querySelector<HTMLButtonElement>('[data-rail-next]');
+    const now = group.querySelector<HTMLElement>('[data-rail-now]');
+    const bar = group.querySelector<HTMLElement>('[data-rail-bar]');
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth);
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const scrolls = max > 4;
+      if (prev) {
+        prev.hidden = !scrolls;
+        prev.disabled = rail.scrollLeft <= 4;
       }
+      if (next) {
+        next.hidden = !scrolls;
+        next.disabled = rail.scrollLeft >= max - 4;
+      }
+      const at = rail.scrollLeft >= max - 4 && scrolls ? cards.length - 1 : Math.min(cards.length - 1, Math.round(rail.scrollLeft / step()));
+      if (now) now.textContent = String(at + 1);
+      if (bar) bar.style.transform = `translateX(${at * 100}%)`;
     };
-    let pending = 0;
-    menu.dataset.js = '';
-    items.forEach((item) => item.querySelector('[data-svc-tab]')?.addEventListener('click', () => open(item, true)));
-    if (items[0]) open(items[0], false);
-    // Picking a category opens the first service in it.
-    document.querySelectorAll<HTMLButtonElement>('[data-filter] [data-goal]').forEach((chip) =>
-      chip.addEventListener('click', () => {
-        const goal = chip.dataset.goal;
-        const first = items.find((item) => goal === 'all' || item.closest<HTMLElement>('[data-group]')?.dataset.group === goal);
-        if (!first) return;
-        // Start with every band closed, with no animation, so the first one can be seen opening.
-        window.clearTimeout(pending);
-        menu.classList.add('is-resetting');
-        items.forEach((item) => {
-          item.classList.remove('is-open');
-          item.querySelector('[data-svc-tab]')?.setAttribute('aria-expanded', 'false');
-        });
-        void menu.offsetHeight;
-        menu.classList.remove('is-resetting');
-        // A short beat after the list changes, then the same opening as a tap.
-        pending = window.setTimeout(() => open(first, false), 140);
-      }),
+    let frame = 0;
+    rail.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
     );
+    window.addEventListener('resize', update);
+    prev?.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+    next?.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+    update();
   });
 </script>
