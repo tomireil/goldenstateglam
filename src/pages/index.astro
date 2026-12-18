@@ -274,41 +274,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       </div>
     </div>
   </section>
-  <script is:inline>
-    // Stacking scroll: each section stays put once its end is in view, and the next one slides up over it.
-    // A section taller than the screen scrolls as usual first, so nothing in it is ever hidden.
-    (function () {
-      if (!('ResizeObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var sections = [].slice.call(document.querySelectorAll('#content > section'));
-      if (sections.length < 2) return;
-      var header = document.querySelector('[data-header]');
-      var desktop = window.matchMedia('(min-width: 1024px)');
-      function barHeight() {
-        if (!header) return 0;
-        var shrink = desktop.matches ? 0 : parseFloat(getComputedStyle(header).getPropertyValue('--header-shrink')) || 0;
-        return header.offsetHeight - shrink;
-      }
-      function set() {
-        var bar = barHeight();
-        var vh = window.innerHeight;
-        sections.forEach(function (el, i) {
-          // The last part of a section is the strip the next one's rounded top laps over, so it doesn't count.
-          var lap = i < sections.length - 1 ? parseFloat(getComputedStyle(sections[i + 1]).marginTop) * -1 || 0 : 0;
-          // The top section on desktop starts behind the header.
-          var top = el.classList.contains('hero') && desktop.matches ? 0 : bar;
-          el.style.top = Math.min(top, vh - (el.offsetHeight - lap)) + 'px';
-        });
-      }
-      document.documentElement.classList.add('stack-scroll');
-      set();
-      window.addEventListener('resize', set);
-      window.addEventListener('load', set);
-      var ro = new ResizeObserver(set);
-      sections.forEach(function (el) { ro.observe(el); });
-      if (header) ro.observe(header);
-    })();
-  </script>
-
 </Base>
 
 <style>
@@ -519,6 +484,15 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       bottom: 84px;
     }
 
+    /* Desktop only: the top section stays put while the treatment section slides up over it.
+       It is exactly one screen tall here, so nothing in it is hidden. Everything after scrolls as usual. */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero {
+        position: sticky;
+        top: 0;
+      }
+    }
+
     /* The menu section's rounded top laps over the bottom of the photo. */
     .hero ~ .menu-band {
       position: relative;
@@ -648,11 +622,6 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   .menu-band {
     margin-top: clamp(20px, 3vw, 40px);
     border-radius: var(--band-round) var(--band-round) 0 0;
-  }
-
-  /* Stacking scroll (set up by the script at the end of the page): sections pin in place and the next slides over. */
-  :global(.stack-scroll #content > section) {
-    position: sticky;
   }
 
   /* Every section after the picker has the same rounded top and laps over the end of the one before it.
