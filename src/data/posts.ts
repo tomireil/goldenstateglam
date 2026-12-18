@@ -3,6 +3,7 @@
 // image (optional: a key from src/data/images.ts, used as the preview image when the post is shared),
 // service (optional: the slug of the service to feature in the post's booking card. Without it, the
 // card shows the service the post links to most, or the New Client Signature Facial if it links to none),
+// seoTitle (optional: a shorter title for search results, when the headline is over about 60 characters),
 // town (optional: the slug of a town page. The post and that town page then link to each other).
 // Every post must pass the rules in postRules.ts, or the build stops.
 import { services, type ImageKey } from "./facials";

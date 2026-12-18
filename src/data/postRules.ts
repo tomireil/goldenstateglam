@@ -13,6 +13,7 @@ const ALLOWED_KEYS = [
   "image",
   "service",
   "town",
+  "seoTitle",
 ];
 
 // Pages a post may link to, besides service, town and journal pages.
