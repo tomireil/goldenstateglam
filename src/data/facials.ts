@@ -33,9 +33,13 @@ export type ImageKey =
   | 'package6'
   | 'hydro'
   | 'massageGroup'
-  | 'roomWide'
-  | 'roomShoulders'
   | 'roomBack'
+  | 'glowDewy'
+  | 'glowRoller'
+  | 'glowDrain'
+  | 'glowCradle'
+  | 'glowBrow'
+  | 'glowGuaSha'
   | 'hero';
 
 export type CategoryId = 'signature' | 'glow' | 'body' | 'peels' | 'premium' | 'advanced';

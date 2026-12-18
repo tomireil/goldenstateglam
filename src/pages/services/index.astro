@@ -43,8 +43,12 @@ interface Group {
 }
 // Photos for this page's cards, where the service's own photo crops badly in the card's wide photo area.
 const menuPhoto: Record<string, { image: keyof typeof images; focus: string }> = {
-  'korean-glass-skin': { image: 'massageGroup', focus: '50% 38%' },
-  'deep-relax-sleep-ritual': { image: 'roomShoulders', focus: '50% 22%' },
+  'korean-glass-skin': { image: 'glowDewy', focus: '25% 40%' },
+  'lift-firm-facial': { image: 'glowRoller', focus: '58% 40%' },
+  'lymphatic-drainage-facial-massage': { image: 'glowDrain', focus: '58% 40%' },
+  'deep-relax-sleep-ritual': { image: 'glowCradle', focus: '50% 70%' },
+  'facial-sculpting-therapy': { image: 'glowBrow', focus: '45% 70%' },
+  'sculpt-drain-facial': { image: 'glowGuaSha', focus: '42% 45%' },
   'back-reset': { image: 'roomBack', focus: '45% 25%' },
   'advanced-italian-skin-renewal': { image: 'italianPeel', focus: '50% 68%' },
   'signature-skin-refresh': { image: 'hydro', focus: '40% 45%' },

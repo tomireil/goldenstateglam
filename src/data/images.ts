@@ -22,8 +22,12 @@ import maskApply from '../assets/mask-apply.jpg';
 import rolledTowels from '../assets/rolled-towels.jpg';
 import shoulderMassage from '../assets/room-shoulder-massage.jpg';
 import maskClose from '../assets/room-mask-close.jpg';
-import roomWide from '../assets/room-table-wide.jpg';
-import roomShoulders from '../assets/room-shoulders-standing.jpg';
+import glowDewy from '../assets/glow-dewy-face.jpg';
+import glowRoller from '../assets/glow-face-roller.jpg';
+import glowDrain from '../assets/glow-neck-drain.jpg';
+import glowCradle from '../assets/glow-head-cradle.jpg';
+import glowBrow from '../assets/glow-brow-sculpt.jpg';
+import glowGuaSha from '../assets/glow-gua-sha.jpg';
 import roomBack from '../assets/room-neck-back.jpg';
 import heroClayMask from '../assets/hero-clay-mask.jpg';
 
@@ -46,7 +50,10 @@ import heroClayMask from '../assets/hero-clay-mask.jpg';
 //   room-*.jpg            Arina Krasnikova (Pexels License, free for commercial use): one shoot, so the treatment photos match.
 //                         jar-brush 6663373, clay-brush 6663374, cleanser-hands 6663368, dewy-skin 6663359, lift-hands 6663361,
 //                         head-massage 6663371, mask-rest 6663369, face-massage 6663367, mask-close 6663382, shoulder-massage 6663372,
-//                         table-wide 6663366, shoulders-standing 6663360, neck-back 6663378
+//                         neck-back 6663378 (cropped to its lower part)
+//   glow-*.jpg            Arina Krasnikova (Pexels License), the same room and model with gua sha and a face roller:
+//                         dewy-face 6663559, face-roller 6663564, neck-drain 6663563, head-cradle 6663575,
+//                         brow-sculpt 6663567, gua-sha 6663572
 //                         (https://www.pexels.com/photo/<id>/)
 //   rolled-towels.jpg     iridial           https://unsplash.com/photos/stack-of-white-rolled-towels-0Qv4fUvlSrI
 const reference = 'Reference photo, not the Fair Oaks studio.';
@@ -134,17 +141,33 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
     src: maskClose,
     alt: `Close view of a person resting with eyes closed under a pale clay mask. ${reference}`,
   },
-  roomWide: {
-    src: roomWide,
-    alt: `An esthetician stands at a treatment table in a warm, softly lit room, working on a client who lies under a blanket. ${reference}`,
-  },
-  roomShoulders: {
-    src: roomShoulders,
-    alt: `An esthetician smiles down at a client on the treatment table while massaging her shoulders. ${reference}`,
-  },
   roomBack: {
     src: roomBack,
     alt: `Two hands work on the upper back and neck of a person lying face down with eyes closed. ${reference}`,
+  },
+  glowDewy: {
+    src: glowDewy,
+    alt: `A person with dewy skin and a towel wrap rests with eyes closed during a facial. ${reference}`,
+  },
+  glowRoller: {
+    src: glowRoller,
+    alt: `A rose quartz face roller is drawn across a person’s forehead. ${reference}`,
+  },
+  glowDrain: {
+    src: glowDrain,
+    alt: `An esthetician’s hands press gently along a client’s collarbone as she lies with eyes closed. ${reference}`,
+  },
+  glowCradle: {
+    src: glowCradle,
+    alt: `Hands rest on a person’s towel-wrapped head as she lies back with eyes closed. ${reference}`,
+  },
+  glowBrow: {
+    src: glowBrow,
+    alt: `Fingertips and a gua sha stone work along a person’s brow during a facial massage. ${reference}`,
+  },
+  glowGuaSha: {
+    src: glowGuaSha,
+    alt: `A white gua sha stone is drawn along a person’s jaw while a hand steadies her chin. ${reference}`,
   },
   hero: {
     src: heroClayMask,
