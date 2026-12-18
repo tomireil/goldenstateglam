@@ -589,7 +589,7 @@ const groups: Group[] = [
     .gallery__list {
       /* width of a closed panel; narrower on small laptops so the open one keeps room for its card */
       --strip: clamp(64px, 6.5vw, 96px);
-      --panel-h: clamp(380px, calc(100svh - var(--hero-top, 85px) - 250px), 660px);
+      --panel-h: clamp(380px, calc(100svh - 250px), 745px);
       flex-direction: row;
       gap: 10px;
     }
@@ -597,7 +597,7 @@ const groups: Group[] = [
     .panel {
       flex: 0 0 var(--strip);
       min-width: 0;
-      /* What is left of one screen after the menu bar, the heading and the pills. Set with the section in index.astro. */
+      /* What is left of one full screen after the heading and the pills. Set with the section in index.astro. */
       height: var(--panel-h);
       border-radius: 24px;
       transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);

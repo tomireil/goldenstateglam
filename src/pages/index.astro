@@ -771,12 +771,12 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
   }
 
   @media (min-width: 1024px) {
-    /* The picker fills exactly one screen under the menu bar: heading, pills and panels, nothing to scroll past. */
+    /* The picker is one full screen tall, the menu bar's height included: heading, pills and panels. */
     .menu-band {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: calc(100svh - var(--hero-top, 85px) + var(--band-round));
+      min-height: calc(100svh + var(--band-round));
     }
 
     .menu-band .menu-section {
