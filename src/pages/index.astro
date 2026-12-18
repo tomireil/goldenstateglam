@@ -274,6 +274,30 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       </div>
     </div>
   </section>
+  <script is:inline>
+    // This script sits at the end of the page so it doesn't come between two sections (their styles rely on being neighbours).
+    // Desktop: where the skin concern section rests while the gift card band slides over it.
+    // Under the header if it fits on the screen, otherwise with its end at the bottom of the screen so nothing is hidden.
+    (function () {
+      var el = document.getElementById('skin-concern');
+      var next = el && el.nextElementSibling;
+      while (next && next.tagName !== 'SECTION') next = next.nextElementSibling;
+      if (!el || !next || !('ResizeObserver' in window)) return;
+      var header = document.querySelector('[data-header]');
+      function set() {
+        // The strip the gift band's rounded top laps over doesn't count towards the height.
+        var lap = parseFloat(getComputedStyle(next).marginTop) * -1 || 0;
+        var bar = header ? header.offsetHeight : 0;
+        el.style.setProperty('--pin-top', Math.min(bar, window.innerHeight - (el.offsetHeight - lap)) + 'px');
+      }
+      set();
+      window.addEventListener('resize', set);
+      window.addEventListener('load', set);
+      var ro = new ResizeObserver(set);
+      ro.observe(el);
+      if (header) ro.observe(header);
+    })();
+  </script>
 </Base>
 
 <style>
@@ -490,6 +514,15 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       .hero {
         position: sticky;
         top: 0;
+      }
+
+      /* The same for the skin concern section: it stays put while the gift card band slides over it.
+         Its resting place depends on its height, so a short script further down sets --pin-top. */
+      #skin-concern {
+        position: sticky;
+        top: var(--pin-top, auto);
+        /* Sand behind its rounded corners, the colour of the section it follows. Without it the pinned top photo would show there. */
+        box-shadow: 0 calc(var(--band-round) * -1) 0 var(--sand);
       }
     }
 
