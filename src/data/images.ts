@@ -22,12 +22,12 @@ import maskApply from '../assets/mask-apply.jpg';
 import rolledTowels from '../assets/rolled-towels.jpg';
 import shoulderMassage from '../assets/room-shoulder-massage.jpg';
 import maskClose from '../assets/room-mask-close.jpg';
-import glowDewy from '../assets/glow-dewy-face.jpg';
-import glowRoller from '../assets/glow-face-roller.jpg';
-import glowDrain from '../assets/glow-neck-drain.jpg';
-import glowCradle from '../assets/glow-head-cradle.jpg';
-import glowBrow from '../assets/glow-brow-sculpt.jpg';
-import glowGuaSha from '../assets/glow-gua-sha.jpg';
+import glowDewy from '../assets/glow-dewy-skin.jpg';
+import glowRoller from '../assets/glow-jaw-lift.jpg';
+import glowDrain from '../assets/glow-jaw-cradle.jpg';
+import glowCradle from '../assets/glow-scalp.jpg';
+import glowBrow from '../assets/glow-jaw-sculpt.jpg';
+import glowGuaSha from '../assets/glow-temple.jpg';
 import roomBack from '../assets/room-neck-back.jpg';
 import heroClayMask from '../assets/hero-clay-mask.jpg';
 
@@ -51,9 +51,10 @@ import heroClayMask from '../assets/hero-clay-mask.jpg';
 //                         jar-brush 6663373, clay-brush 6663374, cleanser-hands 6663368, dewy-skin 6663359, lift-hands 6663361,
 //                         head-massage 6663371, mask-rest 6663369, face-massage 6663367, mask-close 6663382, shoulder-massage 6663372,
 //                         neck-back 6663378 (cropped to its lower part)
-//   glow-*.jpg            Arina Krasnikova (Pexels License), the same room and model with gua sha and a face roller:
-//                         dewy-face 6663559, face-roller 6663564, neck-drain 6663563, head-cradle 6663575,
-//                         brow-sculpt 6663567, gua-sha 6663572
+//   glow-*.jpg            Hands-only facial massage with hydrated skin, no stones or rollers (Tomislav's picks).
+//                         dewy-skin: Dominique Rivas, Unsplash photo-1643684391140-c5056cfd3436 (Unsplash License)
+//                         jaw-lift 5240817, jaw-cradle 5240834, jaw-sculpt 5240816, temple 5240820: Anete Lusina (Pexels License)
+//                         scalp: Pexels 6629547 (Pexels License)
 //                         (https://www.pexels.com/photo/<id>/)
 //   rolled-towels.jpg     iridial           https://unsplash.com/photos/stack-of-white-rolled-towels-0Qv4fUvlSrI
 const reference = 'Reference photo, not the Fair Oaks studio.';
@@ -147,27 +148,27 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   },
   glowDewy: {
     src: glowDewy,
-    alt: `A person with dewy skin and a towel wrap rests with eyes closed during a facial. ${reference}`,
+    alt: `Close view of a person’s lips, chin and neck with dewy, glistening skin. ${reference}`,
   },
   glowRoller: {
     src: glowRoller,
-    alt: `A rose quartz face roller is drawn across a person’s forehead. ${reference}`,
+    alt: `Two hands lift along a person’s jaw and cheek during a facial massage in warm light. ${reference}`,
   },
   glowDrain: {
     src: glowDrain,
-    alt: `An esthetician’s hands press gently along a client’s collarbone as she lies with eyes closed. ${reference}`,
+    alt: `A hand cradles a person’s jaw and neck as she rests with eyes closed. ${reference}`,
   },
   glowCradle: {
     src: glowCradle,
-    alt: `Hands rest on a person’s towel-wrapped head as she lies back with eyes closed. ${reference}`,
+    alt: `Hands massage a person’s scalp as she lies back with eyes closed in soft, warm light. ${reference}`,
   },
   glowBrow: {
     src: glowBrow,
-    alt: `Fingertips and a gua sha stone work along a person’s brow during a facial massage. ${reference}`,
+    alt: `Hands sculpt along a person’s jaw and cheek during a facial massage. ${reference}`,
   },
   glowGuaSha: {
     src: glowGuaSha,
-    alt: `A white gua sha stone is drawn along a person’s jaw while a hand steadies her chin. ${reference}`,
+    alt: `Fingertips press at a person’s temple during a facial massage in warm light. ${reference}`,
   },
   hero: {
     src: heroClayMask,
