@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import GiftFeature from '../../components/GiftFeature.astro';
+import HydroBanner from '../../components/HydroBanner.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import {
@@ -202,14 +203,6 @@ const jsonLd = [
                       <sup aria-hidden="true">{n}</sup>
                     </h2>
                     {g.note && <p class="group__note muted">{g.note}</p>}
-                    {g.id === 'signature' && (
-                      <p class="group__note group__ask muted">
-                        Looking for a HydraFacial?{' '}
-                        <a href="/hydrodermabrasion/">
-                          See hydrodermabrasion <Arrow />
-                        </a>
-                      </p>
-                    )}
                   </div>
                   {n > 1 && (
                     <div class="group__nav">
@@ -272,6 +265,7 @@ const jsonLd = [
                     <span data-rail-bar style={`width: ${100 / n}%`} />
                   </div>
                 )}
+                {g.id === 'signature' && <HydroBanner />}
               </section>
             );
           })}
@@ -565,31 +559,6 @@ const jsonLd = [
     max-width: 52ch;
     margin-top: 10px;
     font-size: 14.5px;
-  }
-
-  /* A one-line pointer under a group's title, e.g. from HydraFacial to hydrodermabrasion. */
-  .group__ask a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 18px;
-    line-height: 1;
-    color: var(--bronze);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    white-space: nowrap;
-  }
-
-  .group__ask a:hover {
-    color: var(--ink);
-  }
-
-  .group__ask :global(svg) {
-    width: 15px;
-    height: 15px;
   }
 
   .group__nav {

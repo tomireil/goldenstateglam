@@ -1,0 +1,168 @@
+---
+// A wide photo banner that points people who ask for a HydraFacial to the hydrodermabrasion page.
+// Used in the menu, after the first group of facials. The count is read from facials.ts.
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { images } from '../data/images';
+import { services } from '../data/facials';
+
+// Every service whose list of steps includes hydrodermabrasion.
+const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i)));
+---
+
+<a class="hband" href="/hydrodermabrasion/">
+  <span class="hband__ph">
+    <Image
+      src={images.hydroHandpiece.src}
+      alt={images.hydroHandpiece.alt}
+      widths={[640, 960, 1280, 1800]}
+      sizes="(min-width: 900px) 870px, 100vw"
+      loading="lazy"
+    />
+  </span>
+  <span class="hband__text">
+    <span class="eyebrow">Looking for a HydraFacial?</span>
+    <strong class="hband__title">See <em>hydrodermabrasion</em></strong>
+    <span class="hband__lede">
+      Hydrodermabrasion is my gentle, water-based deep clean, and it’s part of {withIt.length} facials on this menu.
+    </span>
+    <span class="hband__btn">
+      See how it works
+      <span class="hband__badge" aria-hidden="true"><Arrow /></span>
+    </span>
+  </span>
+</a>
+
+<style>
+  /* Phones: the photo on top, the words on the dark panel under it. */
+  .hband {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--ivory);
+    text-decoration: none;
+  }
+
+  .hband__ph {
+    position: relative;
+    display: block;
+    height: 210px;
+  }
+
+  .hband__ph :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 45%;
+  }
+
+  /* the photo melts into the dark panel */
+  .hband__ph::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--ink) 0%, rgb(43 26 23 / 0) 45%);
+  }
+
+  .hband__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 22px 24px;
+  }
+
+  .hband .eyebrow {
+    font-size: 12px;
+    color: var(--champagne);
+  }
+
+  .hband__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3vw, 38px);
+    line-height: 1.08;
+  }
+
+  .hband__title em {
+    color: var(--champagne);
+  }
+
+  .hband__lede {
+    max-width: 44ch;
+    font-size: 16.5px;
+    color: var(--on-dark);
+  }
+
+  .hband__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 62px;
+    margin-top: 10px;
+    padding: 0 8px 0 28px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+
+  .hband:hover .hband__btn {
+    background: #dfc393;
+  }
+
+  .hband__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .hband:hover .hband__badge {
+    transform: translateX(3px);
+  }
+
+  /* Wider screens: one banner, the words on the dark left side and the photo filling the right. */
+  @media (min-width: 900px) {
+    .hband {
+      display: block;
+      min-height: 300px;
+      margin-top: 34px;
+    }
+
+    .hband__ph {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 72%;
+      height: auto;
+    }
+
+    .hband__ph :global(img) {
+      object-position: 50% 42%;
+    }
+
+    .hband__ph::after {
+      background: linear-gradient(90deg, #2f1d19 0%, rgb(47 29 25 / 0.72) 22%, rgb(47 29 25 / 0) 52%);
+    }
+
+    .hband__text {
+      justify-content: center;
+      min-height: 300px;
+      max-width: 560px;
+      padding: 30px 0 30px 44px;
+    }
+  }
+</style>

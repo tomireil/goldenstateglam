@@ -22,6 +22,7 @@ import maskApply from '../assets/mask-apply.jpg';
 import rolledTowels from '../assets/rolled-towels.jpg';
 import shoulderMassage from '../assets/room-shoulder-massage.jpg';
 import maskClose from '../assets/room-mask-close.jpg';
+import hydroHandpiece from '../assets/hydro-handpiece.jpg';
 import glowDewy from '../assets/glow-dewy-skin.jpg';
 import glowRoller from '../assets/glow-jaw-lift.jpg';
 import glowDrain from '../assets/glow-jaw-cradle.jpg';
@@ -137,6 +138,11 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
   massageGroup: {
     src: shoulderMassage,
     alt: `A person lies with eyes closed while one hand rests on the forehead and another presses the shoulder. ${reference}`,
+  },
+  // Unsplash photo-1713085085470-fba013d67e65, Look Studio. A hydrodermabrasion handpiece on the forehead.
+  hydroHandpiece: {
+    src: hydroHandpiece,
+    alt: `A gloved hand glides a hydrodermabrasion handpiece across a person’s forehead as they rest with eyes closed. ${reference}`,
   },
   hydro: {
     src: maskClose,
