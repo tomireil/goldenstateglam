@@ -141,6 +141,7 @@ const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i
       display: block;
       min-height: 300px;
       margin-top: 34px;
+      background: #2f1d19;
     }
 
     .hband__ph {
@@ -154,8 +155,10 @@ const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i
       object-position: 50% 42%;
     }
 
+    /* starts a little left of the photo and fully dark, so no edge shows where the photo begins */
     .hband__ph::after {
-      background: linear-gradient(90deg, #2f1d19 0%, rgb(47 29 25 / 0.72) 22%, rgb(47 29 25 / 0) 52%);
+      inset: 0 0 0 -2px;
+      background: linear-gradient(90deg, #2f1d19 0%, #2f1d19 3%, rgb(47 29 25 / 0.72) 24%, rgb(47 29 25 / 0) 54%);
     }
 
     .hband__text {
