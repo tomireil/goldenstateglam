@@ -1,17 +1,35 @@
 ---
 // The gift card section on the homepage: the drawn card on one side, a short invitation on the other.
 // The card is the same drawn card as on the gift cards page, a little larger, tilted, with a warm glow behind it.
+// Other pages can pass their own words; the heading goes in the "title" slot. Without any, it shows the homepage's.
 import Arrow from './Arrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  lede?: string;
+  button?: string;
+  fine?: string;
+  /** Extra classes for the section. The homepage's rounded, overlapping band is the default. */
+  class?: string;
+}
+
+const {
+  eyebrow = 'Facial gift cards in Fair Oaks',
+  lede = 'Treat someone you love to a facial with me at my Fair Oaks studio. The card works toward any facial on my menu and arrives by email, today or on the day you choose, so it’s never too late for a birthday or the holidays.',
+  button = 'Buy a gift card',
+  fine = 'Choose any amount from $50 to $1,500.',
+  class: className = 'band',
+} = Astro.props;
 ---
 
-<section class="gfeat band" aria-labelledby="gfeat-title">
+<section class:list={['gfeat', className]} aria-labelledby="gfeat-title">
   <div class="wrap gfeat__in">
     <div class="gfeat__text">
-      <p class="eyebrow">Facial gift cards in Fair Oaks</p>
-      <h2 class="display gfeat__title" id="gfeat-title">Give the gift of <em>glowing skin</em></h2>
-      <p class="gfeat__lede">Treat someone you love to a facial with me at my Fair Oaks studio. The card works toward any facial on my menu and arrives by email, today or on the day you choose, so it’s never too late for a birthday or the holidays.</p>
-      <a class="btn gfeat__btn" href="/gift-cards/">Buy a gift card <Arrow /></a>
-      <p class="gfeat__fine">Choose any amount from $50 to $1,500.</p>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="display gfeat__title" id="gfeat-title"><slot name="title">Give the gift of <em>glowing skin</em></slot></h2>
+      <p class="gfeat__lede">{lede}</p>
+      <a class="btn gfeat__btn" href="/gift-cards/">{button} <Arrow /></a>
+      <p class="gfeat__fine">{fine}</p>
     </div>
     <div class="gfeat__art">
       <div class="gcard" role="img" aria-label="A Golden State Glam gift card">
