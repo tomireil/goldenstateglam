@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import GiftStrip from '../../components/GiftStrip.astro';
+import GiftFeature from '../../components/GiftFeature.astro';
 import HydroStrip from '../../components/HydroStrip.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -287,17 +287,48 @@ const jsonLd = [
       <p class="small muted">{packageTerms}</p>
     </div>
 
-    <GiftStrip />
-
     <p class="muted small" style="max-width: 640px">
       Book opens my booking site, where you pick a time. The booking screen has the final price and deposit. Questions
       about a first visit are on the <a href="/faq/">FAQ</a>.
     </p>
   </section>
-  <CtaBand />
+
+  <!-- Gift cards: the same dark band as on the homepage, with words written for the menu. -->
+  <GiftFeature
+    class="sgift"
+    eyebrow="Gift cards for any facial"
+    lede="A gift card works toward any facial on this menu, so they can choose the treatment that suits their skin. I’ll send it by email, today or on the day you pick."
+    button="Send a gift card"
+    fine="Any amount from $50 to $1,500."
+  >
+    <Fragment slot="title">Gift a facial from <em>this menu</em></Fragment>
+  </GiftFeature>
+  <div class="sgift-next">
+    <CtaBand />
+  </div>
 </Base>
 
 <style>
+  /* The gift band and the closing card after it: rounded tops that lap over the section before, as on the homepage. */
+  :global(.sgift),
+  .sgift-next {
+    --band-round: clamp(28px, 4vw, 56px);
+    border-radius: var(--band-round) var(--band-round) 0 0;
+  }
+
+  :global(.sgift)::after {
+    content: '';
+    display: block;
+    height: var(--band-round);
+  }
+
+  .sgift-next {
+    position: relative;
+    margin-top: calc(var(--band-round) * -1);
+    padding-top: clamp(48px, 7vw, 96px);
+    background: var(--ivory);
+  }
+
   /* ---- Headline area: a photo with the title low on the left ---- */
   .shero {
     position: relative;
