@@ -139,10 +139,10 @@ export const images: Record<ImageKey, { src: ImageMetadata; alt: string; quality
     src: shoulderMassage,
     alt: `A person lies with eyes closed while one hand rests on the forehead and another presses the shoulder. ${reference}`,
   },
-  // Unsplash photo-1713085085470-fba013d67e65, Look Studio. A hydrodermabrasion handpiece on the forehead.
+  // Pexels 12556701 (khuramnaseemfilms). A hydrodermabrasion handpiece on the cheek.
   hydroHandpiece: {
     src: hydroHandpiece,
-    alt: `A gloved hand glides a hydrodermabrasion handpiece across a person’s forehead as they rest with eyes closed. ${reference}`,
+    alt: `Gloved hands glide a hydrodermabrasion handpiece along a person’s cheek as they rest with eyes closed. ${reference}`,
   },
   hydro: {
     src: maskClose,
