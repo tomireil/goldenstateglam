@@ -3,6 +3,7 @@ title: "Deep Cleanse Packages in Fair Oaks: How Long Do 3 or 6 Sessions Take?"
 seoTitle: "Deep Cleanse Packages in Fair Oaks: 3 or 6 Sessions"
 description: "How long 3 or 6 Signature Deep Cleanse sessions take at Golden State Glam in Fair Oaks at a four to six week pace, plus the deposit and what to check first."
 pubDate: 2026-12-10
+updatedDate: 2026-12-19
 service: signature-deep-cleanse
 image: package6
 ---
@@ -25,7 +26,7 @@ Check before you pay. The menu doesn't print the expiration, but you see the ter
 
 ## Which deposit applies?
 
-For a new client, the menu lists $80 on each package. A single Signature Deep Cleanse lists $50 for new clients, and the first-visit facial lists $50 as well. Look at the booking screen first, since it has the last word.
+For a new client, the menu lists $80 on each package. A single Signature Deep Cleanse lists $50 for new clients. Look at the booking screen first, since it has the last word.
 
 ## Can I use a package for a different facial?
 
@@ -33,7 +34,7 @@ I can't promise that from the menu. It says eligible services are given before y
 
 ## Should I buy before my first visit?
 
-You don't have to decide yet. If you've never been, the [New Client Signature Facial](/services/new-client-signature/) comes first. I study your skin, and by the end you know what comes next and how soon to return. The New Client Signature Facial costs $150 and takes 80 minutes. Men start with the Men's Deep Clean Facial. Afterward is a good time to ask whether a package fits. My note on [how often to come in](/blog/how-often-should-you-get-a-facial/) covers the usual rhythm.
+You don't have to decide yet. You can book a single [Signature Deep Cleanse](/services/signature-deep-cleanse/) first ($180, 90 minutes) to see how your skin responds, and decide afterward whether a three-session or six-session package fits your schedule. My note on [how often to come in](/blog/how-often-should-you-get-a-facial/) covers the usual rhythm.
 
 ## Ready to book?
 

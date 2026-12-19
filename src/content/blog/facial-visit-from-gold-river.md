@@ -2,13 +2,13 @@
 title: "Coming from Gold River? How Long a Facial Visit Takes"
 description: "From Gold River, Golden State Glam in Fair Oaks is about 10 to 15 minutes away. How long a first facial takes, which days I’m open, and how to plan it."
 pubDate: 2026-12-07
-updatedDate: 2026-12-11
+updatedDate: 2026-12-19
 image: package3
 service: new-client-signature
 town: gold-river
 ---
 
-From Gold River, plan on about 100 to 110 minutes door to door for most first visits. That's the 80-minute [New Client Signature Facial](/services/new-client-signature/) plus a drive of about 10 to 15 minutes each way to my Fair Oaks studio. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), so a man's first visit runs longer. My other facials run 60 to 90 minutes, so the same sum gives a range of 80 to 120 minutes.
+From Gold River, plan on 80 to 120 minutes door to door, depending on the facial you book. My facials run 60 to 90 minutes, plus a drive of about 10 to 15 minutes each way to my Fair Oaks studio. For an 80-minute visit like the [New Client Signature Facial](/services/new-client-signature/), that is 100 to 110 minutes; for a 90-minute visit like the [Men's Deep Clean Facial](/services/mens-deep-clean/), plan on 110 to 120 minutes.
 
 This note is about time alone. Work it out before you pick a day, and the rest of your schedule gets easier to arrange.
 

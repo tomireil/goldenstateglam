@@ -2,6 +2,7 @@
 title: "Giving a Facial Gift Card in Fair Oaks? What to Know"
 description: "Buying a facial gift card from Golden State Glam in Fair Oaks? How to pick the amount, which facial to suggest, and how the person you give it to books."
 pubDate: 2026-12-11
+updatedDate: 2026-12-19
 image: stillLife
 service: new-client-signature
 ---
@@ -26,13 +27,13 @@ Three good places to start:
 
 ## Which facial should I suggest?
 
-If they've never been to my studio, suggest the New Client Signature Facial, or the [Men's Deep Clean Facial](/services/mens-deep-clean/) if it's for him. The New Client Signature Facial is a skin consultation and a full custom facial in one 80-minute appointment. I look closely at their skin, ask about their routine, and build the facial around what I find. They leave knowing which facial fits them next.
+If you're not sure what their skin needs, suggest the New Client Signature Facial, or the [Men's Deep Clean Facial](/services/mens-deep-clean/) if it's for him. The New Client Signature Facial is a skin consultation and a full custom facial in one 80-minute appointment. I look closely at their skin, ask about their routine, and build the facial around what I find. They leave knowing which facial fits them next.
 
 If their skin feels tight, flaky or tired, the Korean Glass Skin Facial layers lightweight hydrating serums. Nothing harsh is used. It's a good choice in winter.
 
 If they need rest more than anything, the Deep Relax & Sleep Ritual is a relaxation facial. It has face, scalp, neck and shoulder massage and a guided sleep meditation. It's fine to fall asleep. That's the idea.
 
-Buying for him? The [Men's Deep Clean Facial](/services/mens-deep-clean/) is my deep cleansing facial for men, with extra care for the beard and shaving areas, and beards are welcome. It's tailored for men, so it's where a man's first visit with me starts. The card works toward any facial on my menu, and you can buy it on my [gift cards page](/gift-cards/).
+Buying for him? The [Men's Deep Clean Facial](/services/mens-deep-clean/) is my deep cleansing facial for men, with extra care for the beard and shaving areas, and beards are welcome. It's tailored for men. The card works toward any facial on my menu, and you can buy it on my [gift cards page](/gift-cards/).
 
 Buying for anyone else and not sure what their skin needs? Suggest the New Client Signature Facial. Working out what their skin needs is part of that visit.
 

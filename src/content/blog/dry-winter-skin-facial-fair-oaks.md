@@ -2,11 +2,12 @@
 title: "Facial for Dry Winter Skin in Fair Oaks: Which to Book"
 description: "Dry or dehydrated skin this winter? How to choose between the Korean Glass Skin Facial and Facial Sculpting Therapy at Golden State Glam in Fair Oaks."
 pubDate: 2026-12-15
+updatedDate: 2026-12-19
 service: korean-glass-skin
 image: facialSculpt
 ---
 
-Book the [Korean Glass Skin Facial](/services/korean-glass-skin/) when your skin feels tight, flaky or tired. Book [Facial Sculpting Therapy](/services/facial-sculpting-therapy/) when it looks dull, dry, or less firm than it used to. That's the short answer for winter dryness at my Fair Oaks studio, and the rest of this post helps you check which one sounds like your skin. If you're new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/).
+Book the [Korean Glass Skin Facial](/services/korean-glass-skin/) when your skin feels tight, flaky or tired. Book [Facial Sculpting Therapy](/services/facial-sculpting-therapy/) when it looks dull, dry, or less firm than it used to. That's the short answer for winter dryness at my Fair Oaks studio, and the rest of this post helps you check which one sounds like your skin.
 
 ## Is my skin dry or dehydrated, and does it matter?
 
@@ -38,10 +39,6 @@ Go by the word you'd use first. If you'd say your skin feels tight, flaky or tir
 Tell me what your skin has been doing this week when you book. Mention any allergies, prescriptions, recent skin treatments and what's on your shelf now, so I can match the steps to your skin. For a medical skin concern, see a dermatologist first.
 
 Most clients come back every four to six weeks. My note on [how often to get a facial](/blog/how-often-should-you-get-a-facial/) covers how to plan that.
-
-## Still unsure? Start with the New Client Signature Facial
-
-If you're new to my studio, or you can't pick, start with the [New Client Signature Facial](/services/new-client-signature/). It's $150 and 80 minutes, a skin consultation and a full custom facial in one visit, and you leave knowing which facial to book next. Men start with the Men's Deep Clean Facial, $180 and 90 minutes.
 
 ## Coming from Carmichael or Sacramento?
 

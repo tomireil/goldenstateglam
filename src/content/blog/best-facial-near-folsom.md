@@ -2,15 +2,15 @@
 title: "Best Facial near Folsom, CA? Which One Fits You"
 description: "Looking for the best facial near Folsom, CA? Golden State Glam in Fair Oaks is about 15 minutes away. Here’s how to tell which facial fits your skin."
 pubDate: 2026-12-01
-updatedDate: 2026-12-11
+updatedDate: 2026-12-19
 image: newClient
 service: new-client-signature
 town: folsom
 ---
 
-The best facial near Folsom depends on whether it's your first visit. If you're new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/), $180 and 90 minutes, because it's tailored to them.
+The best facial near Folsom depends on what your skin needs right now. You can book any facial below directly, based on your goal. If you're not sure where to begin, the [New Client Signature Facial](/services/new-client-signature/) ($150, 80 minutes) is a consultation and custom facial in one visit, and the [Men's Deep Clean Facial](/services/mens-deep-clean/) ($180, 90 minutes) is tailored for men.
 
-The pairs below are for later visits, or for when you already know your goal. They aren't alternatives to that first visit. My studio is in Fair Oaks, about 15 minutes from Folsom by car.
+My studio is in Fair Oaks, about 15 minutes from Folsom by car.
 
 ## Dry or tired skin: Korean Glass Skin or Facial Sculpting Therapy?
 
@@ -37,9 +37,9 @@ Want a longer, hands-on massage? The [Lymphatic Drainage Facial Massage](/servic
 
 Both are cosmetic, and any change in puffiness is temporary.
 
-## What should I tell you before a later visit?
+## What should I tell you before your visit?
 
-Tell me what changed since your last visit. A few details help me match the facial to your skin that day:
+A few details help me match the facial to your skin that day:
 
 - Any allergies, prescriptions or recent skin treatments.
 - The skincare products you use now, including retinol.

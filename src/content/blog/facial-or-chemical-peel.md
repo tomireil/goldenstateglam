@@ -2,7 +2,7 @@
 title: "Facial or Chemical Peel: Which One Does Your Skin Need?"
 description: "A facial cleans and hydrates with no downtime. A chemical peel resurfaces and means a few days of flaking. How to choose at Golden State Glam in Fair Oaks."
 pubDate: 2026-11-28
-updatedDate: 2026-12-07
+updatedDate: 2026-12-19
 image: chemicalPeel
 ---
 
@@ -33,7 +33,6 @@ Expect light tingling during the peel. Then mild flaking for two to five days. A
 
 ## When is a facial the better choice?
 
-- It's your first visit
 - You have an event this week
 - Your skin feels dry, tight or congested
 - You want to relax
@@ -53,13 +52,13 @@ Peels aren't suitable during pregnancy, on sunburned skin, or within six months 
 
 There are two steps up.
 
-The [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) starts at $220. It's for stubborn uneven tone, dark spots and rough texture, and flaking lasts three to seven days. If you're new to peels, I always recommend a facial first: the New Client Signature Facial, or the Men’s Deep Clean Facial for men. Then the peel.
+The [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) starts at $220. It's for stubborn uneven tone, dark spots and rough texture, and flaking lasts three to seven days. If you're new to peels, I always start with a facial first so I can see how your skin responds, then we choose the peel that fits your skin type and concern.
 
 The [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/) is $450 and my most advanced peel. Plan it at least two weeks before any event.
 
 ## Not sure?
 
-Start with the [New Client Signature Facial](/services/new-client-signature/), or the Men’s Deep Clean Facial if you’re a man. I look closely at your skin and tell you whether a peel makes sense, and when.
+Book the facial that fits your skin goal, or text me at (916) 304-3810 before you book. I look closely at your skin at your appointment and tell you whether a peel makes sense, and when.
 
 These are cosmetic treatments, not medical ones, and results vary.
 

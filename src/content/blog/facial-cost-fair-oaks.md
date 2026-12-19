@@ -2,7 +2,7 @@
 title: "How Much Does a Facial Cost in Fair Oaks?"
 description: "Facial prices at Golden State Glam in Fair Oaks: every facial, peel and massage with its price, length and deposit, plus what the packages save you."
 pubDate: 2026-11-28
-updatedDate: 2026-12-15
+updatedDate: 2026-12-19
 image: facialMask
 ---
 
@@ -64,10 +64,10 @@ That works out to $170 a visit on the three pack and $165 on the six pack, again
 
 ## Which one should I book if price matters?
 
-Start with the New Client Signature Facial at $150 for 80 minutes. It includes a consultation, so you leave knowing which facial fits and how often to come. That saves you guessing with the next booking. Men start with the Men's Deep Clean Facial, $180 and 90 minutes.
+Match the visit to your goal rather than guessing. For a massage-focused visit, the Lymphatic Drainage Facial Massage is $110 for 70 minutes. If you want a consultation and full custom facial in one appointment, the New Client Signature Facial is $150 for 80 minutes.
 
 Not sure where your skin fits? See [which facial is right for your skin](/which-facial/). Buying for someone else? My [gift cards page](/gift-cards/) explains how gift cards work.
 
 ## Ready to book?
 
-Use Book now on this page. It opens the booking page for the New Client Signature Facial, where you pick a time. Prices can change, so check the booking screen before you reserve.
+Use Book now on this page, or open any facial above and tap Book now there to book it directly. Prices can change, so check the booking screen before you reserve.

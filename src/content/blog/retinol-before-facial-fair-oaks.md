@@ -2,7 +2,7 @@
 title: "Can You Get a Facial on Retinol? What to Know in Fair Oaks"
 description: "Can you get a facial while using retinol or tretinoin? What to tell me before a facial in Fair Oaks, when to ask your doctor, and which facial to start with."
 pubDate: 2026-11-17
-updatedDate: 2026-12-15
+updatedDate: 2026-12-19
 image: exosome
 ---
 
@@ -15,8 +15,6 @@ Say you started a retinol serum this fall. Your skin seems fine most days, but i
 Retinoids keep working even when you can’t see it. The [American Academy of Dermatology](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol) notes that starting too strong or too often can irritate skin, and that retinoids make skin more sensitive to the sun. That’s why its dermatologists suggest starting slowly, using retinoids at night and protecting your skin during the day.
 
 A facial can include exfoliation. My [Signature Deep Cleanse Facial](/services/signature-deep-cleanse/) does, along with cleansing, hydration and finishing SPF, with extractions only when they’re appropriate. Exfoliation on skin that’s already reacting to a retinoid is exactly the kind of thing to talk about first.
-
-If you’re new to my studio, or not sure which facial fits while you use a retinoid, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. It’s a skin consultation and a full custom facial in one visit, and it’s where we can talk through your retinoid before I plan your facial. Men start with the Men’s Deep Clean Facial.
 
 ## What should I tell you before my facial?
 
@@ -55,7 +53,5 @@ Talk to your dermatologist before booking any facial while taking isotretinoin o
 7996 California Ave, Suite A, Fair Oaks, CA 95628. There’s no other location.
 
 ## Ready to book?
-
-If you’re new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the Men’s Deep Clean Facial.
 
 Use Book now on this page. It opens the booking page for the Signature Deep Cleanse, where you pick a time. Just remember to mention your retinoid before your appointment.

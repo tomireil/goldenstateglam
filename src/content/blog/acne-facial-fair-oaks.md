@@ -2,7 +2,7 @@
 title: "What Is an Acne Facial? Breakout-Prone Skin in Fair Oaks"
 description: "What an acne facial includes at Golden State Glam in Fair Oaks: the Clear Skin Facial, $160 for 75 minutes, for breakout-prone skin. What to expect and ask."
 pubDate: 2026-11-30
-updatedDate: 2026-12-11
+updatedDate: 2026-12-19
 service: clear-skin-facial
 image: clearSkin
 ---
@@ -60,9 +60,9 @@ If you already use prescription acne medication, tell me when you book. Tell me 
 
 That's a separate visit. The [Back Reset](/services/back-reset/) is my back facial, for back breakouts and clogged pores. You can book it on its own day.
 
-## I've never had a facial. Where do I start?
+## I've never had a facial. Can I book the Clear Skin Facial?
 
-If breakouts are the reason you're coming, the Clear Skin Facial is built for that. If you're not sure what your skin needs, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes, or the Men's Deep Clean Facial if you're a man. The New Client Signature Facial is a short consultation and a full facial in one visit, and you leave knowing which facial fits.
+Yes. If breakouts are the reason you're coming, book the [Clear Skin Facial](/services/clear-skin-facial/) directly. It starts with a skin assessment, so I look at your skin first and adjust the steps to what you need that day. You leave with a simple routine for home and a clear idea of what to book next.
 
 ## Is there an acne facial near me?
 

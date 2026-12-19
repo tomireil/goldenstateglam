@@ -2,12 +2,13 @@
 title: "Facial with Scalp Massage near Citrus Heights?"
 description: "Want a facial with scalp massage near Citrus Heights? The Deep Relax & Sleep Ritual at Golden State Glam in Fair Oaks is $180 for 90 minutes. What to expect."
 pubDate: 2026-12-17
+updatedDate: 2026-12-19
 image: facialMassage
 service: deep-relax-sleep-ritual
 town: citrus-heights
 ---
 
-Yes. For a facial with scalp massage near Citrus Heights, look at the [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/) at my Fair Oaks studio. It's $180 and 90 minutes, a relaxation facial where the massage covers your face, scalp, neck and shoulders and a guided sleep meditation is part of the visit. The studio is about 10 to 15 minutes by car from Citrus Heights. If you're new to my studio, start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. Men start with the [Men's Deep Clean Facial](/services/mens-deep-clean/).
+Yes. For a facial with scalp massage near Citrus Heights, look at the [Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/) at my Fair Oaks studio. It's $180 and 90 minutes, a relaxation facial where the massage covers your face, scalp, neck and shoulders and a guided sleep meditation is part of the visit. The studio is about 10 to 15 minutes by car from Citrus Heights.
 
 ## A ritual built for switching off
 
@@ -34,6 +35,6 @@ My post on [facial massage or a facial](/blog/facial-massage-or-facial-fair-oaks
 
 Aromatherapy is part of this visit, so tell me about any scent sensitivities when you book. Leave a little room in your day afterward. The point is to switch off, so there's no need to hurry to the next thing.
 
-The Deep Relax & Sleep Ritual lists an $80 deposit for new clients, and the booking screen shows the final price and deposit. If you're new to my studio, start with the New Client Signature Facial, $150 and 80 minutes. Men start with the Men's Deep Clean Facial.
+The Deep Relax & Sleep Ritual lists an $80 deposit for new clients, and the booking screen shows the final price and deposit.
 
 To reserve, use Book now on this page. It opens the booking page for the Deep Relax & Sleep Ritual, where you pick a time.

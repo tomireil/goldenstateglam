@@ -2,7 +2,7 @@
 title: "Korean Glass Skin Facial: Whose Skin Does It Suit?"
 description: "Who a Korean glass skin facial suits, what the $165, 75-minute visit includes, and the drive from Sacramento to Golden State Glam in Fair Oaks."
 pubDate: 2026-11-30
-updatedDate: 2026-12-08
+updatedDate: 2026-12-19
 service: korean-glass-skin
 image: glassSkin
 ---
@@ -27,7 +27,6 @@ Book something else when hydration isn't the main goal.
 
 - **Breakouts.** The [Clear Skin Facial](/services/clear-skin-facial/) is built for breakout-prone skin.
 - **Clogged pores and blackheads.** The Signature Deep Cleanse is my deep cleansing facial.
-- **Not sure at all.** Start with the [New Client Signature Facial](/services/new-client-signature/), $150 and 80 minutes. It's a short consultation and a full facial in one visit, and you leave knowing which facial fits. Men start with the Men's Deep Clean Facial.
 
 My [which facial page](/which-facial/) matches other skin concerns to a facial.
 

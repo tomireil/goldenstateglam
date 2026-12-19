@@ -3,7 +3,7 @@ title: "Planning a Back Facial in Fair Oaks: When to Book Before an Event"
 seoTitle: "Planning a Back Facial in Fair Oaks: When to Book"
 description: "Planning a back facial in Fair Oaks? When to book the Back Reset before a wedding or vacation, what to plan for on the day, and cost and cancellation."
 pubDate: 2026-11-28
-updatedDate: 2026-12-11
+updatedDate: 2026-12-19
 service: back-reset
 image: backReset
 ---
@@ -33,8 +33,6 @@ The visit is 60 minutes. Parking is free, with plenty on site, and street parkin
 ## What does it cost, and what if my plans change?
 
 The Back Reset is $160. The booking menu lists a $50 deposit for new clients, and whatever the booking screen shows is the one to follow.
-
-If you're new to the studio, the first-visit facial is the [New Client Signature Facial](/services/new-client-signature/), or the [Men’s Deep Clean Facial](/services/mens-deep-clean/) for men.
 
 If your plans change, please give me at least 24 hours' notice to cancel or reschedule. With less notice, a 50% cancellation fee applies.
 

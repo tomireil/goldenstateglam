@@ -2,7 +2,7 @@
 title: "How Often Should You Get a Facial?"
 description: "Most clients at Golden State Glam in Fair Oaks come back every four to six weeks. Breakouts, peels and event prep follow a different schedule. Here’s each one."
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-12-19
 image: glowHands
 ---
 
@@ -43,7 +43,7 @@ Peels flake. A [Chemical Peel](/services/chemical-peel/) means mild flaking for 
 
 ## What about my first visit?
 
-Don't guess. At the [New Client Signature Facial](/services/new-client-signature/), or the Men's Deep Clean Facial if you're a man, I look closely at your skin. You leave with a clear recommendation for which facial to book next, and how often to come.
+Pick the facial that matches your skin goal. At your appointment, I look closely at your skin and let you know how often to come back based on how your skin responds.
 
 ## Can I come more often?
 
