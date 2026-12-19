@@ -21,12 +21,13 @@ const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i
     />
   </span>
   <span class="hband__text">
-    <strong class="hband__title">Looking for a <em>HydraFacial?</em></strong>
+    <span class="eyebrow">Looking for a HydraFacial?</span>
+    <strong class="hband__title">See <em>hydrodermabrasion</em></strong>
     <span class="hband__lede">
       Hydrodermabrasion is my gentle, water-based deep clean, and it’s part of {withIt.length} facials on this menu.
     </span>
     <span class="hband__btn">
-      See hydrodermabrasion
+      See how it works
       <span class="hband__badge" aria-hidden="true"><Arrow /></span>
     </span>
   </span>
@@ -72,15 +73,20 @@ const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
     padding: 6px 22px 24px;
+  }
+
+  .hband .eyebrow {
+    font-size: 12px;
+    color: var(--champagne);
   }
 
   .hband__title {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(34px, 3.6vw, 50px);
-    line-height: 1.05;
+    font-size: clamp(30px, 3vw, 38px);
+    line-height: 1.08;
   }
 
   .hband__title em {
@@ -89,8 +95,8 @@ const withIt = services.filter((x) => x.includes.some((i) => /hydroderm/i.test(i
 
   .hband__lede {
     max-width: 44ch;
-    font-size: 17.5px;
-    color: var(--ivory);
+    font-size: 16.5px;
+    color: var(--on-dark);
   }
 
   .hband__btn {
