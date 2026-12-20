@@ -424,44 +424,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="tfaq">
-    <div class="wrap tfaq__in">
-      <div class="tfaq__side">
-        <h2 class="display h-sub">Common <em>questions</em></h2>
-        <p>Still not sure this is the one for your skin? Text me before you book and I’ll tell you.</p>
-        <a class="obtn" href={site.smsHref}>Text me a question</a>
-      </div>
-      <FaqList items={faqs} />
-    </div>
-  </section>
-
-  {
-    related.length > 0 && (
-      <section class="wrap sjournal">
-          <h2 class="display h-sub">From <em>the journal</em></h2>
-          <div class="sjournal__grid">
-            {related.map((p) => (
-              <a class="jcard" href={`/blog/${p.slug}/`}>
-                <span class="jcard__photo">
-                  <Image
-                    src={images[p.image ?? s.image].src}
-                    alt=""
-                    widths={[420, 800, 1200, 1600]}
-                    sizes="(min-width: 900px) 540px, 100vw"
-                    loading="lazy"
-                  />
-                </span>
-                <span class="jcard__body">
-                  <span class="jcard__meta">{p.minutes} min read</span>
-                  <span class="jcard__title">{p.title}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-      </section>
-    )
-  }
-
   <section class="wrap tmore">
     <div class="tmore__head">
       <h2 class="display h-sub">More from <em>the menu</em></h2>
@@ -510,6 +472,44 @@ const jsonLd = [
       }
     </div>
   </section>
+
+  <section class="tfaq">
+    <div class="wrap tfaq__in">
+      <div class="tfaq__side">
+        <h2 class="display h-sub">Common <em>questions</em></h2>
+        <p>Still not sure this is the one for your skin? Text me before you book and I’ll tell you.</p>
+        <a class="obtn" href={site.smsHref}>Text me a question</a>
+      </div>
+      <FaqList items={faqs} />
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="wrap sjournal">
+          <h2 class="display h-sub">From <em>the journal</em></h2>
+          <div class="sjournal__grid">
+            {related.map((p) => (
+              <a class="jcard" href={`/blog/${p.slug}/`}>
+                <span class="jcard__photo">
+                  <Image
+                    src={images[p.image ?? s.image].src}
+                    alt=""
+                    widths={[420, 800, 1200, 1600]}
+                    sizes="(min-width: 900px) 540px, 100vw"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="jcard__body">
+                  <span class="jcard__meta">{p.minutes} min read</span>
+                  <span class="jcard__title">{p.title}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+      </section>
+    )
+  }
 
   <section class="tvisit">
     <div class="wrap tvisit__in">
