@@ -50,7 +50,10 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       <a class="hero__rating" href={site.reviewsUrl} aria-label="Read the Google reviews"><Stars /></a>
       <h1 class="display h-hero">Personalized facials and skincare in <em>Fair Oaks</em></h1>
       <div class="actions">
-        <a class="btn btn--lg" href="/services/">Book your facial <Arrow /></a>
+        <a class="hero__book" href="/services/">
+          Book your facial
+          <span class="hero__book-badge" aria-hidden="true"><Arrow /></span>
+        </a>
       </div>
     </div>
     <div class="hero__art">
@@ -601,9 +604,58 @@ const description = `Facials in Fair Oaks, CA, by licensed esthetician ${site.ow
       margin-top: 6px;
     }
 
-    .hero__text .actions .btn {
+    .hero__text .actions .hero__book {
       width: 100%;
-      justify-content: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* The main button: the gold pill with the dark arrow badge used across the site. */
+  .hero__book {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 66px;
+    padding: 0 9px 0 34px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 20px 38px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .hero__book:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .hero__book-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .hero__book:hover .hero__book-badge {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__book,
+    .hero__book-badge {
+      transition: none;
     }
   }
 

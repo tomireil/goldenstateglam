@@ -87,7 +87,8 @@ const groups: Group[] = [
       price: p.price,
       time: p.sessions,
       deposit: packageDeposit,
-      desc: p.desc,
+      // The card shows the first sentence, whole. The cards have room for a few lines and never cut text off.
+      desc: p.desc.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? p.desc,
       value: p.value,
       image: menuPhoto[p.id]?.image ?? p.image,
       focus: menuPhoto[p.id]?.focus,
@@ -707,11 +708,6 @@ const jsonLd = [
     font-size: 15px;
     line-height: 1.5;
     color: var(--text);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   /* shows that the card opens the treatment's own page; the card's link does the work */
