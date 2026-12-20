@@ -834,7 +834,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     color: var(--muted);
   }
 
-  /* Phones: the portrait sits above the words, and the bar keeps its pill shape with the numbers over their labels. */
+  /* Phones: the portrait sits above the words, and the bar keeps its pill shape, only smaller. */
   @media (max-width: 859.98px) {
     .ahero {
       height: 640px;
@@ -861,25 +861,25 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     }
 
     .abar {
-      margin-top: -40px;
+      margin-top: -30px;
     }
 
     .abar ul {
       width: 100%;
-      padding: 8px 20px;
+      padding: 6px 12px;
     }
 
     .abar li {
-      flex: 1;
-      flex-direction: column;
-      gap: 3px;
-      padding: 6px 6px;
-      font-size: 11.5px;
-      text-align: center;
+      flex: 1 1 auto;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      line-height: 1.2;
     }
 
     .abar strong {
-      font-size: 28px;
+      font-size: 25px;
     }
 
     .ascore {
