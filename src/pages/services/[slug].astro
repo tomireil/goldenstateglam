@@ -401,29 +401,6 @@ const jsonLd = [
     )
   }
 
-  <section class="trev">
-    <div class="wrap trev__in">
-      <h2 class="display h-sub">What clients <em>say about me</em></h2>
-      <div class="trev__grid">
-        <div class="trev__score">
-          <p class="trev__big">{site.rating}</p>
-          <p class="trev__stars" aria-hidden="true">★★★★★</p>
-          <p>on Google, {site.reviewCount} reviews</p>
-          <a href="/reviews/">Read all reviews</a>
-        </div>
-        {
-          reviews.map((r) => (
-            <figure class="trev__card">
-              <p class="trev__stars" aria-hidden="true">★★★★★</p>
-              <blockquote>{r.text}</blockquote>
-              <figcaption>{r.name}, on Google</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="wrap tmore">
     <div class="tmore__head">
       <h2 class="display h-sub">More from <em>the menu</em></h2>
@@ -470,6 +447,29 @@ const jsonLd = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section class="trev">
+    <div class="wrap trev__in">
+      <h2 class="display h-sub">What clients <em>say about me</em></h2>
+      <div class="trev__grid">
+        <div class="trev__score">
+          <p class="trev__big">{site.rating}</p>
+          <p class="trev__stars" aria-hidden="true">★★★★★</p>
+          <p>on Google, {site.reviewCount} reviews</p>
+          <a href="/reviews/">Read all reviews</a>
+        </div>
+        {
+          reviews.map((r) => (
+            <figure class="trev__card">
+              <p class="trev__stars" aria-hidden="true">★★★★★</p>
+              <blockquote>{r.text}</blockquote>
+              <figcaption>{r.name}, on Google</figcaption>
+            </figure>
+          ))
+        }
+      </div>
     </div>
   </section>
 
