@@ -997,7 +997,7 @@ const jsonLd = [
   }
 
   .tsteps__in {
-    padding-block: clamp(52px, 6vw, 88px);
+    padding-block: clamp(52px, 6vw, 88px) calc(clamp(52px, 6vw, 88px) + clamp(28px, 4vw, 56px));
   }
 
   .tsteps__head {
@@ -1224,7 +1224,11 @@ const jsonLd = [
   }
 
   /* ---------- reviews: one slim strip, score on the left, one review at a time ---------- */
+  /* the sand band laps up over the dark band above, with rounded top corners */
   .trev {
+    position: relative;
+    margin-top: calc(clamp(28px, 4vw, 56px) * -1);
+    border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
     background: var(--sand);
   }
 
