@@ -11,6 +11,7 @@ import { site, visitFrom } from '../../data/site';
 import { allCities } from '../../data/places';
 import { bookUrl } from '../../data/booking';
 import { posts } from '../../data/posts';
+import { googleReviews } from '../../data/googleReviews';
 
 export function getStaticPaths() {
   return services.map((service) => {
@@ -40,11 +41,6 @@ const path = `/services/${s.slug}/`;
 const pageUrl = `${site.url}${path}`;
 const category = categories.find((c) => c.id === s.category)!;
 
-const tabs = [
-  { id: 'includes', label: 'What it includes', items: s.includes },
-  { id: 'expect', label: 'What to expect', items: s.expect },
-  { id: 'know', label: 'Good to know', items: s.goodToKnow },
-];
 
 // The service's own questions first, then price and deposit, answered from the booking menu's numbers.
 const priceAnswer = s.price.startsWith('from')
@@ -100,11 +96,6 @@ const faqs: Faq[] = [
       : 'The booking menu does not list a deposit for this service. Whatever the booking screen shows is the one to follow.',
   },
 ];
-const panels = [
-  ...(s.bestFor ? [{ id: 'best', label: 'Best for' }] : []),
-  { id: 'includes', label: 'What’s included' },
-  { id: 'expect', label: 'What to expect' },
-];
 // Turns [text](/path/) in an extra section's paragraphs into links.
 const withLinks = (t: string) =>
   t
@@ -114,6 +105,10 @@ const withLinks = (t: string) =>
       const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
       return m ? { text: m[1], href: m[2] } : part;
     });
+// Three Google reviews for the wall, quoted in full. Short ones only, and a different three on neighbouring pages.
+const shortReviews = googleReviews.filter((r) => r.text.length >= 90 && r.text.length <= 320);
+const at = services.indexOf(s);
+const reviews = [0, 1, 2].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -184,44 +179,45 @@ const jsonLd = [
 ---
 
 <Base path={path} jsonLd={jsonLd} title={title} description={metaDescription} ogImage={ogImage} ogImageAlt={images[s.image].alt}>
-  <section class="shero bg-sand">
-    <div class="wrap shero__in">
-      <div class="shero__text">
-        <h1 class="display h-page">
-          {s.name}{s.term && <em>, {/^[aeiou]/i.test(s.term) ? 'an' : 'a'} {s.term}</em>}
-        </h1>
-        <p class="shero__lead">{s.lead}</p>
-        <div class="book">
-          <div class="book__facts">
-            <span class="book__price">{s.price}</span>
-            <span class="book__meta">
-              <strong>{s.time}</strong>
-              <span>{s.deposit ?? 'No deposit listed'}</span>
-            </span>
-          </div>
-          <div class="actions">
-            <a class="btn" href={bookUrl(s.slug)}>Book now <Arrow /></a>
-            <a class="btn btn--outline" href={site.smsHref}>Text me first</a>
-          </div>
-        </div>
-      </div>
-      <div class="shero__photo">
-        <Image
-          src={images[s.image].src}
-          alt={images[s.image].alt}
-          quality={images[s.image].quality}
-          widths={[520, 800, 1040, 1200, 1600]}
-          sizes="(min-width: 980px) 780px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          style={`object-position: ${s.focus}`}
-        />
-      </div>
+  <section class="thero">
+    <Image
+      class="thero__photo"
+      src={images[s.image].src}
+      alt={images[s.image].alt}
+      quality={images[s.image].quality}
+      widths={[640, 960, 1280, 1600, 2000]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      style={`object-position: ${s.focus}`}
+    />
+    <div class="wrap thero__in">
+      <p class="eyebrow thero__eyebrow">{category.name} · Fair Oaks</p>
+      <h1 class="display thero__title">
+        {s.name}{s.term && <em><span class="sr-only">, </span>{/^[aeiou]/i.test(s.term) ? 'an' : 'a'} {s.term}</em>}
+      </h1>
+      <p class="thero__lead">{s.lead}</p>
     </div>
   </section>
 
-  <section class="wrap sbody">
-    <div class="sabout">
+  <div class="tbar">
+    <div class="tbar__in">
+      <div class="tbar__facts">
+        <span class="tbar__price">{s.price}</span>
+        <span class="tbar__meta">
+          <strong>{s.time}</strong>
+          <span>{s.deposit ?? 'No deposit listed'}</span>
+        </span>
+      </div>
+      <div class="tacts">
+        <a class="gbtn" href={bookUrl(s.slug)}>Book now <span class="gbtn__badge"><Arrow /></span></a>
+        <a class="obtn" href={site.smsHref}>Text me first</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap tabout">
+    <div class="tabout__text">
       {
         s.slug === 'lift-firm-facial' && (
           <p class="sabout__p">The Lift &amp; Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.</p>
@@ -306,75 +302,62 @@ const jsonLd = [
         )
       }
     </div>
+    {
+      bestFor.length > 0 && (
+        <aside class="tbest">
+          <h2 class="tbest__h">Best for</h2>
+          <ul class="fits">
+            {bestFor.map((b) => (
+              <li>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="tbest__ask">
+            Not sure it fits? <a href={site.smsHref}>Text me <Arrow /></a>
+          </p>
+        </aside>
+      )
+    }
+  </section>
 
-    <div class="stabs" data-tabs>
-      <div class="stabs__bar" role="tablist" aria-label="About this service">
+  <section class="tsteps">
+    <div class="wrap tsteps__in">
+      <div class="tsteps__head">
+        <h2 class="display h-sub">What’s in <em>your visit</em></h2>
+        <p>{s.time}, in this order.</p>
+      </div>
+      <ol class="steps">
         {
-          panels.map((t, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-controls={`panel-${t.id}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              tabindex={i === 0 ? 0 : -1}
-            >
-              {t.label}
-            </button>
+          s.includes.map((item, i) => (
+            <li>
+              <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+              {/hydroderm/i.test(item) ? (
+                <a class="steps__x ilink" href="/hydrodermabrasion/">
+                  {item}
+                </a>
+              ) : (
+                <span class="steps__x">{item}</span>
+              )}
+            </li>
           ))
         }
-      </div>
-
-      {
-        bestFor.length > 0 && (
-          <div class="stabs__panel" role="tabpanel" id="panel-best" aria-labelledby="tab-best">
-            <h2 class="sr-only">Best for</h2>
-            <ul class="fits">
-              {bestFor.map((b) => (
-                <li>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
-      <div
-        class="stabs__panel"
-        role="tabpanel"
-        id="panel-includes"
-        aria-labelledby="tab-includes"
-        hidden={bestFor.length > 0}
-      >
-        <h2 class="sr-only">What’s included</h2>
-        <ol class="steps">
-          {
-            s.includes.map((item, i) => (
-              <li>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                {/hydroderm/i.test(item) ? (
-                  <a class="ilink" href="/hydrodermabrasion/">
-                    {item}
-                  </a>
-                ) : (
-                  item
-                )}
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <div class="stabs__panel" role="tabpanel" id="panel-expect" aria-labelledby="tab-expect" hidden>
-        <h2 class="sr-only">What to expect</h2>
-        <ul class="ticks">
-          {s.expect.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
+      </ol>
     </div>
+  </section>
 
-    <div class="scard">
-      <h2>Good to know</h2>
-      <ul>
+  <section class="wrap tafter">
+    <div class="tcard tcard--dark">
+      <p class="eyebrow">After your visit</p>
+      <h2 class="display">What to <em>expect</em></h2>
+      <ul class="ticks">
+        {s.expect.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="tcard">
+      <p class="eyebrow">Before you come</p>
+      <h2 class="display">Good to <em>know</em></h2>
+      <ul class="checks">
         {s.goodToKnow.map((item) => <li>{item}</li>)}
       </ul>
     </div>
@@ -383,7 +366,7 @@ const jsonLd = [
   {
     s.slug === 'back-reset' && (
       <section>
-        <div class="wrap soptions stack" style="gap: 16px">
+        <div class="wrap"><div class="soptions stack" style="gap: 16px">
           <h2 class="display h-sub">Back Reset or Clear Skin Facial?</h2>
           <p class="sabout__p">
             Both are $160, and both are for breakouts, so it helps to know which one is for where. The Back Reset is
@@ -398,7 +381,7 @@ const jsonLd = [
             Both are cosmetic skincare. For severe or painful acne, see a dermatologist first, and tell me if you use
             prescription acne medication.
           </p>
-        </div>
+        </div></div>
       </section>
     )
   }
@@ -406,7 +389,7 @@ const jsonLd = [
   {
     s.options && (
       <section>
-        <div class="wrap soptions stack" style="gap: 28px">
+        <div class="wrap"><div class="soptions stack" style="gap: 28px">
           <h2 class="display h-section">
             Choose your <em>peel</em>
           </h2>
@@ -424,7 +407,7 @@ const jsonLd = [
               </article>
             ))}
           </div>
-        </div>
+        </div></div>
       </section>
     )
   }
@@ -432,56 +415,55 @@ const jsonLd = [
   {
     s.distinct && (
       <section>
-        <div class="wrap soptions stack" style="gap: 16px">
+        <div class="wrap"><div class="soptions stack" style="gap: 16px">
           <h2 class="display h-sub">{s.distinct.heading}</h2>
           {s.distinct.paragraphs.map((p) => (
             <p class="sabout__p">
               {withLinks(p).map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}
             </p>
           ))}
-        </div>
+        </div></div>
       </section>
     )
   }
 
-  <section class="sband sband--round bg-sand">
-    <div class="wrap sband__in sfaq">
-      <h2 class="display h-sub">Common <em>questions</em></h2>
-      <FaqList items={faqs} />
+  <section class="trev">
+    <div class="wrap trev__in">
+      <h2 class="display h-sub">What clients <em>say about me</em></h2>
+      <div class="trev__grid">
+        <div class="trev__score">
+          <p class="trev__big">{site.rating}</p>
+          <p class="trev__stars" aria-hidden="true">★★★★★</p>
+          <p>on Google, {site.reviewCount} reviews</p>
+          <a href="/reviews/">Read all reviews</a>
+        </div>
+        {
+          reviews.map((r) => (
+            <figure class="trev__card">
+              <p class="trev__stars" aria-hidden="true">★★★★★</p>
+              <blockquote>{r.text}</blockquote>
+              <figcaption>{r.name}, on Google</figcaption>
+            </figure>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="sband sband--round svisit">
-    <div class="wrap sband__in svisit__in">
-      <div class="svisit__text">
-        <h2 class="display h-sub">Visiting the <em>studio</em></h2>
-        <p>Every visit is at my one studio in Fair Oaks. {visitFrom}</p>
-        <div class="actions">
-          <a class="btn" href={site.mapsUrl}>Directions</a>
-          <a class="btn btn--outline" href="/areas/">Drive times</a>
-        </div>
+  <section class="tfaq">
+    <div class="wrap tfaq__in">
+      <div class="tfaq__side">
+        <h2 class="display h-sub">Common <em>questions</em></h2>
+        <p>Still not sure this is the one for your skin? Text me before you book and I’ll tell you.</p>
+        <a class="obtn" href={site.smsHref}>Text me a question</a>
       </div>
-      <ul class="svisit__facts">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-          <span>{site.fullAddress}</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-          <span>{site.hoursShort}</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
-          <span>Free parking on site</span>
-        </li>
-      </ul>
+      <FaqList items={faqs} />
     </div>
   </section>
 
   {
     related.length > 0 && (
-      <section class="sband">
-        <div class="wrap sband__in sjournal">
+      <section class="wrap sjournal">
           <h2 class="display h-sub">From <em>the journal</em></h2>
           <div class="sjournal__grid">
             {related.map((p) => (
@@ -502,42 +484,70 @@ const jsonLd = [
               </a>
             ))}
           </div>
-        </div>
       </section>
     )
   }
 
-  <section class="sband sband--round bg-sand">
-    <div class="wrap sband__in">
-      <div class="smore__head">
-        <h2 class="display h-sub">More from <em>the menu</em></h2>
-        <a class="smore__all" href="/services/">
-          All {services.length} <Arrow />
-        </a>
-      </div>
-      <div class="smore">
-        {
-          others.map((o) => (
-            <a class="mtile" href={`/services/${o.slug}/`}>
+  <section class="wrap tmore">
+    <div class="tmore__head">
+      <h2 class="display h-sub">More from <em>the menu</em></h2>
+      <a class="tlink" href="/services/">See all services and prices <Arrow /></a>
+    </div>
+    <div class="tmore__row">
+      {
+        others.map((o) => (
+          <article class="mc">
+            <a class="mc__ph" href={`/services/${o.slug}/`} tabindex="-1" aria-hidden="true">
               <Image
                 src={images[o.image].src}
                 alt=""
                 quality={images[o.image].quality}
-                widths={[400, 800, 1200, 1600]}
-                sizes="(min-width: 980px) 570px, 70vw"
+                widths={[420, 640, 960]}
+                sizes="(min-width: 980px) 390px, 82vw"
                 loading="lazy"
                 style={`object-position: ${o.focus}`}
               />
-              <span class="mtile__text">
-                <strong>{o.name}</strong>
-                <span>
-                  {o.price} · {o.time}
-                </span>
-              </span>
+              <span class="mc__time">{o.time}</span>
             </a>
-          ))
-        }
+            <div class="mc__body">
+              <h3><a href={`/services/${o.slug}/`}>{o.name}</a></h3>
+              <p class="mc__lead">{o.lead}</p>
+              <a class="mc__more" href={`/services/${o.slug}/`} tabindex="-1" aria-hidden="true">Details <Arrow /></a>
+              <div class="mc__ft">
+                <p class="mc__price">
+                  {o.price}
+                  {o.deposit && <small>{o.deposit}</small>}
+                </p>
+                <a class="mc__book" href={bookUrl(o.slug)} rel="nofollow">Book<span class="sr-only">: {o.name}</span> <Arrow /></a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="tvisit">
+    <div class="wrap tvisit__in">
+      <div class="tvisit__text">
+        <h2 class="display h-sub">Visiting <em>the studio</em></h2>
+        <p>Every visit is at my one studio in Fair Oaks. {visitFrom}</p>
+        <p class="tvisit__links"><a href={site.mapsUrl}>Directions</a><a href="/areas/">Drive times</a></p>
       </div>
+      <ul class="st__facts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+          <span>{site.fullAddress}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+          <span>{site.hoursShort}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+          <span>Free parking on site</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -549,61 +559,103 @@ const jsonLd = [
 </Base>
 
 <style>
-  /* ---------- top: what it is, the price, and the Book button ---------- */
-  .shero {
+  /* ---------- top: dark photo hero, as on the services page ---------- */
+  .thero {
+    position: relative;
+    height: clamp(500px, 64svh, 620px);
+    overflow: hidden;
     border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    background: var(--ink);
+    color: #fff;
   }
 
-  .shero__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 22px clamp(32px, 6vw, 80px);
-    padding-block: clamp(20px, 3vw, 44px) clamp(24px, 3.4vw, 48px);
+  .thero :global(.thero__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .shero__text {
-    flex: 1 1 420px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  /* darker on the left and along the bottom, where the words sit */
+  .thero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(43, 26, 23, 0.88) 0, rgba(43, 26, 23, 0.6) 42%, rgba(43, 26, 23, 0.1) 80%),
+      linear-gradient(0deg, rgba(43, 26, 23, 0.55), rgba(43, 26, 23, 0) 45%);
   }
 
-  .shero__lead {
-    max-width: 48ch;
+  .thero__in {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 clamp(96px, 10vw, 124px);
+    display: grid;
+    gap: 18px;
+  }
+
+  .thero__eyebrow {
+    color: var(--champagne);
+  }
+
+  .thero__title {
+    font-size: clamp(48px, 6.4vw, 92px);
+    line-height: 0.95;
+    color: #fff;
+  }
+
+  .thero__title :global(em) {
+    display: block;
+    color: var(--champagne);
+  }
+
+  .thero__lead {
+    max-width: 44ch;
     font-size: 18px;
-    color: var(--text-strong);
+    color: #efe4d6;
   }
 
-  .book {
+  /* ---------- the booking bar on the hero's edge; on desktop it stays under the menu ---------- */
+  .tbar {
+    position: sticky;
+    top: calc(var(--header-h, 77px) + 10px);
+    z-index: 20;
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 520px;
-    margin-top: 6px;
-    padding: 18px 20px 20px;
-    border-radius: 24px;
-    background: var(--ivory);
-    border: 1px solid var(--line);
+    justify-content: center;
+    margin-top: -44px;
+    padding-inline: 14px;
+    pointer-events: none;
   }
 
-  .book__facts {
+  .tbar__in {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 10px 10px 10px 30px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    box-shadow: 0 22px 44px -22px rgba(43, 26, 23, 0.45);
+  }
+
+  .tbar__facts {
     display: flex;
     align-items: center;
     gap: 16px;
   }
 
-  .book__price {
+  .tbar__price {
     font-family: var(--serif);
-    font-size: clamp(38px, 5vw, 52px);
+    font-size: 42px;
     line-height: 1;
     font-variant-numeric: lining-nums;
     color: var(--ink);
     white-space: nowrap;
   }
 
-  .book__meta {
+  .tbar__meta {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -614,152 +666,159 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
-  .book__meta strong {
+  .tbar__meta strong {
     font-weight: 500;
     font-size: 16px;
     color: var(--ink);
   }
 
-  .shero__photo {
-    position: relative;
-    flex: 1 1 360px;
-    min-width: 0;
-    aspect-ratio: 4 / 3;
-    border-radius: 28px;
-    overflow: hidden;
-    background: var(--sand-deep);
+  .tacts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  .shero__photo :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  /* gold pill with a dark arrow badge, as on the About page */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 58px;
+    padding: 0 7px 0 26px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
   }
 
-  /* ---------- the content ---------- */
-  .sbody {
+  .gbtn:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .gbtn__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .gbtn:hover .gbtn__badge {
+    transform: translateX(3px);
+  }
+
+  .obtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 0 26px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 16px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+
+  .obtn:hover {
+    background: var(--sand);
+  }
+
+  /* ---------- what it is, and who it's for ---------- */
+  .tabout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 48px);
-    padding-block: clamp(28px, 4vw, 56px) clamp(36px, 5vw, 64px);
+    gap: clamp(28px, 6vw, 96px);
+    padding-block: clamp(48px, 7vw, 96px);
   }
 
-  .sabout {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  .sabout__p {
-    max-width: 62ch;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--text-strong);
-  }
-
-  /* three tabs on one line */
-  .stabs {
+  .tabout__text {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    min-width: 0;
   }
 
-  .stabs__bar {
-    display: grid;
-    grid-auto-flow: column;
-    /* each tab is as wide as its label needs, so the long ones aren't squeezed */
-    grid-auto-columns: auto;
-    justify-content: space-between;
-    gap: 2px;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--sand);
-  }
-
-  .stabs__bar button {
-    min-height: 44px;
-    padding: 0 clamp(9px, 3.4vw, 22px);
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    font: inherit;
-    font-size: clamp(12.5px, 3.4vw, 15.5px);
-    line-height: 1.1;
-    white-space: nowrap;
+  .tabout__text .sabout__p {
+    max-width: 58ch;
+    font-size: 17.5px;
+    line-height: 1.65;
     color: var(--text-strong);
-    cursor: pointer;
-    transition:
-      background 0.25s ease,
-      color 0.25s ease;
   }
 
-  .stabs__bar button[aria-selected='true'] {
-    background: var(--ink);
-    color: var(--ivory);
+  /* the opening paragraph is set larger, in the serif */
+  .tabout__text > .sabout__p:first-child {
+    font-family: var(--serif);
+    font-size: clamp(25px, 2.4vw, 32px);
+    line-height: 1.3;
+    color: var(--ink);
   }
 
-  .stabs__panel {
-    animation: stab-in 0.3s ease;
+  .tabout__text .muted {
+    max-width: 60ch;
+    font-size: 15px;
   }
 
-  @keyframes stab-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .stabs__panel {
-      animation: none;
-    }
-  }
-
-  /* the tabs and their content sit together in one sand card */
-  .stabs {
-    gap: 14px;
-    padding: 14px 14px 16px;
+  .tbest {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
     border-radius: 28px;
     background: var(--sand);
   }
 
-  .stabs .stabs__bar {
-    background: var(--ivory);
+  .tbest__h {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze);
   }
 
-  /* best for: one row each, with a gold tick */
   .fits {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .fits li {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-height: 56px;
-    padding: 8px 16px 8px 8px;
-    border-radius: 18px;
-    background: var(--cream);
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 18px 0 8px;
     border: 1px solid var(--line);
-    line-height: 1.3;
+    border-radius: 999px;
+    background: var(--cream);
+    line-height: 1.25;
     color: var(--ink);
   }
 
   .fits li::before {
     content: '';
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b1a17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
-        center / 20px no-repeat,
+        center / 16px no-repeat,
       var(--champagne);
   }
 
@@ -767,107 +826,161 @@ const jsonLd = [
     text-transform: uppercase;
   }
 
+  .tbest__ask {
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .tbest__ask a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bronze);
+  }
+
+  /* ---------- the steps, as numbered cards on a sand band ---------- */
+  .tsteps {
+    border-radius: clamp(28px, 4vw, 56px);
+    background: var(--sand);
+  }
+
+  .tsteps__in {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: clamp(52px, 7vw, 96px);
+  }
+
+  .tsteps__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8px 20px;
+  }
+
+  .tsteps__head p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--bronze);
+  }
+
   .steps {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .steps li {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 56px;
-    padding: 8px 16px 8px 8px;
-    border-radius: 18px;
-    background: var(--cream);
+    flex-direction: column;
+    gap: 22px;
+    min-height: 150px;
+    padding: 22px;
     border: 1px solid var(--line);
-    line-height: 1.3;
-    color: var(--ink);
+    border-radius: 24px;
+    background: var(--cream);
   }
 
-  .steps li span {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--sand);
+  .steps__n {
     font-family: var(--serif);
-    font-size: 17px;
+    font-size: 40px;
+    line-height: 1;
     font-variant-numeric: lining-nums;
     color: #7a551d;
   }
 
-  /* what to expect: light rows with a small gold star */
-  .ticks {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .steps__x {
+    margin-top: auto;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--ink);
   }
 
-  .ticks li {
+  /* ---------- after the visit / before you come ---------- */
+  .tafter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-block: clamp(48px, 6vw, 88px);
+  }
+
+  .tcard {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 56px;
-    padding: 10px 16px 10px 8px;
-    border-radius: 18px;
-    background: var(--cream);
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(26px, 3.4vw, 44px);
     border: 1px solid var(--line);
-    line-height: 1.4;
+    border-radius: 30px;
+    background: var(--cream);
+    color: var(--text-strong);
+  }
+
+  .tcard .eyebrow {
+    font-size: 12px;
+    color: var(--bronze);
+  }
+
+  .tcard h2 {
+    font-size: clamp(28px, 2.8vw, 38px);
+    line-height: 1.08;
     color: var(--ink);
+  }
+
+  .tcard h2 :global(em) {
+    color: var(--bronze);
+  }
+
+  .tcard--dark {
+    border-color: var(--ink);
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--on-dark);
+  }
+
+  .tcard--dark .eyebrow,
+  .tcard--dark h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .tcard--dark h2 {
+    color: var(--ivory);
+  }
+
+  .ticks,
+  .checks {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ticks li,
+  .checks li {
+    position: relative;
+    padding-left: 34px;
+    font-size: 16.5px;
+    line-height: 1.55;
   }
 
   .ticks li::before {
     content: '';
-    flex: none;
-    align-self: flex-start;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237a551d'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
-        center / 20px no-repeat,
-      var(--sand);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8cfa6'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
+      center / 20px no-repeat;
   }
 
-  .scard {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: clamp(22px, 3vw, 32px);
-    border-radius: 24px;
-    background: var(--sand);
-    color: var(--text-strong);
-  }
-
-  .scard h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(26px, 2.6vw, 32px);
-    line-height: 1.1;
-    color: var(--ink);
-  }
-
-  .scard ul {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .scard li {
-    position: relative;
-    padding-left: 26px;
-    line-height: 1.5;
-  }
-
-  .scard li::before {
+  .checks li::before {
     content: '';
     position: absolute;
-    left: 2px;
-    top: 0.5em;
+    left: 3px;
+    top: 0.45em;
     width: 12px;
     height: 7px;
     border-left: 2px solid var(--bronze);
@@ -875,215 +988,182 @@ const jsonLd = [
     transform: rotate(-45deg);
   }
 
-  .scard--dark {
-    background: var(--ink);
-    color: rgb(255 255 255 / 0.9);
-  }
-
-  .scard--dark h2 {
-    color: var(--ivory);
-  }
-
-  .scard--dark li::before {
-    border-color: var(--champagne);
-  }
-
-  /* ---------- the bands under the content: each a different colour ---------- */
-  .sband__in {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-block: clamp(36px, 5vw, 64px);
-  }
-
-  /* coloured bands are rounded blocks, like the bands on the homepage */
-  .sband--round {
-    border-radius: clamp(28px, 4vw, 56px);
-  }
-
-  .sband--round + .sband--round {
-    margin-top: clamp(10px, 1.4vw, 16px);
-  }
-
-  .smore__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .smore__all {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--ivory);
-    font-size: 15px;
-    text-decoration: none;
-  }
-
-  /* photo tiles: one swipe row on phones, three across on desktop */
-  .smore {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-  }
-
-  .smore::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mtile {
-    position: relative;
-    flex: 0 0 68%;
-    aspect-ratio: 1 / 1.05;
-    border-radius: 24px;
-    overflow: hidden;
-    background: var(--ink);
-    color: #fff;
-    text-decoration: none;
-    scroll-snap-align: start;
-  }
-
-  .mtile :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .mtile:hover :global(img) {
-    transform: scale(1.04);
-  }
-
-  .mtile::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(27 16 14 / 0.88) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
-  }
-
-  .mtile__text {
-    position: absolute;
-    inset: auto 20px 18px;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 15px;
-  }
-
-  .mtile__text strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 26px;
-    line-height: 1.1;
-  }
-
-  @media (min-width: 900px) {
-    .smore {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
-    }
-
-    .mtile {
-      aspect-ratio: 4 / 3.4;
-    }
-  }
-
+  /* ---------- the extra sections some services have (comparison, peel choices) ---------- */
   .soptions {
-    padding-block: clamp(8px, 2vw, 24px) clamp(36px, 5vw, 64px);
+    margin-bottom: clamp(48px, 6vw, 88px);
+    padding: clamp(26px, 3.4vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--cream);
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
   }
 
-  .sfaq :global(.faq) {
-    max-width: 860px;
+  .sabout__p {
+    max-width: 62ch;
+    font-size: 17.5px;
+    line-height: 1.6;
+    color: var(--text-strong);
   }
 
-  .svisit {
-    background: var(--ink);
-    color: rgb(255 255 255 / 0.86);
-  }
-
-  .svisit__in {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 28px clamp(32px, 6vw, 88px);
-  }
-
-  .svisit__text {
-    flex: 1 1 360px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 16px;
   }
 
-  .svisit h2 {
-    color: var(--ivory);
-  }
-
-  .svisit h2 :global(em) {
-    color: var(--champagne);
-  }
-
-  .svisit .btn {
-    background: var(--champagne);
-    border-color: var(--champagne);
-    color: var(--ink);
-  }
-
-  .svisit .btn--outline {
-    background: transparent;
-    border-color: rgb(255 255 255 / 0.5);
-    color: var(--ivory);
-  }
-
-  .svisit__facts {
-    flex: 1 1 320px;
-    min-width: 0;
+  .option {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    padding: 26px;
+    border-radius: 24px;
+    background: var(--sand);
+    color: var(--text);
   }
 
-  .svisit__facts li {
+  .option h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .option__price {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--bronze);
+  }
+
+  /* ---------- review wall on a dark band ---------- */
+  .trev {
+    border-radius: clamp(28px, 4vw, 56px);
+    background: linear-gradient(180deg, #3a2520, var(--ink) 70%);
+    color: var(--on-dark);
+  }
+
+  .trev__in {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 16px 12px 12px;
-    border-radius: 18px;
-    background: rgb(255 255 255 / 0.06);
+    flex-direction: column;
+    gap: 32px;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .trev h2 {
     color: var(--ivory);
+  }
+
+  .trev h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .trev__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .trev__score {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .trev__big {
+    font-family: var(--serif);
+    font-size: 72px;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+
+  .trev__stars {
+    font-size: 15px;
+    letter-spacing: 0.2em;
+  }
+
+  .trev__score a {
+    margin-top: auto;
+    padding-top: 12px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: inherit;
+  }
+
+  .trev__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid rgba(232, 207, 166, 0.18);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ivory);
+  }
+
+  .trev__card .trev__stars {
+    color: var(--champagne);
+  }
+
+  .trev__card blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 20px;
     line-height: 1.35;
   }
 
-  .svisit__facts svg {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    padding: 9px;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.08);
-    fill: none;
-    stroke: var(--champagne);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .trev__card figcaption {
+    margin-top: auto;
+    font-size: 13px;
+    color: var(--on-dark);
+  }
+
+  /* ---------- questions: heading on the left, answers on the right ---------- */
+  .tfaq {
+    margin-top: clamp(10px, 1.4vw, 16px);
+    border-radius: clamp(28px, 4vw, 56px);
+    background: var(--sand);
+  }
+
+  .tfaq__in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .tfaq__side {
+    position: sticky;
+    top: calc(var(--header-h, 77px) + 120px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .tfaq__side p {
+    max-width: 34ch;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+
+  .tfaq__side .obtn {
+    min-height: 52px;
+  }
+
+  /* ---------- journal ---------- */
+  .sjournal {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: clamp(56px, 7vw, 96px);
   }
 
   .sjournal__grid {
@@ -1095,17 +1175,17 @@ const jsonLd = [
   .jcard {
     display: flex;
     flex-direction: column;
-    border-radius: 22px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
     overflow: hidden;
     background: var(--cream);
-    border: 1px solid var(--line);
     color: var(--ink);
     text-decoration: none;
   }
 
   .jcard__photo {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--sand);
   }
@@ -1132,20 +1212,375 @@ const jsonLd = [
 
   .jcard__meta {
     font-size: 12px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--text-strong);
+    color: var(--bronze);
   }
 
   .jcard__title {
     font-family: var(--serif);
-    font-size: 23px;
-    line-height: 1.15;
+    font-size: 22px;
+    line-height: 1.18;
+  }
+
+  /* ---------- more from the menu: the services page's photo cards ---------- */
+  .tmore {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .tmore__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 20px;
+  }
+
+  .tlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--bronze);
+    text-decoration: none;
+  }
+
+  .tmore__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--cream);
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
+  }
+
+  .mc__ph {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  .mc__ph :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .mc:hover .mc__ph :global(img) {
+    transform: scale(1.04);
+  }
+
+  .mc__time {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--cream);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .mc__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 14px 10px;
+  }
+
+  .mc h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.1;
+  }
+
+  .mc h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mc__lead {
+    font-size: 14.5px;
+    color: var(--text-strong);
+  }
+
+  .mc__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--bronze);
+    text-decoration: none;
+  }
+
+  .mc__ft {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mc__price {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .mc__price small {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .mc__book {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+
+  /* ---------- visiting the studio, on the gold band ---------- */
+  .tvisit {
+    border-radius: clamp(28px, 4vw, 56px);
+    background: linear-gradient(180deg, #f1e2c6, #ecd9b8);
+  }
+
+  .tvisit__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .tvisit__text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tvisit__text p {
+    max-width: 52ch;
+    color: var(--text-strong);
+  }
+
+  .tvisit__links {
+    display: flex;
+    gap: 22px;
+  }
+
+  .tvisit__links a {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: #6f4c17;
+  }
+
+  .st__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .st__facts li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .st__facts svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
   }
 
   .sdisclaimer {
     max-width: 70ch;
     padding-block: clamp(28px, 4vw, 44px);
+  }
+
+  @media (min-width: 980px) {
+    .thero__title {
+      white-space: nowrap;
+    }
+
+    .tabout {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 979.98px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trev__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 799.98px) {
+    .thero {
+      height: auto;
+      min-height: 540px;
+    }
+
+    .thero::after {
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.92) 0, rgba(43, 26, 23, 0.55) 50%, rgba(43, 26, 23, 0.15) 80%);
+    }
+
+    .thero__in {
+      inset: auto 0 92px;
+    }
+
+    .thero__title {
+      font-size: clamp(42px, 12vw, 54px);
+    }
+
+    .thero__lead {
+      font-size: 16.5px;
+    }
+
+    /* the bar becomes a card under the photo, and doesn't follow the page */
+    .tbar {
+      position: relative;
+      top: auto;
+      z-index: 5;
+      margin-top: -56px;
+    }
+
+    .tbar__in {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      padding: 20px 14px 14px;
+      border-radius: 28px;
+    }
+
+    .tbar__facts {
+      padding-left: 6px;
+    }
+
+    /* Book now and Text me first share one row, 60/40 */
+    .tacts .gbtn {
+      flex: 6;
+      min-width: 0;
+      padding-left: 20px;
+      font-size: 15.5px;
+    }
+
+    .tacts .obtn {
+      flex: 4;
+      min-width: 0;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+
+    .tafter,
+    .tvisit__in,
+    .tfaq__in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps li {
+      min-height: 120px;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .steps__n {
+      font-size: 32px;
+    }
+
+    .steps__x {
+      font-size: 15.5px;
+    }
+
+    .trev__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* phones show the score and two reviews */
+    .trev__card:nth-child(n + 4) {
+      display: none;
+    }
+
+    .tfaq__side {
+      position: static;
+    }
+
+    .tmore__row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+
+    .tmore__row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mc {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
   }
 
   @media (max-width: 699.98px) {
@@ -1168,289 +1603,12 @@ const jsonLd = [
     }
   }
 
-  @media (max-width: 699.98px) {
-    .shero__photo {
-      aspect-ratio: 16 / 10;
+  @media (prefers-reduced-motion: reduce) {
+    .gbtn,
+    .gbtn__badge,
+    .jcard__photo :global(img),
+    .mc__ph :global(img) {
+      transition: none;
     }
-  }
-
-  @media (min-width: 980px) {
-    .sbody {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      column-gap: clamp(40px, 6vw, 88px);
-      align-items: start;
-    }
-
-    .sbody > .scard {
-      grid-column: 1 / -1;
-    }
-  }
-
-  .detail {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 48px clamp(36px, 5vw, 72px);
-    padding-block: clamp(20px, 3vw, 36px) var(--section);
-  }
-
-  .detail__text {
-    flex: 1 1 520px;
-    min-width: 0;
-  }
-
-  .best {
-    color: var(--text-strong);
-  }
-
-  .best span {
-    margin-right: 8px;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .detail__aside {
-    flex: 1 1 380px;
-    min-width: 0;
-    max-width: 520px;
-    margin-inline: auto;
-  }
-
-  .detail__aside :global(.detail__photo) {
-    width: 100%;
-    height: clamp(360px, 44vw, 520px);
-    object-fit: cover;
-  }
-
-  .detail__book {
-    position: relative;
-    margin: -90px clamp(12px, 2vw, 24px) 0;
-    padding: clamp(22px, 3vw, 30px) clamp(20px, 3vw, 32px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .detail__price {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .detail__price span {
-    font-family: var(--serif);
-    font-size: clamp(44px, 5vw, 56px);
-    line-height: 1;
-    color: var(--bronze);
-  }
-
-  .detail__price--words {
-    flex-wrap: wrap;
-    gap: 6px 16px;
-  }
-
-  .detail__price small {
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .detail__where {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 16px;
-    color: var(--text);
-  }
-
-  .tabs {
-    margin-top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .tabs__bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 34px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .tabs__bar button {
-    min-height: 52px;
-    padding: 0 0 10px;
-    margin-bottom: -1px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    font-family: var(--serif);
-    font-size: clamp(21px, 2.2vw, 26px);
-    color: var(--muted);
-  }
-
-  .tabs__bar button[aria-selected='true'] {
-    color: var(--ink);
-    border-bottom-color: var(--gold);
-  }
-
-  .tabs__panel {
-    min-height: 190px;
-  }
-
-  .options {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 20px;
-  }
-
-  .option {
-    padding: 28px;
-    background: var(--cream);
-    border-radius: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    color: var(--text);
-  }
-
-  .option h3 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 27px;
-    line-height: 1.05;
-    color: var(--ink);
-  }
-
-  .option__price {
-    font-family: var(--serif);
-    font-size: 24px;
-    color: var(--bronze);
-  }
-
-  .extra {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-    gap: 48px clamp(40px, 6vw, 80px);
-    align-items: start;
-  }
-
-  .journal-links {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-bottom: var(--section);
-  }
-
-  .journal-links ul {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
-
-  .journal-links li {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .journal-links a {
-    display: flex;
-    align-items: center;
-    min-height: 56px;
-    padding-block: 12px;
-    font-size: 18px;
-    text-decoration: none;
-  }
-
-  .journal-links a:hover {
-    color: var(--bronze);
-  }
-
-  .others__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 40px;
-  }
-
-  .others {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 28px;
-  }
-
-  .other {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    text-decoration: none;
-  }
-
-  .other__photo {
-    display: block;
-    height: 300px;
-    border-radius: 24px;
-    overflow: hidden;
-  }
-
-  .other__photo :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-  }
-
-  .other:hover .other__photo :global(img) {
-    transform: scale(1.04);
-  }
-
-  .other__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-  }
-
-  .other__name {
-    font-family: var(--serif);
-    font-size: 28px;
-    line-height: 1.05;
-  }
-
-  .other__meta {
-    flex: none;
-    font-size: 15px;
-    color: var(--text);
   }
 </style>
-
-<script>
-  // Tabs. All three lists are in the HTML; without this script the first one shows.
-  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-
-    function select(index: number, focus = false) {
-      tabs.forEach((t, i) => {
-        t.setAttribute('aria-selected', String(i === index));
-        t.tabIndex = i === index ? 0 : -1;
-      });
-      panels.forEach((p, i) => (p.hidden = i !== index));
-      if (focus) tabs[index].focus();
-    }
-
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i));
-      t.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
-        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
-      });
-    });
-  });
-</script>
