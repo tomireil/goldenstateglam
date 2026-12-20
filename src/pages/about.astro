@@ -65,7 +65,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 
   <section class="wrap astory">
     <p class="astory__quote">
-      <span aria-hidden="true">“</span>You don’t need to know the treatment name before you ask me about it.”
+      <span aria-hidden="true">“</span>You don’t need to know the treatment name before you ask me about it.<span class="astory__end" aria-hidden="true">”</span>
     </p>
     <div class="astory__text">
       <p>Maybe this would be your first facial. Or maybe you’ve had one before and want something different this time.</p>
@@ -411,6 +411,15 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     font-size: 1.9em;
     line-height: 1;
     color: var(--bronze);
+  }
+
+  /* the closing mark matches the opening one and sits on the last line without pushing it down */
+  .astory__quote .astory__end {
+    display: inline;
+    height: auto;
+    margin-left: 0.08em;
+    line-height: 0;
+    vertical-align: -0.24em;
   }
 
   .astory__text {
