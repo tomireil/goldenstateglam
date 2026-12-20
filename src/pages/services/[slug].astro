@@ -232,10 +232,6 @@ const jsonLd = [
           <strong>{s.time}</strong>
           <span>{s.deposit ?? 'No deposit listed'}</span>
         </span>
-        <a class="tbar__rate" href="/reviews/">
-          <strong><span aria-hidden="true">★</span> {site.rating}</strong>
-          <span>{site.reviewCount} Google reviews</span>
-        </a>
       </div>
       <div class="tacts">
         <a class="gbtn" href={bookUrl(s.slug)}>Book now <span class="gbtn__badge"><Arrow /></span></a>
@@ -2288,57 +2284,6 @@ const jsonLd = [
     .tvisit .st__facts li {
       padding: 16px 2px;
       font-size: 20px;
-    }
-  }
-
-  /* the Google rating, beside the price */
-  .tbar__rate {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-left: 16px;
-    border-left: 1px solid var(--line);
-    font-size: 14px;
-    line-height: 1.35;
-    color: var(--text-strong);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .tbar__rate strong {
-    font-weight: 500;
-    font-size: 16px;
-    color: var(--ink);
-  }
-
-  .tbar__rate strong span {
-    color: #a9803f;
-  }
-
-  .tbar__rate:hover span:last-child {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 799.98px) {
-    /* on phones the rating is its own line under the price */
-    .tbar__facts {
-      flex-wrap: wrap;
-      row-gap: 12px;
-    }
-
-    .tbar__meta {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .tbar__rate {
-      flex: 0 0 100%;
-      flex-direction: row;
-      align-items: baseline;
-      gap: 8px;
-      padding: 12px 0 0;
-      border-left: 0;
-      border-top: 1px solid var(--line);
     }
   }
 
