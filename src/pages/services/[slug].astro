@@ -109,6 +109,8 @@ const withLinks = (t: string) =>
 const shortReviews = googleReviews.filter((r) => r.text.length >= 90 && r.text.length <= 320);
 const at = services.indexOf(s);
 const reviews = [0, 1, 2].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
+// The visit length as a bare number for the menu card, e.g. '75 min' → '75'.
+const minutes = s.time.replace(/\s*min.*$/, '');
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -323,26 +325,34 @@ const jsonLd = [
 
   <section class="tsteps">
     <div class="wrap tsteps__in">
-      <div class="tsteps__head">
-        <h2 class="display h-sub">What’s in <em>your visit</em></h2>
-        <p>{s.time}, in this order.</p>
+      <div class="tmenu">
+        <div class="tmenu__page tmenu__cover">
+          <span class="tmenu__seal" aria-hidden="true">G</span>
+          <h2 class="display h-sub">What’s in <em>your visit</em></h2>
+          <p class="tmenu__min">{minutes}<small>minutes, in this order</small></p>
+          <p class="tmenu__price">{s.price}{s.deposit && <> · {s.deposit}</>}</p>
+          <a class="gbtn" href={bookUrl(s.slug)}>Book now <span class="gbtn__badge"><Arrow /></span></a>
+        </div>
+        <div class="tmenu__page tmenu__list">
+          <ol class="steps">
+            {
+              s.includes.map((item, i) => (
+                <li>
+                  {/hydroderm/i.test(item) ? (
+                    <a class="steps__x ilink" href="/hydrodermabrasion/">
+                      {item}
+                    </a>
+                  ) : (
+                    <span class="steps__x">{item}</span>
+                  )}
+                  <span class="steps__dots" aria-hidden="true" />
+                  <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
       </div>
-      <ol class="steps">
-        {
-          s.includes.map((item, i) => (
-            <li>
-              <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
-              {/hydroderm/i.test(item) ? (
-                <a class="steps__x ilink" href="/hydrodermabrasion/">
-                  {item}
-                </a>
-              ) : (
-                <span class="steps__x">{item}</span>
-              )}
-            </li>
-          ))
-        }
-      </ol>
     </div>
   </section>
 
@@ -841,64 +851,145 @@ const jsonLd = [
     color: var(--bronze);
   }
 
-  /* ---------- the steps, as numbered cards on a sand band ---------- */
+  /* ---------- the steps, as an opened two-page menu on a sand band ---------- */
   .tsteps {
     border-radius: clamp(28px, 4vw, 56px);
     background: var(--sand);
   }
 
   .tsteps__in {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
     padding-block: clamp(52px, 7vw, 96px);
   }
 
-  .tsteps__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: 8px 20px;
+  .tmenu {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    max-width: 1060px;
+    margin-inline: auto;
+    border-radius: 34px;
+    background: var(--cream);
+    box-shadow: 0 50px 80px -50px rgba(43, 26, 23, 0.75);
   }
 
-  .tsteps__head p {
+  /* the fold down the middle */
+  .tmenu::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42.5%;
+    width: 60px;
+    margin-left: -30px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(43, 26, 23, 0.07) 48%,
+      rgba(43, 26, 23, 0.1) 50%,
+      rgba(43, 26, 23, 0.04) 52%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .tmenu__page {
+    position: relative;
+    padding: clamp(36px, 4.5vw, 60px);
+  }
+
+  /* thin gold frame inside each page */
+  .tmenu__page::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(169, 128, 63, 0.5);
+    border-radius: 24px;
+    pointer-events: none;
+  }
+
+  .tmenu__cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .tmenu__seal {
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--champagne);
     font-family: var(--serif);
     font-style: italic;
-    font-size: 20px;
+    font-size: 30px;
+    box-shadow:
+      0 0 0 6px var(--cream),
+      0 0 0 7px rgba(169, 128, 63, 0.55);
+  }
+
+  .tmenu__min {
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: clamp(84px, 9vw, 124px);
+    line-height: 0.85;
+    font-variant-numeric: lining-nums;
+    color: var(--ink);
+  }
+
+  .tmenu__min small {
+    display: block;
+    margin-top: 8px;
+    font-size: 21px;
+    font-style: italic;
     color: var(--bronze);
   }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+  .tmenu__price {
+    font-size: 14.5px;
+    color: var(--text);
   }
 
+  .tmenu__list {
+    display: flex;
+    align-items: center;
+  }
+
+  .steps {
+    width: 100%;
+  }
+
+  /* name, dotted leader, number: like a printed menu */
   .steps li {
     display: flex;
-    flex-direction: column;
-    gap: 22px;
-    min-height: 150px;
-    padding: 22px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--cream);
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .steps__x {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.1vw, 27px);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .steps__dots {
+    flex: 1;
+    min-width: 24px;
+    border-bottom: 1px dotted var(--line-strong);
+    transform: translateY(-6px);
   }
 
   .steps__n {
     font-family: var(--serif);
-    font-size: 40px;
-    line-height: 1;
+    font-size: 19px;
     font-variant-numeric: lining-nums;
     color: #7a551d;
-  }
-
-  .steps__x {
-    margin-top: auto;
-    font-size: 17px;
-    line-height: 1.3;
-    color: var(--ink);
   }
 
   /* ---------- after the visit / before you come ---------- */
@@ -1457,10 +1548,6 @@ const jsonLd = [
   }
 
   @media (max-width: 979.98px) {
-    .steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .trev__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1531,22 +1618,39 @@ const jsonLd = [
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .tmenu {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 28px;
     }
 
-    .steps li {
-      min-height: 120px;
-      padding: 16px;
-      gap: 14px;
+    .tmenu::after {
+      display: none;
     }
 
-    .steps__n {
-      font-size: 32px;
+    .tmenu__page {
+      padding: 30px 24px;
+    }
+
+    .tmenu__page::before {
+      inset: 8px;
+      border-radius: 20px;
+    }
+
+    .tmenu__cover {
+      padding-bottom: 20px;
+    }
+
+    /* on phones the two pages share one frame */
+    .tmenu__list {
+      padding-top: 0;
+    }
+
+    .tmenu__list::before {
+      display: none;
     }
 
     .steps__x {
-      font-size: 15.5px;
+      font-size: 21px;
     }
 
     .trev__grid {
