@@ -292,8 +292,6 @@ const jsonLd = [
         <div class="tmenu__page tmenu__cover">
           <h2 class="display h-sub">What’s in <em>your visit</em></h2>
           <p class="tmenu__min">{minutes}<small>minutes, in this order</small></p>
-          <p class="tmenu__price">{s.price}{s.deposit && <> · {s.deposit}</>}</p>
-          <a class="gbtn" href={bookUrl(s.slug)}>Book now <span class="gbtn__badge"><Arrow /></span></a>
         </div>
         <div class="tmenu__page tmenu__list">
           <ol class="steps">
@@ -477,8 +475,6 @@ const jsonLd = [
     <div class="wrap tfaq__in">
       <div class="tfaq__side">
         <h2 class="display h-sub">Common <em>questions</em></h2>
-        <p>Still not sure this is the one for your skin? Text me before you book and I’ll tell you.</p>
-        <a class="obtn" href={site.smsHref}>Text me a question</a>
       </div>
       <div class="tfaq__list" data-faq-more>
         <FaqList items={faqs} />
@@ -495,25 +491,18 @@ const jsonLd = [
     related.length > 0 && (
       <section class="wrap sjournal">
           <h2 class="display h-sub">From <em>the journal</em></h2>
-          <div class="sjournal__grid">
+          <ul class="sjournal__list">
             {related.map((p) => (
-              <a class="jcard" href={`/blog/${p.slug}/`}>
-                <span class="jcard__photo">
-                  <Image
-                    src={images[p.image ?? s.image].src}
-                    alt=""
-                    widths={[420, 800, 1200, 1600]}
-                    sizes="(min-width: 900px) 540px, 100vw"
-                    loading="lazy"
-                  />
-                </span>
-                <span class="jcard__body">
-                  <span class="jcard__meta">{p.minutes} min read</span>
-                  <span class="jcard__title">{p.title}</span>
-                </span>
-              </a>
+              <li>
+                <a class="jlink" href={`/blog/${p.slug}/`}>
+                  <span class="jlink__title">{p.title}</span>
+                  <span class="jlink__meta">
+                    {p.minutes} min read <Arrow />
+                  </span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
       </section>
     )
   }
@@ -1005,11 +994,6 @@ const jsonLd = [
     color: var(--bronze);
   }
 
-  .tmenu__price {
-    font-size: 14.5px;
-    color: var(--text);
-  }
-
   .tmenu__list {
     display: flex;
     align-items: center;
@@ -1337,79 +1321,58 @@ const jsonLd = [
     gap: 20px;
   }
 
-  .tfaq__side p {
-    max-width: 34ch;
-    font-size: 15.5px;
-    color: var(--text);
-  }
-
-  .tfaq__side .obtn {
-    min-height: 52px;
-  }
-
   /* ---------- journal ---------- */
   .sjournal {
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding-block: clamp(56px, 7vw, 96px);
+    padding-block: 0 clamp(56px, 7vw, 96px);
   }
 
-  .sjournal__grid {
+  /* three quiet links, between hairlines */
+  .sjournal__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 16px;
+    column-gap: clamp(24px, 3vw, 48px);
+    border-top: 1px solid var(--line);
   }
 
-  .jcard {
+  .jlink {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    overflow: hidden;
-    background: var(--cream);
+    justify-content: space-between;
+    gap: 14px;
+    height: 100%;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--line);
     color: var(--ink);
     text-decoration: none;
   }
 
-  .jcard__photo {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--sand);
+  .jlink__title {
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.18;
   }
 
-  .jcard__photo :global(img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .jcard:hover .jcard__photo :global(img) {
-    transform: scale(1.04);
-  }
-
-  .jcard__body {
+  .jlink__meta {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px 20px;
-  }
-
-  .jcard__meta {
+    align-items: center;
+    gap: 8px;
     font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--bronze);
   }
 
-  .jcard__title {
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.18;
+  .jlink__meta :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .jlink:hover .jlink__meta :global(svg) {
+    transform: translateX(3px);
   }
 
   /* ---------- more from the menu: the services page's photo cards ---------- */
@@ -1971,30 +1934,9 @@ const jsonLd = [
     }
   }
 
-  @media (max-width: 699.98px) {
-    .jcard {
-      flex-direction: row;
-      align-items: stretch;
-    }
-
-    .jcard__photo {
-      flex: 0 0 104px;
-      aspect-ratio: auto;
-    }
-
-    .jcard__body {
-      padding: 14px 16px;
-    }
-
-    .jcard__title {
-      font-size: 20px;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .gbtn,
     .gbtn__badge,
-    .jcard__photo :global(img),
     .tc,
     .tc__ph > :global(img) {
       transition: none;
