@@ -114,8 +114,6 @@ const reviews = [0, 1, 2, 3].map((k) => shortReviews[(at * 3 + k) % shortReviews
 const steps = s.includes.map((name) => ({ name, ...stepNote(name) }));
 // Cards per row on desktop, so the last row is never a lone card.
 const stepCols = steps.length % 4 === 0 || steps.length === 7 ? 4 : 3;
-// The visit length as a bare number for the menu card, e.g. '75 min' → '75'.
-const minutes = s.time.replace(/\s*min.*$/, '');
 // Town pages linked from the studio band on the three services that clients drive in for most.
 const driveFrom: Record<string, { name: string; slug: string }[]> = {
   'clear-skin-facial': ['Carmichael', 'Orangevale', 'Citrus Heights', 'Folsom', 'Sacramento'],
@@ -294,7 +292,6 @@ const jsonLd = [
   <section class="tsteps">
     <div class="wrap tsteps__in">
       <div class="tsteps__head">
-        <p class="tsteps__kick">{steps.length} steps · {minutes} minutes · all included</p>
         <h2 class="display">Everything in <em>your visit</em></h2>
         <p class="tsteps__lead">Every step below is part of the visit. Nothing here is an extra.</p>
       </div>
@@ -1008,13 +1005,6 @@ const jsonLd = [
     gap: 14px;
     margin-bottom: 36px;
     text-align: center;
-  }
-
-  .tsteps__kick {
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--champagne);
   }
 
   .tsteps h2 {
