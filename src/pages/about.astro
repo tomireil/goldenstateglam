@@ -6,7 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { images } from '../data/images';
 import { services } from '../data/facials';
 import { alsoKnownAs, experience, hours, languages, reviews, site, visitFrom, years } from '../data/site';
-import { bookingMenuUrl } from '../data/booking';
+import { bookUrl, bookingMenuUrl } from '../data/booking';
 
 const stats = [
   { big: years, small: 'years as an esthetician' },
@@ -24,41 +24,44 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 ---
 
 <Base path="/about/">
-  <section class="ahero bg-sand">
+  <section class="ahero">
+    <Image
+      class="ahero__photo"
+      src={images.studioCover.src}
+      alt={images.studioCover.alt}
+      widths={[640, 920, 1200, 1390]}
+      sizes="(min-width: 860px) 62vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
     <div class="wrap ahero__in">
-      <div class="ahero__text">
-        <h1 class="display h-page">Veronika Reil, <em>licensed esthetician</em></h1>
-        <p class="ahero__lead">
-          I own Golden State Glam, a facial and skincare studio in Fair Oaks. {alsoKnownAs}
-        </p>
-        <ul class="astats">
-          {
-            stats.map((x) => (
-              <li>
-                <strong>{x.big}</strong>
-                <span>{x.small}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="actions">
-          <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-          <a class="btn btn--outline" href={site.smsHref}>Text me</a>
-        </div>
-      </div>
-      <div class="ahero__photo">
-        <Image
-          src={images.studioCover.src}
-          alt={images.studioCover.alt}
-          widths={[480, 920, 1200, 1600]}
-          sizes="(min-width: 980px) 660px, 90vw"
-          loading="eager"
-          fetchpriority="high"
-          style="object-position: 78% 30%"
-        />
+      <p class="eyebrow ahero__eyebrow">About me</p>
+      <h1 class="display ahero__title">Veronika Reil, <em>licensed esthetician</em></h1>
+      <p class="ahero__lead">
+        I own Golden State Glam, a facial and skincare studio in Fair Oaks. {alsoKnownAs}
+      </p>
+      <div class="ahero__acts">
+        <a class="gbtn" href={bookingMenuUrl}>
+          Book now
+          <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+        </a>
+        <a class="ahero__text" href={site.smsHref}>Text me</a>
       </div>
     </div>
   </section>
+
+  <div class="abar">
+    <ul>
+      {
+        stats.map((x) => (
+          <li>
+            <strong>{x.big}</strong>
+            <span>{x.small}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
   <section class="wrap astory">
     <p class="astory__quote">
@@ -73,18 +76,16 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     </div>
   </section>
 
-  <section class="aband aband--dark">
-    <div class="wrap aband__in atrain">
+  <section class="wrap atrain-wrap">
+    <div class="atrain">
       <div class="atrain__text">
         <h2 class="display h-sub">{years} years, <em>two continents</em></h2>
-        <p>{experience}</p>
-      </div>
-      <div class="atrain__where">
+        <p class="atrain__lede">{experience}</p>
         <p class="atrain__label">Where I trained</p>
         <ul>
           {trained.map((c) => <li>{c}</li>)}
         </ul>
-        <p class="atrain__label atrain__label--next">I speak</p>
+        <p class="atrain__label">I speak</p>
         <ul>
           {
             languages.map((l) => {
@@ -94,249 +95,376 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
           }
         </ul>
       </div>
+      <span class="atrain__ph">
+        <Image
+          src={images.sculptDrain.src}
+          alt={images.sculptDrain.alt}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 860px) 520px, 100vw"
+          loading="lazy"
+        />
+      </span>
     </div>
-  </section>
-
-  <section class="wrap aband__in astart">
-    <h2 class="display h-sub">Where to <em>start</em></h2>
-    <div class="astart__row">
-      {
-        start.map(({ s, why }) => (
-          <a class="atile" href={`/services/${s.slug}/`}>
-            <Image
-              src={images[s.image].src}
-              alt=""
-              quality={images[s.image].quality}
-              widths={[400, 800, 1200, 1600]}
-              sizes="(min-width: 980px) 570px, 70vw"
-              loading="lazy"
-              style={`object-position: ${s.focus}`}
-            />
-            <span class="atile__why">{why}</span>
-            <span class="atile__text">
-              <strong>{s.name}</strong>
-              <span>
-                {s.price} · {s.time}
-              </span>
-            </span>
-          </a>
-        ))
-      }
-    </div>
-    <p class="astart__men">Men start with the Men’s Deep Clean Facial.</p>
-    <a class="btn btn--outline astart__all" href="/services/">See all {services.length} services <Arrow /></a>
   </section>
 
   <section class="aband aband--sand">
-    <div class="wrap aband__in">
-      <h2 class="display h-sub">What clients <em>say about me</em></h2>
-      <div class="asaid">
+    <div class="wrap">
+      <h2 class="display h-sub aband__title">Where to <em>start</em></h2>
+      <div class="xg" data-xg>
+        {
+          start.map(({ s, why }, i) => (
+            <article class:list={['xp', { 'is-open': i === 0 }]} data-xp>
+              <Image
+                class="xp__img"
+                src={images[s.image].src}
+                alt={images[s.image].alt}
+                quality={images[s.image].quality}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 860px) 900px, 100vw"
+                loading="lazy"
+                style={`object-position: ${s.focus}`}
+              />
+              <button class="xp__tab" type="button" data-xp-tab aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span class="xp__n" aria-hidden="true">0{i + 1}</span>
+                <span class="xp__name">{s.name}</span>
+                <span class="xp__pr">{s.price}</span>
+              </button>
+              <div class="xp__card">
+                <p class="xp__meta">
+                  {why} · {s.time}
+                </p>
+                <h3>{s.name}</h3>
+                <p class="xp__price">
+                  {s.price}
+                  {s.deposit && <small>{s.deposit}</small>}
+                </p>
+                <p class="xp__lead">{s.lead}</p>
+                <div class="xp__acts">
+                  <a class="gbtn gbtn--sm" href={bookUrl(s.slug)}>
+                    Book this facial
+                    <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+                  </a>
+                  <a class="xp__more" href={`/services/${s.slug}/`}>
+                    See the details<span class="sr-only">: {s.name}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="astart__men">Men start with the Men’s Deep Clean Facial.</p>
+      <a class="gbtn astart__all" href="/services/">
+        See all services and prices
+        <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="aband aband--dark">
+    <div class="wrap">
+      <h2 class="display h-sub aband__title">What clients <em>say about me</em></h2>
+      <div class="awall">
+        <div class="ascore">
+          <strong>{site.rating}</strong>
+          <span class="ascore__stars" aria-label="5 out of 5 stars">★★★★★</span>
+          <span>on Google, {site.reviewCount} reviews</span>
+          <a href={site.reviewsUrl}>Read all {site.reviewCount} reviews on Google</a>
+        </div>
         {
           said.map((r) => (
-            <figure>
-              <span class="asaid__stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <figure class="arev">
+              <span class="arev__stars" aria-label="5 out of 5 stars">★★★★★</span>
               <blockquote>{r.text}</blockquote>
               <figcaption>{r.name}, on Google</figcaption>
             </figure>
           ))
         }
       </div>
-      <p><a class="link" href={site.reviewsUrl}>Read all {site.reviewCount} reviews on Google</a></p>
     </div>
   </section>
 
-  <section class="wrap aband__in astudio">
-    <div class="astudio__text">
-      <h2 class="display h-sub">One studio, <em>four days a week</em></h2>
-      <p>Every visit happens at my studio at {site.fullAddress}. {visitFrom}</p>
-      <p class="actions">
-        <a class="link" href="/contact/">Contact and map</a>
-        <a class="link" href="/areas/">Drive times</a>
-        <a class="link" href={site.instagramUrl}>Instagram</a>
-        <a class="link" href={site.tiktokUrl}>TikTok</a>
-      </p>
+  <section class="aband aband--sand">
+    <div class="wrap astudio">
+      <div class="astudio__text">
+        <h2 class="display h-sub">One studio, <em>four days a week</em></h2>
+        <p>Every visit happens at my studio at {site.fullAddress}. {visitFrom}</p>
+        <p class="astudio__links">
+          <a href="/contact/">Contact and map</a>
+          <a href="/areas/">Drive times</a>
+          <a href={site.instagramUrl}>Instagram</a>
+          <a href={site.tiktokUrl}>TikTok</a>
+        </p>
+      </div>
+      <dl class="ahours">
+        {
+          hours.map((h) => (
+            <div class:list={{ 'is-closed': h.time === 'Closed' }}>
+              <dt>{h.day}</dt>
+              <dd>{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
-    <dl class="ahours">
-      {
-        hours.map((h) => (
-          <div class:list={{ 'is-closed': h.time === 'Closed' }}>
-            <dt>{h.day}</dt>
-            <dd>{h.time}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
-  <CtaBand />
+  <div class="aend">
+    <CtaBand />
+  </div>
 </Base>
 
 <style>
+  /* The page uses the pieces of the homepage and the services page: a photo headline area, the floating bar,
+     the dark photo banner, the photo cards, the wall of reviews and rounded bands that lap over each other. */
   .ahero,
-  .aband {
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  .abar,
+  .astory,
+  .atrain-wrap,
+  .aband,
+  .aend {
+    --r: clamp(28px, 4vw, 56px);
+    --pad: clamp(56px, 7vw, 100px);
   }
 
-  .aband {
-    border-radius: clamp(28px, 4vw, 56px);
+  /* ---- Headline area: her portrait on a dark ground, the title low on the left ---- */
+  .ahero {
+    position: relative;
+    height: clamp(520px, 68svh, 680px);
+    overflow: hidden;
+    background: #17100e;
+  }
+
+  .ahero :global(.ahero__photo) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 62%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 22%;
+  }
+
+  /* the dark ground runs into the dark backdrop of the portrait */
+  .ahero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #17100e 0, #17100e 36%, rgba(23, 16, 14, 0.55) 56%, rgba(23, 16, 14, 0) 80%),
+      linear-gradient(0deg, rgba(23, 16, 14, 0.75), rgba(23, 16, 14, 0) 40%);
   }
 
   .ahero__in {
-    display: flex;
-    flex-wrap: wrap-reverse;
-    align-items: center;
-    gap: 22px clamp(32px, 6vw, 80px);
-    padding-block: clamp(20px, 3vw, 44px) clamp(28px, 3.4vw, 52px);
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 clamp(72px, 9vw, 112px);
+    display: grid;
+    gap: 20px;
   }
 
-  .ahero__text {
-    flex: 1 1 420px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .ahero__eyebrow {
+    color: var(--champagne);
+  }
+
+  .ahero__title {
+    font-size: clamp(46px, 7.4vw, 108px);
+    line-height: 0.92;
+    color: #fff;
+  }
+
+  .ahero__title :global(em) {
+    display: block;
+    color: var(--champagne);
   }
 
   .ahero__lead {
     max-width: 44ch;
     font-size: 18px;
-    color: var(--text-strong);
+    color: var(--on-dark);
   }
 
-  .ahero__photo {
-    flex: 0 1 440px;
-    margin-inline: auto;
-    width: 100%;
-    aspect-ratio: 4 / 3.3;
-    border-radius: 28px;
-    overflow: hidden;
-  }
-
-  .ahero__photo :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .astats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .astats li {
+  .ahero__acts {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px 12px 14px;
-    border-radius: 18px;
-    background: var(--ivory);
-    font-size: 13.5px;
-    line-height: 1.3;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ahero__text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 62px;
+    padding: 0 28px;
+    border: 1px solid rgba(232, 207, 166, 0.55);
+    border-radius: 999px;
+    color: var(--champagne);
+    font-size: 16px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .ahero__text:hover {
+    background: rgba(232, 207, 166, 0.12);
+  }
+
+  /* the gold button with the dark arrow badge, as on the homepage */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 62px;
+    padding: 0 8px 0 28px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .gbtn:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .gbtn__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .gbtn:hover .gbtn__badge {
+    transform: translateX(3px);
+  }
+
+  /* ---- The floating bar on the edge of the photo, holding the three numbers ---- */
+  .abar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    margin-top: -46px;
+    padding-inline: 14px;
+  }
+
+  .abar ul {
+    display: flex;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    box-shadow: 0 22px 44px -20px rgba(43, 26, 23, 0.4);
+  }
+
+  .abar li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 30px;
+    font-size: 14.5px;
+    line-height: 1.25;
     color: var(--text-strong);
   }
 
-  .astats strong {
+  .abar li + li {
+    border-left: 1px solid var(--line);
+  }
+
+  .abar strong {
     font-family: var(--serif);
     font-weight: 500;
-    font-size: 32px;
+    font-size: 40px;
     line-height: 1;
     font-variant-numeric: lining-nums;
     color: #7a551d;
   }
 
-  .aband__in {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    padding-block: clamp(40px, 5.5vw, 76px);
-  }
-
+  /* ---- Her words ---- */
   .astory {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px clamp(32px, 6vw, 80px);
-    padding-block: clamp(36px, 5vw, 68px);
+    display: grid;
+    gap: 22px clamp(28px, 6vw, 80px);
+    align-items: center;
+    padding-block: var(--pad);
   }
 
   .astory__quote {
-    flex: 1 1 380px;
     font-family: var(--serif);
     font-style: italic;
-    font-size: clamp(30px, 4vw, 44px);
+    font-size: clamp(30px, 3.4vw, 46px);
     line-height: 1.12;
     color: var(--ink);
   }
 
   .astory__quote span {
     display: block;
-    height: 0.5em;
-    font-size: 2em;
+    height: 0.45em;
+    font-size: 1.9em;
     line-height: 1;
-    color: var(--gold);
+    color: var(--bronze);
   }
 
   .astory__text {
-    flex: 1 1 320px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    font-size: 18px;
-    color: var(--text-strong);
+    font-size: 17px;
   }
 
-  .aband--dark {
-    background: var(--ink);
-    color: rgb(255 255 255 / 0.86);
-  }
-
-  .aband--dark h2 {
-    color: var(--ivory);
-  }
-
-  .aband--dark h2 :global(em) {
-    color: var(--champagne);
-  }
-
-  .aband--sand {
-    background: var(--sand);
+  /* ---- Training: a light card with a photo ---- */
+  .atrain-wrap {
+    padding-bottom: calc(var(--r) + var(--pad));
   }
 
   .atrain {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px clamp(32px, 6vw, 88px);
+    display: flex;
+    flex-direction: column-reverse;
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--cream);
+    box-shadow: 0 30px 60px -44px rgba(43, 26, 23, 0.5);
+  }
+
+  .atrain__ph {
+    display: block;
+    height: 220px;
+  }
+
+  .atrain__ph :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .atrain__text {
-    flex: 1 1 340px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    justify-content: center;
+    gap: 14px;
+    padding: clamp(26px, 4vw, 56px);
   }
 
-  .atrain__where {
-    flex: 1 1 320px;
-  }
-
-  .atrain__label--next {
-    margin-top: 22px;
-  }
-
-  /* the Russian and Ukrainian pills open the page in that language */
-  .atrain li a {
-    color: var(--champagne);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+  .atrain__lede {
+    max-width: 52ch;
+    font-size: 17px;
   }
 
   .atrain__label {
-    margin-bottom: 12px;
-    font-size: 13px;
-    letter-spacing: 0.2em;
+    margin: 6px 0 -4px;
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--champagne);
+    color: var(--bronze);
   }
 
   .atrain ul {
@@ -346,194 +474,535 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
   }
 
   .atrain li {
-    padding: 9px 18px;
-    border: 1px solid rgb(255 255 255 / 0.22);
+    padding: 8px 16px;
+    border: 1px solid var(--line);
     border-radius: 999px;
+    background: var(--ivory);
     font-family: var(--serif);
-    font-size: 21px;
-    line-height: 1.2;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .atrain li a {
+    color: inherit;
+    text-decoration-color: var(--bronze);
+    text-underline-offset: 4px;
+  }
+
+  /* ---- Rounded bands that lap over the section before, as on the homepage ---- */
+  .aband {
+    position: relative;
+    margin-top: calc(var(--r) * -1);
+    padding-block: var(--pad) calc(var(--r) + var(--pad));
+    border-radius: var(--r) var(--r) 0 0;
+  }
+
+  .aband--sand {
+    background: var(--sand);
+  }
+
+  .aband--ivory {
+    background: var(--ivory);
+  }
+
+  .aband--dark {
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgb(232 207 166 / 0.16), transparent 60%),
+      linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--on-dark);
+  }
+
+  .aband--dark :global(h2) {
     color: var(--ivory);
   }
 
-  .astart__row {
-    display: flex;
-    gap: 12px;
-    margin-inline: calc(var(--gutter, 20px) * -1);
-    padding-inline: var(--gutter, 20px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+  .aband--dark :global(h2 em) {
+    color: var(--champagne);
   }
 
-  .astart__row::-webkit-scrollbar {
-    display: none;
+  .aband__title {
+    margin-bottom: clamp(24px, 3vw, 40px);
   }
 
-  .atile {
+  .aend {
     position: relative;
-    flex: 0 0 68%;
-    aspect-ratio: 1 / 1.05;
-    border-radius: 24px;
-    overflow: hidden;
-    background: var(--ink);
-    color: #fff;
-    text-decoration: none;
-    scroll-snap-align: start;
+    margin-top: calc(var(--r) * -1);
+    padding-top: clamp(48px, 7vw, 96px);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--ivory);
   }
 
-  .atile :global(img) {
+  /* ---- Where to start: photo panels that open, as on the homepage ---- */
+  .xg {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .xp {
+    position: relative;
+    height: 84px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--sand-deep);
+    color: #fff;
+    transition:
+      height 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+      flex-grow 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .xp.is-open {
+    height: 480px;
+  }
+
+  .xp :global(.xp__img) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
   }
 
-  .atile:hover :global(img) {
-    transform: scale(1.04);
-  }
-
-  .atile::after {
-    content: '';
+  /* a closed panel is one button: number, name and price over the darkened photo */
+  .xp__tab {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(27 16 14 / 0.88) 0%, rgb(27 16 14 / 0.25) 55%, rgb(27 16 14 / 0) 100%);
-  }
-
-  .astart__men {
-    margin: 18px 0 0;
-  }
-  .atile__why {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    z-index: 1;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--champagne);
-    font-size: 13px;
-    color: var(--ink);
-  }
-
-  .atile__text {
-    position: absolute;
-    inset: auto 20px 18px;
     z-index: 1;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 15px;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 0 20px;
+    border: 0;
+    background: linear-gradient(0deg, rgba(43, 26, 23, 0.72), rgba(43, 26, 23, 0.35));
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
   }
 
-  .atile__text strong {
+  .xp.is-open .xp__tab {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .xp__n {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 26px;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--champagne);
+  }
+
+  .xp__name {
+    flex: 1;
+    font-family: var(--serif);
+    font-size: 23px;
     line-height: 1.1;
   }
 
-  .astart__all {
-    align-self: flex-start;
+  .xp__pr {
+    font-family: var(--serif);
+    font-size: 20px;
   }
 
-  .asaid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 12px;
-  }
-
-  .asaid figure {
+  .xp__card {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin: 0;
-    padding: 22px 22px 20px;
+    padding: 20px;
     border-radius: 22px;
-    background: var(--ivory);
+    background: var(--cream);
+    color: var(--ink);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s 0.25s;
   }
 
-  .asaid__stars {
-    letter-spacing: 3px;
-    color: #7a551d;
+  .xp.is-open .xp__card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.4s ease 0.25s,
+      transform 0.4s ease 0.25s;
   }
 
-  .asaid blockquote {
-    margin: 0;
+  .xp__meta {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  .xp__card h3 {
     font-family: var(--serif);
-    font-size: 21px;
-    line-height: 1.3;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.08;
+  }
+
+  .xp__price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .xp__price small {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .xp__lead {
+    font-size: 15.5px;
+    color: var(--text);
+  }
+
+  .xp__acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 6px;
+  }
+
+  .gbtn--sm {
+    min-height: 54px;
+  }
+
+  .gbtn--sm .gbtn__badge {
+    width: 40px;
+    height: 40px;
+  }
+
+  .xp__more {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--bronze);
+    text-underline-offset: 4px;
+  }
+
+  .astart__men {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .astart__all {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  /* ---- Reviews: the wall of cards from the homepage ---- */
+  .awall {
+    display: grid;
+    gap: 14px;
+  }
+
+  .ascore {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px;
+    border-radius: 24px;
+    background: var(--champagne);
     color: var(--ink);
   }
 
-  .asaid figcaption {
-    margin-top: auto;
-    font-size: 14px;
-    color: var(--text-strong);
+  .ascore strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 84px;
+    line-height: 0.9;
+    font-variant-numeric: lining-nums;
+    color: var(--ink);
   }
 
+  .ascore__stars {
+    color: var(--ink);
+    letter-spacing: 4px;
+  }
+
+  .ascore a {
+    margin-top: auto;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+    text-underline-offset: 4px;
+  }
+
+  .arev {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid rgb(232 207 166 / 0.22);
+    border-radius: 24px;
+    background: rgb(255 252 248 / 0.06);
+  }
+
+  .arev__stars {
+    color: var(--champagne);
+    letter-spacing: 3px;
+  }
+
+  .arev blockquote {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ivory);
+  }
+
+  .arev figcaption {
+    margin-top: auto;
+    font-size: 13.5px;
+    color: var(--on-dark);
+  }
+
+  /* ---- The studio and its hours ---- */
   .astudio {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 24px clamp(32px, 6vw, 88px);
+    display: grid;
+    gap: 28px clamp(28px, 6vw, 90px);
+    align-items: center;
   }
 
   .astudio__text {
-    flex: 1 1 340px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    color: var(--text-strong);
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .astudio__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+
+  .astudio__links a {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--bronze);
+    text-underline-offset: 4px;
   }
 
   .ahours {
-    flex: 1 1 320px;
-    margin: 0;
-    padding: 8px 22px;
-    border-radius: 22px;
-    background: var(--sand);
+    padding: 10px 24px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--ivory);
   }
 
   .ahours div {
     display: flex;
     justify-content: space-between;
-    gap: 20px;
-    padding-block: 11px;
-    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    font-size: 16px;
+    color: var(--ink);
   }
 
-  .ahours div:last-child {
-    border-bottom: 0;
-  }
-
-  .ahours dd {
-    margin: 0;
-    text-align: right;
+  .ahours div + div {
+    border-top: 1px solid var(--line);
   }
 
   .ahours .is-closed {
-    color: var(--text);
+    color: var(--muted);
   }
 
-  @media (max-width: 560px) {
-    .astart__all {
-      align-self: stretch;
-      justify-content: center;
+  /* Phones: the portrait sits above the words, and the bar becomes a rounded box. */
+  @media (max-width: 859.98px) {
+    .ahero {
+      height: 640px;
+    }
+
+    .ahero :global(.ahero__photo) {
+      width: 100%;
+      height: 62%;
+      object-position: 62% 18%;
+    }
+
+    .ahero::after {
+      background: linear-gradient(0deg, #17100e 0, #17100e 40%, rgba(23, 16, 14, 0.55) 58%, rgba(23, 16, 14, 0) 80%);
+    }
+
+    .ahero__in {
+      bottom: 72px;
+      gap: 16px;
+    }
+
+    .ahero__acts .gbtn {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .abar {
+      margin-top: -40px;
+    }
+
+    .abar ul {
+      width: 100%;
+      padding: 6px;
+      border-radius: 26px;
+    }
+
+    .abar li {
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .abar strong {
+      font-size: 30px;
+    }
+
+    .ascore {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ascore strong {
+      font-size: 64px;
     }
   }
 
-  @media (min-width: 900px) {
-    .astart__row {
+  @media (min-width: 860px) {
+    .astory {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .atrain {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-inline: 0;
-      padding-inline: 0;
-      overflow: visible;
+      grid-template-columns: minmax(0, 1fr) 42%;
     }
 
-    .atile {
-      aspect-ratio: 4 / 3.4;
+    .atrain__ph {
+      height: auto;
+      min-height: 380px;
+    }
+
+    .xg {
+      flex-direction: row;
+      height: 520px;
+    }
+
+    .xp {
+      flex: 0 1 150px;
+      height: auto;
+    }
+
+    .xp.is-open {
+      flex-grow: 1;
+      height: auto;
+    }
+
+    .xp__tab {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 18px 20px 20px;
+      background:
+        linear-gradient(180deg, rgba(43, 26, 23, 0.5), rgba(43, 26, 23, 0) 26%),
+        linear-gradient(0deg, rgba(43, 26, 23, 0.75), rgba(43, 26, 23, 0.05) 55%);
+    }
+
+    .xp__n {
+      align-self: stretch;
+    }
+
+    .xp__pr {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+    }
+
+    .xp__name {
+      flex: none;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 26px;
+      white-space: nowrap;
+    }
+
+    .xp__card {
+      left: 20px;
+      right: auto;
+      bottom: 20px;
+      width: 430px;
+      padding: 24px 26px;
+    }
+
+    .astart__men {
+      margin-top: 22px;
+    }
+
+    .astart__all {
+      display: inline-flex;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 28px;
+    }
+
+    .astart__all:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .awall {
+      grid-template-columns: 0.8fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .astudio {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xp,
+    .xp__tab,
+    .xp__card,
+    .gbtn,
+    .gbtn__badge {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  // "Where to start": one panel is open at a time. Without this script the first one stays open.
+  document.querySelectorAll<HTMLElement>('[data-xg]').forEach((row) => {
+    const panels = Array.from(row.querySelectorAll<HTMLElement>('[data-xp]'));
+    const canHover = window.matchMedia('(hover: hover) and (min-width: 860px)');
+    const open = (panel: HTMLElement) =>
+      panels.forEach((p) => {
+        const on = p === panel;
+        p.classList.toggle('is-open', on);
+        p.querySelector('[data-xp-tab]')?.setAttribute('aria-expanded', String(on));
+      });
+    panels.forEach((p) => {
+      p.querySelector('[data-xp-tab]')?.addEventListener('click', () => open(p));
+      // The one opened last stays open when the pointer leaves the row.
+      p.addEventListener('mouseenter', () => canHover.matches && open(p));
+    });
+  });
+</script>
