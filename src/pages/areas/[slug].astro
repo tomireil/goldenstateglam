@@ -4,8 +4,10 @@ import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FaqList from '../../components/FaqList.astro';
+import PageHero from '../../components/PageHero.astro';
+import '../../styles/pages-redesign.css';
 import { areas } from '../../data/areas';
-import { bookingMenuUrl } from '../../data/booking';
+import { bookingMenuUrl, bookUrl } from '../../data/booking';
 import { faqJsonLd } from '../../data/faqs';
 import { images } from '../../data/images';
 import { serviceBySlug } from '../../data/facials';
@@ -54,6 +56,10 @@ const description = local
 
 const picks = ['new-client-signature', 'signature-deep-cleanse', area.alsoSlug].map(serviceBySlug);
 const others = areas.filter((a) => a.slug !== area.slug);
+const heroTitle =
+  area.slug === 'sacramento'
+    ? `Esthetician near <em>${area.name}</em>`
+    : `${local ? 'Facials in' : 'Facials near'} <em>${area.name}${area.slug === 'roseville' || area.slug === 'folsom' ? ', CA' : ''}</em>`;
 
 const faqs = [
   local
@@ -96,194 +102,181 @@ const jsonLd = [
 ---
 
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
-  <section class="ahero bg-sand">
-    <div class="wrap ahero__in">
-      <h1 class="display h-page">
-        {
-          area.slug === 'sacramento' ? (
-            <>
-              Esthetician near <em>{area.name}</em>
-            </>
-          ) : (
-            <>
-              {local ? 'Facials in' : 'Facials near'} <em>{area.name}{area.slug === 'roseville' || area.slug === 'folsom' ? ', CA' : ''}</em>
-            </>
-          )
-        }
-      </h1>
-      <p class="ahero__sub">
-        {
-          local
-            ? 'Facials, peels and facial massage at my studio on California Avenue in Fair Oaks.'
-            : `My studio is in Fair Oaks, ${driveFrom}. I do every facial myself.`
-        }
-      </p>
-{
+  <PageHero
+    image={images.glowHands.src}
+    focus="55% 40%"
+    focusPhone="70% 40%"
+    eyebrow={local ? 'Fair Oaks studio' : `Facials near ${area.name} · Fair Oaks studio`}
+    title={heroTitle}
+    sub={local
+      ? 'Facials, peels and facial massage at my studio on California Avenue in Fair Oaks.'
+      : `My studio is in Fair Oaks, ${driveFrom}. I do every facial myself.`}
+    inline
+  >
+    <a class="pr-gbtn" href={bookingMenuUrl}>
+      Book now
+      <span class="pr-gbtn__badge" aria-hidden="true"><Arrow /></span>
+    </a>
+    <a class="pr-obtn" href={site.mapsUrl}>Directions</a>
+  </PageHero>
+
+  <div class="pr-nbar tbar">
+    <div class="pr-nbar__in">
+      {
         !local && (
-          <div class="trip" role="img" aria-label={`${area.name} to Fair Oaks, ${area.drive} by car`}>
-            <span class="trip__end">
-              <span class="trip__dot" />
-              {area.name}
+          <span class="pr-nbar__i tbar__trip">
+            <span class="trip" role="img" aria-label={`${area.name} to Fair Oaks, ${area.drive} by car`}>
+              <span>{area.name}</span>
+              <span class="trip__line"><span class="trip__time">{area.driveShort}</span></span>
+              <span>Fair Oaks</span>
             </span>
-            <span class="trip__line">
-              <span class="trip__time">{area.driveShort}</span>
-            </span>
-            <span class="trip__end trip__end--to">
-              <span class="trip__dot trip__dot--pin" />
-              Fair Oaks
-            </span>
-          </div>
+          </span>
         )
       }
-      <ul class="afacts">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
-          Free parking
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-          Mon, Wed, Fri, Sat
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-          One studio
-        </li>
-      </ul>
-      <div class="actions">
-        <a class="btn" href={bookingMenuUrl}>Book now <Arrow /></a>
-        <a class="btn btn--outline" href={site.mapsUrl}>Directions</a>
-      </div>
+      <span class="pr-nbar__i">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>
+        Free parking
+      </span>
+      <span class="pr-nbar__i">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+        Mon, Wed, Fri, Sat
+      </span>
+      <span class="pr-nbar__i">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+        One studio
+      </span>
     </div>
-  </section>
+  </div>
 
-  <section class="wrap abody">
-    <div class="aroute">
-      <p class="eyebrow">{local ? 'In Fair Oaks' : `${area.drive}${area.miles ? ` · ${area.miles}` : ''}`}</p>
-      <h2 class="display h-sub">{local ? 'Finding' : `Getting here from`} <em>{local ? 'the studio' : area.name}</em></h2>
+  <section class="wrap aroute">
+    <div class="aroute__text">
+      <p class="pr-eb">{local ? 'In Fair Oaks' : `${area.drive}${area.miles ? ` · ${area.miles}` : ''}`}</p>
+      <h2 class="pr-h2">{local ? 'Finding' : `Getting here from`} <em>{local ? 'the studio' : area.name}</em></h2>
       <p>{area.route}</p>
       <p>{area.note}</p>
-      <p class="aroute__addr">
+    </div>
+    <div class="addr">
+      <span class="addr__pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+      </span>
+      <p>
         {site.fullAddress}<br />
         {site.hoursShort}
       </p>
+      <a class="pr-link" href={site.mapsUrl}>Directions <Arrow /></a>
     </div>
+  </section>
 
-    <div class="apicks">
-      <h2 class="display h-sub">Good places <em>to start</em></h2>
-      <ul>
+  <section class="pr-band pr-band--sand">
+    <div class="wrap">
+      <div class="apicks__head">
+        <h2 class="pr-h2">Good places <em>to start</em></h2>
+        <div class="apicks__notes">
+          {area.alsoSlug !== 'mens-deep-clean' && (
+            <p>Men start with the <a href="/services/mens-deep-clean/">Men’s Deep Clean Facial</a>.</p>
+          )}
+          <p>
+            <a href="/services/">See the full menu</a>, or find <a href="/which-facial/">which facial fits your skin</a>.
+            {townPost && (
+              <>
+                {' '}
+                Also read: <a href={`/blog/${townPost.slug}/`}>{townPost.title}</a>.
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+      <ul class="apicks">
         {
           picks.map((s, n) => (
             <li>
-              <a href={`/services/${s.slug}/`}>
-                <span class="apicks__photo">
-                  <Image
-                    src={images[s.image].src}
-                    alt=""
-                    quality={images[s.image].quality}
-                    widths={[240, 480, 1200, 1600]}
-                    sizes="96px"
-                    style={`object-position: ${s.focus}`}
-                  />
-                </span>
-                <span class="apicks__text">
-                  {n === 0 && <span class="apicks__tag">Start here</span>}
+              <a class="apicks__photo" href={`/services/${s.slug}/`} aria-label={s.name}>
+                <Image
+                  src={images[s.image].src}
+                  alt=""
+                  quality={images[s.image].quality}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 980px) 380px, 100vw"
+                  style={`object-position: ${s.focus}`}
+                />
+                {n === 0 && <span class="apicks__tag">Start here</span>}
+              </a>
+              <div class="apicks__row">
+                <a class="apicks__text" href={`/services/${s.slug}/`}>
                   <span class="apicks__name">{s.name}</span>
                   <span class="apicks__meta">
                     {s.price} · {s.time}
                   </span>
-                </span>
-                <Arrow />
-              </a>
+                </a>
+                <a class="apicks__book" href={bookUrl(s.slug)}>Book</a>
+              </div>
             </li>
           ))
         }
       </ul>
-      {area.alsoSlug !== 'mens-deep-clean' && (
-        <p class="small muted">Men start with the <a href="/services/mens-deep-clean/">Men’s Deep Clean Facial</a>.</p>
-      )}
-      <p class="small muted">
-        <a href="/services/">See the full menu</a>, or find <a href="/which-facial/">which facial fits your skin</a>.
-        {townPost && (
-          <>
-            {' '}
-            Also read: <a href={`/blog/${townPost.slug}/`}>{townPost.title}</a>.
-          </>
-        )}
-      </p>
     </div>
+  </section>
 
-    <div class="acopy" set:html={renderAreaCopy(areaCopy(area.slug))} />
+  <section class="pr-band pr-band--ivory">
+    <div class="wrap abody">
+      <div class="acopy" set:html={renderAreaCopy(areaCopy(area.slug))} />
+      <aside class="aside">
+        <div class="aside__card">
+          <p class="pr-eb">The studio</p>
+          <p class="aside__addr">
+            {site.fullAddress}<br />
+            {site.hoursShort}
+          </p>
+          <a class="pr-gbtn" href={bookingMenuUrl}>
+            Book now
+            <span class="pr-gbtn__badge" aria-hidden="true"><Arrow /></span>
+          </a>
+          <a class="pr-link" href={site.mapsUrl}>Directions <Arrow /></a>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-    <div class="afaq">
-      <h2 class="display h-sub">Common <em>questions</em></h2>
+  <section class="pr-band pr-band--sand">
+    <div class="wrap afaq">
+      <h2 class="pr-h2">Common <em>questions</em></h2>
       <FaqList items={faqs} />
     </div>
-
-    <nav class="aothers" aria-label="Other areas">
-      <span>Also coming from:</span>
-      {others.map((a) => <a href={`/areas/${a.slug}/`}>{a.name}</a>)}
-    </nav>
   </section>
-  <CtaBand />
+
+  <div class="pr-end">
+    <nav class="wrap aothers" aria-label="Other areas">
+      <span class="pr-eb">Also coming from</span>
+      <div>{others.map((a) => <a href={`/areas/${a.slug}/`}>{a.name}</a>)}</div>
+    </nav>
+    <CtaBand />
+  </div>
 </Base>
 
 <style>
-  .ahero {
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  /* the drive, drawn as a line between two places, inside the floating bar */
+  .tbar__trip {
+    padding-block: 4px;
   }
 
-  .ahero__in {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-block: clamp(22px, 3vw, 44px) clamp(26px, 3.4vw, 44px);
-  }
-
-  .ahero__sub {
-    max-width: 52ch;
-    color: var(--text-strong);
-  }
-
-  /* the drive, drawn as a line between two places */
   .trip {
-    display: grid;
-    grid-template-columns: auto minmax(60px, 1fr) auto;
+    display: inline-grid;
+    grid-template-columns: auto minmax(70px, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    max-width: 560px;
-    padding: 16px 20px;
-    border-radius: 22px;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
     background: var(--ink);
     color: var(--ivory);
     font-family: var(--serif);
-    font-size: clamp(19px, 2vw, 24px);
+    font-size: 20px;
     line-height: 1.1;
-  }
-
-  .trip__end {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .trip__dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 2px solid var(--champagne);
-  }
-
-  .trip__dot--pin {
-    background: var(--champagne);
-    box-shadow: 0 0 0 5px rgb(232 207 166 / 0.22);
   }
 
   .trip__line {
     position: relative;
     display: grid;
     place-items: center;
-    height: 30px;
   }
 
   .trip__line::before {
@@ -292,113 +285,128 @@ const jsonLd = [
     left: 0;
     right: 0;
     top: 50%;
-    border-top: 2px dotted rgb(232 207 166 / 0.6);
+    height: 1px;
+    background: rgba(232, 207, 166, 0.5);
   }
 
   .trip__time {
     position: relative;
-    padding: 5px 12px;
+    padding: 2px 9px;
     border-radius: 999px;
     background: var(--champagne);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
     white-space: nowrap;
   }
 
-  .afacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .afacts li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 14px 0 8px;
-    border-radius: 999px;
-    background: var(--ivory);
-    border: 1px solid var(--line);
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .afacts svg {
-    width: 26px;
-    height: 26px;
-    padding: 5px;
-    border-radius: 50%;
-    background: var(--sand);
-    fill: none;
-    stroke: var(--bronze);
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .abody {
+  .aroute {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 56px);
-    padding-block: clamp(28px, 4vw, 56px) clamp(40px, 6vw, 72px);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: end;
+    padding-block: clamp(56px, 7vw, 96px);
   }
 
-  .aroute,
-  .apicks,
-  .afaq {
+  .aroute__text {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    min-width: 0;
   }
 
-  .aroute p {
-    max-width: 60ch;
+  .aroute__text p:not(.pr-eb) {
+    max-width: 56ch;
+    font-size: 17px;
     color: var(--text-strong);
   }
 
-  .aroute__addr {
-    padding: 16px 20px;
-    border-radius: 18px;
-    background: var(--sand);
-    color: var(--ink) !important;
-  }
-
-  .apicks ul {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .apicks li a {
-    display: flex;
+  .addr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 18px;
     align-items: center;
-    gap: 16px;
-    padding: 10px 18px 10px 10px;
-    border-radius: 22px;
+    padding: 26px 28px;
+    border-radius: 28px;
     background: var(--cream);
     border: 1px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    transition:
-      border-color 0.2s ease,
-      background 0.2s ease;
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
   }
 
-  .apicks li a:hover {
-    border-color: #e3d3b7;
-    background: #fff;
+  .addr p {
+    color: var(--ink);
+  }
+
+  .addr .pr-link {
+    grid-column: 2;
+    font-size: 18px;
+  }
+
+  .addr__pin {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .addr__pin svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1.5;
+  }
+
+  /* good places to start: photo cards with a Book pill */
+  .apicks__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 30px;
+    margin-bottom: clamp(26px, 3vw, 40px);
+  }
+
+  .apicks__notes p {
+    max-width: 56ch;
+    font-size: 14.5px;
+    color: var(--text-strong);
+  }
+
+  .apicks__notes a {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1em;
+    color: var(--bronze);
+  }
+
+  .apicks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .apicks li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 30px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
   }
 
   .apicks__photo {
     position: relative;
-    flex: none;
-    width: 84px;
-    height: 84px;
-    border-radius: 16px;
+    display: block;
+    aspect-ratio: 4 / 3.4;
+    border-radius: 23px;
     overflow: hidden;
     background: var(--sand);
   }
@@ -409,30 +417,50 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.6s ease;
   }
 
-  .apicks__text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  .apicks__photo:hover :global(img) {
+    transform: scale(1.04);
   }
 
   .apicks__tag {
-    align-self: flex-start;
-    padding: 3px 10px;
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+    padding: 0 12px;
     border-radius: 999px;
-    background: var(--champagne);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    background: var(--cream);
+    font-size: 12px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .apicks__row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 8px 8px 14px;
+  }
+
+  .apicks__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--ink);
+    text-decoration: none;
   }
 
   .apicks__name {
     font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.15;
+    font-size: 24px;
+    line-height: 1.1;
   }
 
   .apicks__meta {
@@ -440,90 +468,98 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
-  .afaq {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  .aroute p {
-    max-width: 60ch;
-    color: var(--text-strong);
-  }
-
-  .aroute__addr {
-    padding: 16px 20px;
-    border-radius: 18px;
-    background: var(--cream);
-    border: 1px solid var(--line);
-    color: var(--ink) !important;
-  }
-
-  .apicks ul {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .apicks li a {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px 14px;
-    min-height: 64px;
-    padding: 12px 20px;
-    border-radius: 18px;
-    background: var(--sand);
+  .apicks__book {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--champagne);
     color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 500;
     text-decoration: none;
     transition: background 0.2s ease;
   }
 
-  .apicks li a:hover {
-    background: var(--champagne);
+  .apicks__book:hover {
+    background: #dfc393;
   }
 
-  .apicks__name {
-    flex: 1 1 0;
-    min-width: 0;
+  /* the town questions, with the studio card beside them */
+  .abody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h, 77px) + 24px);
+  }
+
+  .aside__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 30px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--on-dark);
+  }
+
+  .aside__card .pr-eb,
+  .aside__card .pr-link {
+    color: var(--champagne);
+  }
+
+  .aside__addr {
     font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.15;
-  }
-
-  .apicks__meta {
-    order: 3;
-    flex-basis: 100%;
-    font-size: 14px;
-    color: var(--text-strong);
+    font-size: 23px;
+    line-height: 1.3;
+    color: var(--ivory);
   }
 
   .afaq {
-    max-width: 820px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
   }
 
   .aothers {
     display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: clamp(36px, 5vw, 56px);
+  }
+
+  .aothers div {
+    display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 8px;
-    font-size: 15px;
-    color: var(--text-strong);
   }
 
   .aothers a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 16px;
+    display: inline-grid;
+    place-items: center;
+    min-height: 42px;
+    padding: 0 18px;
     border-radius: 999px;
-    background: var(--cream);
     border: 1px solid var(--line);
+    background: var(--cream);
     color: var(--ink);
+    font-size: 14.5px;
     text-decoration: none;
+    transition: border-color 0.2s ease;
   }
 
+  .aothers a:hover {
+    border-color: var(--gold);
+  }
 
   .acopy {
     max-width: 42rem;
@@ -570,16 +606,63 @@ const jsonLd = [
     background: var(--gold);
   }
 
-  @media (min-width: 900px) {
-    .abody {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: clamp(40px, 6vw, 88px);
+  @media (max-width: 899.98px) {
+    .apicks {
+      grid-template-columns: 1fr;
     }
 
-    .acopy,
-    .afaq,
-    .aothers {
-      grid-column: 1 / -1;
+    .abody,
+    .afaq {
+      grid-template-columns: 1fr;
+    }
+
+    .aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 739.98px) {
+    .tbar .pr-nbar__in {
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 28px;
+    }
+
+    .tbar .pr-nbar__i {
+      flex-direction: row;
+      gap: 6px;
+    }
+
+    .tbar .pr-nbar__i svg {
+      display: none;
+    }
+
+    .tbar__trip {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .tbar .tbar__trip + .pr-nbar__i {
+      border-left: 0;
+    }
+
+    .trip {
+      font-size: 18px;
+    }
+
+    .aroute {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apicks__photo :global(img) {
+      transition: none;
+    }
+
+    .apicks__photo:hover :global(img) {
+      transform: none;
     }
   }
 </style>

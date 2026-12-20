@@ -1,13 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import '../../styles/pages-redesign.css';
 import { images } from '../../data/images';
 import { formatDate, posts } from '../../data/posts';
 import { site } from '../../data/site';
 
-const [latest, ...rest] = posts;
+const [latest, ...others] = posts;
+// The newest post and the four after it open the page as photo tiles; the rest follow as cards.
+const tiles = others.slice(0, 4);
+const rest = others.slice(4);
+const photo = (p: (typeof posts)[number]) => images[p.image ?? 'facialMask'];
 
 // The journal as a Blog with its posts, newest first.
 const jsonLd = [
@@ -29,113 +34,92 @@ const jsonLd = [
 ---
 
 <Base path="/blog/" jsonLd={jsonLd}>
-  <section class="jhero bg-sand">
-    <div class="wrap jhero__in">
-      <h1 class="display h-page">Facial notes from my <em>Fair Oaks studio</em></h1>
-      <p class="jhero__sub">Short, practical answers on choosing, timing and preparing for a facial.</p>
-    </div>
-  </section>
+  <PageHero
+    image={images.chemicalPeel.src}
+    focus="50% 45%"
+    focusPhone="62% 45%"
+    eyebrow="Journal"
+    title="Facial notes from my <em>Fair Oaks studio</em>"
+    sub="Short, practical answers on choosing, timing and preparing for a facial."
+    size="short"
+  />
 
-  <section class="wrap journal">
-    <a class="feature" href={`/blog/${latest.slug}/`}>
-      <span class="feature__photo">
-        <Image
-          src={images[latest.image ?? 'facialMask'].src}
-          alt={images[latest.image ?? 'facialMask'].alt}
-          widths={[640, 1200, 1600]}
-          sizes="(min-width: 980px) 960px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </span>
-      <span class="feature__body">
-        <span class="feature__kicker">
-          Latest · {latest.minutes} min read
-        </span>
-        <span class="feature__title">{latest.title}</span>
-        <span class="feature__desc">{latest.description}</span>
-        <span class="feature__more">
-          Read it <Arrow />
-        </span>
+  <section class="wrap mosaic">
+    <a class="tile tile--big" href={`/blog/${latest.slug}/`}>
+      <Image
+        src={photo(latest).src}
+        alt={photo(latest).alt}
+        widths={[640, 960, 1200, 1600]}
+        sizes="(min-width: 900px) 620px, 100vw"
+        loading="eager"
+      />
+      <span class="tile__body">
+        <span class="tile__meta">Latest · {latest.minutes} min read</span>
+        <span class="tile__title">{latest.title}</span>
+        <span class="tile__desc">{latest.description}</span>
       </span>
     </a>
-
-    <div class="posts">
-      {
-        rest.map((p) => (
-          <a class="pcard" href={`/blog/${p.slug}/`}>
-            <span class="pcard__photo">
-              <Image
-                src={images[p.image ?? 'facialMask'].src}
-                alt=""
-                widths={[420, 800, 1200, 1600]}
-                sizes="(min-width: 1000px) 570px, (min-width: 640px) 50vw, 100vw"
-                loading="lazy"
-              />
-            </span>
-            <span class="pcard__body">
-              <span class="pcard__meta">
-                <time datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time> · {p.minutes} min read
-              </span>
-              <span class="pcard__title">{p.title}</span>
-              <span class="pcard__desc">{p.description}</span>
-            </span>
-          </a>
-        ))
-      }
-    </div>
-    <p class="muted small">Nothing here is medical advice.</p>
+    {
+      tiles.map((p) => (
+        <a class="tile" href={`/blog/${p.slug}/`}>
+          <Image src={photo(p).src} alt="" widths={[420, 640, 900]} sizes="(min-width: 900px) 300px, 50vw" />
+          <span class="tile__body">
+            <time class="tile__meta" datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time>
+            <span class="tile__title">{p.title}</span>
+          </span>
+        </a>
+      ))
+    }
   </section>
-  <CtaBand />
+
+  <section class="pr-band pr-band--sand">
+    <div class="wrap">
+      <h2 class="pr-h2 earlier__title">Earlier <em>notes</em></h2>
+      <div class="posts">
+        {
+          rest.map((p) => (
+            <a class="pcard" href={`/blog/${p.slug}/`}>
+              <span class="pcard__photo">
+                <Image src={photo(p).src} alt="" widths={[420, 640, 900]} sizes="(min-width: 1000px) 290px, 50vw" loading="lazy" />
+              </span>
+              <span class="pcard__body">
+                <span class="pcard__meta">
+                  <time datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time> · {p.minutes} min read
+                </span>
+                <span class="pcard__title">{p.title}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="journal__note">Nothing here is medical advice.</p>
+    </div>
+  </section>
+  <div class="pr-end">
+    <CtaBand />
+  </div>
 </Base>
 
 <style>
-  .jhero {
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
-  }
-
-  .jhero__in {
-    display: flex;
-    flex-direction: column;
+  /* the newest five as photo tiles: one large, four small */
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 300px 300px;
     gap: 14px;
-    padding-block: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px);
+    padding-block: clamp(48px, 6vw, 88px);
   }
 
-  .jhero__sub {
-    max-width: 52ch;
-    color: var(--text-strong);
-  }
-
-  .journal {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(18px, 2.4vw, 28px);
-    padding-block: clamp(20px, 3vw, 36px) clamp(40px, 6vw, 72px);
-  }
-
-  .feature {
-    display: flex;
-    flex-wrap: wrap;
-    border-radius: clamp(24px, 3vw, 36px);
+  .tile {
+    position: relative;
+    border-radius: 28px;
     overflow: hidden;
     background: var(--ink);
-    color: var(--ivory);
+    color: #fff;
     text-decoration: none;
   }
 
-  .feature:hover {
-    color: var(--ivory);
-  }
-
-  .feature__photo {
-    flex: 1 1 420px;
-    min-width: 0;
-    min-height: clamp(200px, 28vw, 360px);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .feature__photo :global(img) {
+  .tile :global(img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -144,64 +128,97 @@ const jsonLd = [
     transition: transform 0.6s ease;
   }
 
-  .feature:hover .feature__photo :global(img) {
+  .tile:hover :global(img) {
     transform: scale(1.04);
   }
 
-  .feature__body {
-    flex: 1 1 400px;
-    min-width: 0;
-    padding: clamp(22px, 3.4vw, 44px) clamp(22px, 3.4vw, 48px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(35, 22, 19, 0.88), rgba(35, 22, 19, 0.1) 62%);
   }
 
-  .feature__kicker {
-    font-size: 13px;
-    letter-spacing: 0.2em;
+  .tile--big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .tile__body {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+  }
+
+  .tile--big .tile__body {
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .tile__meta {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--champagne);
   }
 
-  .feature__title {
+  .tile__title {
     font-family: var(--serif);
-    font-size: clamp(32px, 3.6vw, 52px);
-    line-height: 1.04;
+    font-size: 24px;
+    line-height: 1.08;
   }
 
-  .feature__desc {
-    color: var(--on-dark);
+  .tile--big .tile__title {
+    font-size: clamp(32px, 3.2vw, 46px);
   }
 
-  .feature__more {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--champagne);
+  .tile__desc {
+    max-width: 46ch;
+    font-size: 15px;
+    color: #efe4d6;
+  }
+
+  /* earlier notes, four across */
+  .earlier__title {
+    margin-bottom: 30px;
   }
 
   .posts {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: clamp(14px, 2vw, 22px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .pcard {
     display: flex;
     flex-direction: column;
-    border-radius: 24px;
-    overflow: hidden;
+    padding: 8px;
+    border-radius: 28px;
     background: var(--cream);
     border: 1px solid var(--line);
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
     color: var(--ink);
     text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .pcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 50px -36px rgba(43, 26, 23, 0.6);
   }
 
   .pcard__photo {
     position: relative;
-    aspect-ratio: 16 / 10;
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 21px;
     overflow: hidden;
     background: var(--sand);
   }
@@ -212,41 +229,91 @@ const jsonLd = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .pcard:hover .pcard__photo :global(img) {
-    transform: scale(1.04);
   }
 
   .pcard__body {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px 18px;
+    gap: 8px;
+    padding: 16px 10px 10px;
   }
 
   .pcard__meta {
-    font-size: 12px;
-    letter-spacing: 0.14em;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--text-strong);
+    color: var(--bronze);
   }
 
   .pcard__title {
     font-family: var(--serif);
-    font-size: 24px;
+    font-size: 21px;
     line-height: 1.12;
   }
 
-  .pcard__desc {
-    font-size: 15.5px;
-    line-height: 1.5;
-    color: var(--text-strong);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .journal__note {
+    margin-top: 28px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 899.98px) {
+    .posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 739.98px) {
+    .mosaic {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 440px 230px 230px;
+      gap: 10px;
+    }
+
+    .tile--big {
+      grid-row: auto;
+    }
+
+    .tile {
+      border-radius: 22px;
+    }
+
+    .tile__body {
+      padding: 14px;
+      gap: 6px;
+    }
+
+    .tile__meta {
+      letter-spacing: 0.1em;
+    }
+
+    .tile__title {
+      font-size: 19px;
+    }
+
+    .pcard__title {
+      font-size: 18px;
+    }
+
+    .pcard__meta {
+      letter-spacing: 0.08em;
+    }
+
+    .pcard__body {
+      padding: 12px 6px 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile :global(img),
+    .pcard {
+      transition: none;
+    }
+
+    .tile:hover :global(img),
+    .pcard:hover {
+      transform: none;
+    }
   }
 </style>

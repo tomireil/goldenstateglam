@@ -2,6 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import { images } from '../../data/images';
+import '../../styles/pages-redesign.css';
 import { areas } from '../../data/areas';
 import { serviceBySlug } from '../../data/facials';
 import { languagesLine, parking, payment, site } from '../../data/site';
@@ -23,6 +27,9 @@ const groups = [
   { title: 'Under 15 minutes', items: others.filter((a) => a.minutes <= 15) },
   { title: '20 to 25 minutes', items: others.filter((a) => a.minutes > 15) },
 ];
+const icons = ['pin', 'park', 'clock', 'chat'];
+const nearest = others[0].minutes;
+const farthest = others[others.length - 1].minutes;
 const path = '/areas/';
 const title = 'Areas I Serve | Facials near Fair Oaks, Folsom & Sacramento';
 const description =
@@ -51,38 +58,50 @@ const jsonLd = [
 ---
 
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
-  <section class="ahero bg-sand">
-    <div class="wrap ahero__in">
-      <div class="ahero__text">
-        <h1 class="display h-page">Areas <em>I serve</em></h1>
-        <p class="ahero__sub">One studio, in Fair Oaks. Nobody on this list is more than half an hour away.</p>
-      </div>
-      <a class="home" href="/areas/fair-oaks/">
-        <span class="home__pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
-        </span>
-        <span class="home__text">
-          <span class="eyebrow">The studio is here</span>
-          <strong>Fair Oaks</strong>
-          <span>{site.street}</span>
-        </span>
-        <Arrow />
-      </a>
+  <PageHero
+    image={images.glassSkin.src}
+    focus="50% 40%"
+    focusPhone="62% 40%"
+    eyebrow="One studio · Fair Oaks"
+    title="Areas <em>I serve</em>"
+    sub="One studio, in Fair Oaks. Nobody on this list is more than half an hour away."
+    link={{ label: 'See all services and prices', href: '/services/' }}
+    inline
+  />
+
+  <div class="pr-nbar">
+    <div class="pr-nbar__in">
+      <span class="pr-nbar__i"><b>{others.length}</b> towns nearby</span>
+      <span class="pr-nbar__i"><b>{nearest}–{farthest}</b> minutes away</span>
+      <span class="pr-nbar__i"><b>1</b> studio, in Fair Oaks</span>
     </div>
-  </section>
+  </div>
 
   <section class="wrap alist">
+    <div class="home">
+      <span class="home__pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+      </span>
+      <a class="home__text" href="/areas/fair-oaks/">
+        <span class="eyebrow">The studio is here</span>
+        <strong>Fair Oaks</strong>
+        <span>{site.street}</span>
+      </a>
+      <a class="pr-gbtn" href={site.mapsUrl}>
+        Directions
+        <span class="pr-gbtn__badge" aria-hidden="true"><Arrow /></span>
+      </a>
+    </div>
+
     {
       groups.map((g) => (
         <div class="agroup">
-          <h2 class="agroup__title">
-            {g.title} <span>{g.items.length}</span>
-          </h2>
+          <h2 class="agroup__title">{g.title}</h2>
           <ul>
             {g.items.map((a) => (
               <li>
                 <a href={`/areas/${a.slug}/`}>
-                  <span class="dial" style={`--p: ${Math.round((a.minutes / 30) * 100)}`}>
+                  <span class="dial">
                     <strong>{a.minutes}</strong>
                     <span>min</span>
                   </span>
@@ -90,7 +109,7 @@ const jsonLd = [
                     <span class="alist__name">{a.name}</span>
                     <span class="alist__drive">{a.driveShort} drive</span>
                   </span>
-                  <Arrow />
+                  <span class="alist__go" aria-hidden="true"><Arrow /></span>
                 </a>
               </li>
             ))}
@@ -98,66 +117,286 @@ const jsonLd = [
         </div>
       ))
     }
-    <p class="muted small">
+    <p class="alist__note">
       Drive times are typical, from the centre of each town to {site.fullAddress}. Traffic can add a few minutes.
     </p>
   </section>
 
-  <section class="wrap aknow">
-    <div class="aknow__head">
-      <p class="eyebrow eyebrow--rule">Before you drive over</p>
-      <h2 class="display h-section">The same visit, <em>wherever you start</em></h2>
+  <section class="pr-band pr-band--sand">
+    <div class="wrap aknow">
+      <div class="aknow__photo">
+        <Image src={images.package6.src} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 460px, 100vw" />
+      </div>
+      <div class="aknow__body">
+        <p class="pr-eb">Before you drive over</p>
+        <h2 class="pr-h2">The same visit, <em>wherever you start</em></h2>
+        <ul class="aknow__grid">
+          {
+            facts.map((f, i) => (
+              <li>
+                <span class="aknow__icon" aria-hidden="true">
+                  {icons[i] === 'pin' && <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>}
+                  {icons[i] === 'park' && <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3" /></svg>}
+                  {icons[i] === 'clock' && <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>}
+                  {icons[i] === 'chat' && <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4A2.5 2.5 0 0 1 4 13.5Z" /></svg>}
+                </span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="aknow__start">
+          First visit? Start with the{' '}
+          <a href={`/services/${first.slug}/`}>{first.name}</a>, {first.price} and {first.time.replace(' min', ' minutes')}.
+          Men start with the Men’s Deep Clean Facial, $180 and 90 minutes.
+          Or <a href="/which-facial/">find the facial that fits your skin</a>.
+        </p>
+      </div>
     </div>
-    <ul class="aknow__grid">
-      {
-        facts.map((f) => (
-          <li>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="aknow__start">
-      First visit? Start with the{' '}
-      <a href={`/services/${first.slug}/`}>{first.name}</a>, {first.price} and {first.time.replace(' min', ' minutes')}.
-      Men start with the Men’s Deep Clean Facial, $180 and 90 minutes.
-      Or <a href="/which-facial/">find the facial that fits your skin</a>.
-    </p>
   </section>
-  <CtaBand />
+
+  <div class="pr-end">
+    <CtaBand />
+  </div>
 </Base>
 
 <style>
-  .aknow {
+  .alist {
     display: flex;
     flex-direction: column;
-    gap: 26px;
-    padding-bottom: var(--section);
+    gap: clamp(30px, 4vw, 48px);
+    padding-block: clamp(56px, 7vw, 96px);
   }
 
-  .aknow__head {
+  /* the studio, as a dark card above the towns */
+  .home {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px;
+    padding: 26px 30px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--ivory);
+    box-shadow: 0 30px 60px -40px rgba(43, 26, 23, 0.7);
+  }
+
+  .home__pin {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--champagne);
+  }
+
+  .home__pin svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .home__text {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
   }
 
-  .aknow__grid {
+  .home__text .eyebrow {
+    color: var(--champagne);
+  }
+
+  .home__text strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(34px, 3.4vw, 42px);
+    line-height: 1;
+  }
+
+  .home__text span:last-child {
+    font-size: 15px;
+    color: var(--on-dark);
+  }
+
+  .agroup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .agroup__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 2.6vw, 34px);
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .agroup ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+
+  .agroup a {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px 78px 20px 22px;
+    border-radius: 28px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 44px -40px rgba(43, 26, 23, 0.6);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .agroup a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 50px -36px rgba(43, 26, 23, 0.6);
+  }
+
+  .dial {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--sand);
+    line-height: 1;
+  }
+
+  .dial strong {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    color: #7a551d;
+  }
+
+  .dial span {
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .alist__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .alist__name {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.05;
+  }
+
+  .alist__drive {
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+
+  .alist__go {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .agroup a:hover .alist__go {
+    transform: translateX(3px);
+  }
+
+  .alist__note {
+    max-width: 70ch;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* the same visit: photo beside the four facts */
+  .aknow {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: stretch;
+  }
+
+  .aknow__photo {
+    position: relative;
+    min-height: 520px;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .aknow__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .aknow__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .aknow__grid {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 30px;
   }
 
   .aknow__grid li {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 24px 26px;
-    border-radius: 24px;
-    background: var(--sand);
+    gap: 10px;
+  }
+
+  .aknow__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--bronze);
+  }
+
+  .aknow__icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: var(--bronze);
+    stroke-width: 1.5;
   }
 
   .aknow__grid h3 {
@@ -169,208 +408,74 @@ const jsonLd = [
   }
 
   .aknow__grid p {
+    font-size: 15px;
     color: var(--text-strong);
   }
 
   .aknow__start {
-    max-width: 62ch;
-  }
-
-  .ahero {
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
-  }
-
-  .ahero__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px clamp(32px, 6vw, 80px);
-    padding-block: clamp(22px, 3vw, 44px) clamp(24px, 3vw, 44px);
-  }
-
-  .ahero__text {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .ahero__sub {
-    max-width: 46ch;
+    margin-top: 10px;
+    font-size: 16px;
     color: var(--text-strong);
+    max-width: 70ch;
   }
 
-  /* the studio's own town, as a dark card */
-  .home {
-    flex: 1 1 340px;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
-    border-radius: 24px;
-    background: var(--ink);
-    color: var(--ivory);
-    text-decoration: none;
-  }
-
-  .home__pin {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--champagne);
-  }
-
-  .home__pin svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .home__text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 14px;
-    color: rgb(255 255 255 / 0.8);
-  }
-
-  .home__text .eyebrow {
-    color: var(--champagne);
-    font-size: 11px;
-  }
-
-  .home__text strong {
+  .aknow__start a {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.1;
-    color: var(--ivory);
+    font-style: italic;
+    font-size: 1.12em;
+    color: var(--bronze);
   }
 
-  .alist {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(26px, 4vw, 40px);
-    padding-block: clamp(26px, 4vw, 48px) clamp(40px, 6vw, 72px);
+  @media (max-width: 739.98px) {
+    .home {
+      grid-template-columns: auto minmax(0, 1fr);
+      padding: 22px;
+    }
+
+    .home .pr-gbtn {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
+    .home__pin {
+      width: 58px;
+      height: 58px;
+    }
+
+    .agroup a {
+      padding: 16px 70px 16px 16px;
+    }
+
+    .dial {
+      width: 66px;
+      height: 66px;
+    }
+
+    .dial strong {
+      font-size: 27px;
+    }
+
+    .aknow {
+      grid-template-columns: 1fr;
+    }
+
+    .aknow__photo {
+      min-height: 260px;
+    }
+
+    .aknow__grid {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .agroup {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
+  @media (prefers-reduced-motion: reduce) {
+    .agroup a,
+    .alist__go {
+      transition: none;
+    }
 
-  .agroup__title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(26px, 3vw, 36px);
-    line-height: 1.1;
-  }
-
-  .agroup__title span {
-    display: grid;
-    place-items: center;
-    min-width: 30px;
-    height: 30px;
-    padding: 0 8px;
-    border-radius: 999px;
-    background: var(--champagne);
-    font-family: var(--sans);
-    font-size: 14px;
-  }
-
-  .agroup ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: 10px;
-  }
-
-  .agroup li a {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 20px 12px 12px;
-    border-radius: 22px;
-    background: var(--cream);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    transition:
-      border-color 0.2s ease,
-      background 0.2s ease;
-  }
-
-  .agroup li a:hover {
-    border-color: #e3d3b7;
-    background: #fff;
-  }
-
-  /* a small dial: the gold arc is the drive time out of 30 minutes */
-  .dial {
-    position: relative;
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background:
-      radial-gradient(closest-side, var(--cream) 80%, transparent 81%),
-      conic-gradient(var(--bronze) calc(var(--p) * 1%), var(--sand) 0);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    line-height: 1;
-    color: var(--text-strong);
-  }
-
-  .agroup li a:hover .dial {
-    background:
-      radial-gradient(closest-side, #fff 80%, transparent 81%),
-      conic-gradient(var(--bronze) calc(var(--p) * 1%), var(--sand) 0);
-  }
-
-  .dial strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 22px;
-    font-variant-numeric: lining-nums;
-    letter-spacing: 0;
-    color: var(--ink);
-  }
-
-  .alist__text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .alist__name {
-    font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1.1;
-  }
-
-  .alist__drive {
-    font-size: 14px;
-    color: var(--text-strong);
+    .agroup a:hover {
+      transform: none;
+    }
   }
 </style>

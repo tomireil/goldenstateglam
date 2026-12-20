@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/pages-redesign.css';
 import { formatDate, posts } from '../../data/posts';
 import { experience, site } from '../../data/site';
 import { bookUrl } from '../../data/booking';
@@ -94,7 +95,18 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   ogType="article"
   ogImageAlt={photo?.alt}
 >
-  <header class="post-hero bg-sand">
+  <header class="post-hero">
+    <div class="post-hero__photo">
+      <Image
+        src={heroPhoto.src}
+        alt={heroPhoto.alt}
+        quality={heroPhoto.quality}
+        widths={[640, 960, 1440, 1920, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
     <div class="wrap post-hero__in">
       <div class="post-hero__text">
         <a class="post-hero__back" href="/blog/"><span aria-hidden="true">←</span> Journal</a>
@@ -116,17 +128,6 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
             </span>
           </p>
         </div>
-      </div>
-      <div class="post-hero__photo">
-        <Image
-          src={heroPhoto.src}
-          alt={heroPhoto.alt}
-          quality={heroPhoto.quality}
-          widths={[480, 800, 1200, 1600]}
-          sizes="(min-width: 980px) 780px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
       </div>
     </div>
   </header>
@@ -219,9 +220,9 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     </aside>
   </article>
 
-  <section class="bg-sand">
-    <div class="wrap section stack" style="gap: 28px">
-      <h2 class="display h-sub">Also in the <em>journal</em></h2>
+  <section class="pr-band pr-band--sand">
+    <div class="wrap stack" style="gap: 28px">
+      <h2 class="pr-h2">Also in the <em>journal</em></h2>
       <div class="more">
         {
           more.map((p) => (
@@ -245,8 +246,9 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
       </div>
     </div>
   </section>
-  <div style="height: clamp(36px, 5vw, 64px)"></div>
-  <CtaBand service={svc.slug} />
+  <div class="pr-end">
+    <CtaBand service={svc.slug} />
+  </div>
 </Base>
 
 <script>
@@ -372,25 +374,45 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     }
   }
 
-  /* ---------- top band ---------- */
+  /* ---------- top band: the post's photo fills a dark headline area ---------- */
   .post-hero {
+    position: relative;
+    min-height: clamp(520px, 70svh, 660px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
     border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .post-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(43, 26, 23, 0.88) 0, rgba(43, 26, 23, 0.55) 45%, rgba(43, 26, 23, 0.12) 85%),
+      linear-gradient(0deg, rgba(43, 26, 23, 0.6), rgba(43, 26, 23, 0) 50%);
   }
 
   .post-hero__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px clamp(32px, 6vw, 80px);
-    padding-block: clamp(18px, 2.4vw, 36px) clamp(22px, 3vw, 40px);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-block: 140px clamp(56px, 7vw, 96px);
   }
 
   .post-hero__text {
-    flex: 1 1 420px;
-    min-width: 0;
+    max-width: 760px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 22px;
+  }
+
+  .post-hero__text :global(h1) {
+    font-size: clamp(40px, 5vw, 74px);
+    line-height: 1;
+    color: #fff;
   }
 
   .post-hero__back {
@@ -401,21 +423,20 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     min-height: 40px;
     padding: 0 16px;
     border-radius: 999px;
-    background: var(--ivory);
-    border: 1px solid var(--line);
+    border: 1px solid rgba(232, 207, 166, 0.45);
     font-size: 14px;
-    color: var(--ink);
+    color: var(--champagne);
     text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .post-hero__back:hover {
+    background: rgba(255, 252, 248, 0.08);
   }
 
   .post-hero__photo {
-    position: relative;
-    flex: 1 1 360px;
-    min-width: 0;
-    aspect-ratio: 4 / 3;
-    border-radius: 28px;
-    overflow: hidden;
-    background: var(--sand-deep);
+    position: absolute;
+    inset: 0;
   }
 
   .post-hero__photo :global(img) {
@@ -424,6 +445,21 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 72%;
+  }
+
+  @media (max-width: 739.98px) {
+    .post-hero {
+      min-height: 560px;
+    }
+
+    .post-hero::after {
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.95) 0, rgba(43, 26, 23, 0.7) 50%, rgba(43, 26, 23, 0.15) 100%);
+    }
+
+    .post-hero__in {
+      padding-block: 200px 48px;
+    }
   }
 
   .byline {
@@ -432,7 +468,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     gap: 12px;
     font-size: 15px;
     line-height: 1.4;
-    color: var(--ink);
+    color: var(--on-dark);
   }
 
   .byline :global(.byline__face) {
@@ -447,11 +483,12 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   .byline a {
     text-decoration: none;
     font-weight: 500;
+    color: var(--champagne);
   }
 
   .byline span {
     display: block;
-    color: var(--text-strong);
+    color: #cdbcab;
     font-size: 14px;
   }
 
@@ -460,7 +497,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding-block: clamp(20px, 3vw, 40px) clamp(40px, 6vw, 72px);
+    padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px);
   }
 
   .article__main {
@@ -555,7 +592,7 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     gap: 2px 16px;
     padding: 16px 16px 16px 20px;
     border-radius: 20px;
-    background: var(--ink);
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
     color: var(--ivory);
     text-decoration: none;
   }
@@ -739,16 +776,19 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
   .mcard {
     display: flex;
     flex-direction: column;
-    border-radius: 24px;
-    overflow: hidden;
+    padding: 8px;
+    border-radius: 30px;
     background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
     color: var(--ink);
     text-decoration: none;
   }
 
   .mcard__photo {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
+    border-radius: 23px;
     overflow: hidden;
   }
 
@@ -769,14 +809,14 @@ const ogImage = og ? new URL(og.src, site.url).href : undefined;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 20px 22px 24px;
+    padding: 16px 12px 12px;
   }
 
   .mcard__meta {
     font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--text-strong);
+    color: var(--bronze);
   }
 
   .mcard__title {
