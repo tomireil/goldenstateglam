@@ -111,6 +111,13 @@ const at = services.indexOf(s);
 const reviews = [0, 1, 2].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
 // The visit length as a bare number for the menu card, e.g. '75 min' → '75'.
 const minutes = s.time.replace(/\s*min.*$/, '');
+// Town pages linked from the studio band on the three services that clients drive in for most.
+const driveFrom: Record<string, { name: string; slug: string }[]> = {
+  'clear-skin-facial': ['Carmichael', 'Orangevale', 'Citrus Heights', 'Folsom', 'Sacramento'],
+  'mens-deep-clean': ['Carmichael', 'Orangevale', 'Citrus Heights', 'Sacramento'],
+  'lift-firm-facial': ['Folsom'],
+}
+  [s.slug]?.map((name) => ({ name, slug: name.toLowerCase().replace(/\s+/g, '-') })) ?? [];
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -264,35 +271,6 @@ const jsonLd = [
         s.slug === 'signature-deep-cleanse' && (
           <p class="muted">
             Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
-          </p>
-        )
-      }
-      {
-        s.slug === 'lift-firm-facial' && (
-          <p class="muted">
-            Coming from Folsom? See <a href="/areas/folsom/">the drive from Folsom</a>, or read{' '}
-            <a href="/blog/best-facial-near-folsom/">Best Facial near Folsom, CA? Which One Fits You</a>.
-          </p>
-        )
-      }
-      {
-        s.slug === 'mens-deep-clean' && (
-          <p class="muted">
-            Driving in? See the drive from <a href="/areas/carmichael/">Carmichael</a>,{' '}
-            <a href="/areas/orangevale/">Orangevale</a>, <a href="/areas/citrus-heights/">Citrus Heights</a> or{' '}
-            <a href="/areas/sacramento/">Sacramento</a>. For a guide that goes deeper on shaving, read{' '}
-            <a href="/blog/mens-facial-shaving-sensitive-carmichael/">Men’s Facial for Shaving-Sensitive Skin near Carmichael</a>.
-          </p>
-        )
-      }
-      {
-        s.slug === 'clear-skin-facial' && (
-          <p class="muted">
-            Driving in? See the drive from <a href="/areas/carmichael/">Carmichael</a>,{' '}
-            <a href="/areas/orangevale/">Orangevale</a>, <a href="/areas/citrus-heights/">Citrus Heights</a>,{' '}
-            <a href="/areas/folsom/">Folsom</a> or <a href="/areas/sacramento/">Sacramento</a>. For a longer read on
-            what an acne facial involves, see{' '}
-            <a href="/blog/acne-facial-fair-oaks/">What Is an Acne Facial? Breakout-Prone Skin in Fair Oaks</a>.
           </p>
         )
       }
@@ -548,6 +526,27 @@ const jsonLd = [
         <h2 class="display h-sub">Visiting <em>the studio</em></h2>
         <p>Every visit is at my one studio in Fair Oaks. {visitFrom}</p>
         <p class="tvisit__links"><a href={site.mapsUrl}>Directions</a><a href="/areas/">Drive times</a></p>
+        {
+          driveFrom.length > 0 && (
+            <div class="tvisit__from">
+              <span>Driving from</span>
+              <ul>
+                {driveFrom.map((t) => (
+                  <li>
+                    <a href={`/areas/${t.slug}/`}>{t.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          s.slug === 'lift-firm-facial' && (
+            <p class="tvisit__read">
+              Coming from Folsom? Read <a href="/blog/best-facial-near-folsom/">Best Facial near Folsom, CA? Which One Fits You</a>.
+            </p>
+          )
+        }
       </div>
       <ul class="st__facts">
         <li>
@@ -1539,6 +1538,54 @@ const jsonLd = [
     font-family: var(--serif);
     font-style: italic;
     font-size: 19px;
+    color: #6f4c17;
+  }
+
+  .tvisit__from {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .tvisit__from span {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6f4c17;
+  }
+
+  .tvisit__from ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tvisit__from a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid rgba(111, 76, 23, 0.35);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+
+  .tvisit__from a:hover {
+    background: rgba(255, 252, 248, 0.6);
+  }
+
+  .tvisit__read {
+    font-size: 15px;
+  }
+
+  .tvisit__read a {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
     color: #6f4c17;
   }
 
