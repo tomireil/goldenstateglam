@@ -1138,29 +1138,59 @@ main :is(p, dd, small) a:not([class]):focus-visible,
   color: #fff;
 }
 
-/* Phones, on pages with their own pinned bar: the header slides away on the way down (Header.astro),
-   and the page's bar moves up to the top of the screen in its place. */
+/* Phones, on pages with their own pinned bar (Header.astro adds html.bar-merged once that bar is pinned):
+   the header slides away and the bar becomes one full-width row at the top, with the menu button on its left. */
+.pinbar__menu {
+  display: none;
+}
+
 @media (max-width: 979px) {
   .site-header {
     transition: transform var(--header-ease, 0.45s ease);
   }
 
-  .site-header.is-away {
+  html.bar-merged .site-header {
     transform: translateY(-100%);
   }
 
-  [data-pinbar] {
-    transition: top 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  html.bar-merged [data-pinbar] {
+    top: 0;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0 8px 12px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 14px 30px -20px rgba(43, 26, 23, 0.5);
+    pointer-events: auto;
   }
 
-  html.header-away [data-pinbar] {
-    top: 10px;
+  html.bar-merged [data-pinbar] > :not(.pinbar__menu) {
+    flex: 1;
+    padding: 0 8px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html.bar-merged .pinbar__menu {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-right: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--ink);
+    cursor: pointer;
   }
 }
 
 @media (max-width: 979px) and (prefers-reduced-motion: reduce) {
-  .site-header,
-  [data-pinbar] {
+  .site-header {
     transition: none;
   }
 }

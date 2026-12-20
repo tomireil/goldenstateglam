@@ -80,35 +80,47 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 </script>
 
 <script is:inline>
-  // Pages with a pinned bar of their own (services, skin concerns): on phones the header slides away while
-  // you scroll down, so that bar can take the top of the screen. Scrolling back up brings the header back.
+  // Pages with a pinned bar of their own (services, skin concerns): on phones, once that bar reaches the top,
+  // the header slides away and the bar becomes one full-width row with the menu button on its left.
+  // Back near the top of the page, the header returns. Styles in global.css (html.bar-merged).
   (function () {
     var header = document.querySelector('[data-header]');
-    // The page's bar comes after the header, so look for it once the page has been read.
     if (!header) return;
+    // The page's bar comes after the header, so look for it once the page has been read.
     document.addEventListener('DOMContentLoaded', function () {
-      if (document.querySelector('[data-pinbar]')) start();
+      var bar = document.querySelector('[data-pinbar]');
+      if (bar) start(bar);
     });
-    function start() {
+    function start(bar) {
       var phone = window.matchMedia('(max-width: 979px)');
       var root = document.documentElement;
-      var last = window.scrollY;
-      var set = function (away) {
-        header.classList.toggle('is-away', away);
-        root.classList.toggle('header-away', away);
+      var menu = header.querySelector('details.menu');
+      // A marker where the bar sits in the page: once it has scrolled under the header, the bar is pinned.
+      var mark = document.createElement('div');
+      bar.parentNode.insertBefore(mark, bar);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pinbar__menu';
+      btn.setAttribute('aria-label', 'Open menu');
+      btn.innerHTML = menu ? menu.querySelector('summary').innerHTML : '';
+      bar.insertBefore(btn, bar.firstChild);
+      // The menu opens from the header, so bring the header back at once (no slide) and then open it.
+      btn.addEventListener('click', function () {
+        header.style.transition = 'none';
+        root.classList.remove('bar-merged');
+        header.getBoundingClientRect();
+        if (menu) menu.open = true;
+        requestAnimationFrame(function () {
+          header.style.transition = '';
+        });
+      });
+      var update = function () {
+        var merged = phone.matches && !root.classList.contains('menu-open') && mark.getBoundingClientRect().top < 120;
+        root.classList.toggle('bar-merged', merged);
       };
-      window.addEventListener(
-        'scroll',
-        function () {
-          var y = window.scrollY;
-          var d = y - last;
-          if (!phone.matches || root.classList.contains('menu-open') || y < 160) set(false);
-          else if (d > 6) set(true);
-          else if (d < -6) set(false);
-          if (Math.abs(d) > 6 || y < 160) last = y;
-        },
-        { passive: true },
-      );
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      phone.addEventListener('change', update);
     }
   })();
 </script>
