@@ -500,7 +500,8 @@ const jsonLd = [
                   {o.deposit && <small>{o.deposit}</small>}
                 </p>
                 <a class="tc__book" href={bookUrl(o.slug)} rel="nofollow">
-                  Book<span class="sr-only">: {o.name}</span> <Arrow />
+                  Book<span class="sr-only">: {o.name}</span>
+                  <span class="tc__badge" aria-hidden="true"><Arrow /></span>
                 </a>
               </div>
             </div>
@@ -1564,26 +1565,49 @@ const jsonLd = [
     color: var(--muted);
   }
 
+  /* the site's gold Book button with its dark arrow badge, card size */
   .tc__book {
     position: relative;
     z-index: 2;
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 0 20px;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 5px 0 18px;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--ivory);
+    background: var(--champagne);
+    color: var(--ink);
     font-size: 14.5px;
     font-weight: 500;
     text-decoration: none;
-    transition: background 0.2s ease;
+    box-shadow: 0 14px 28px -20px rgba(43, 26, 23, 0.6);
+    transition: background 0.25s ease;
   }
 
   .tc__book:hover {
-    background: var(--bronze);
+    background: #dfc393;
+  }
+
+  .tc__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .tc__badge :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tc__book:hover .tc__badge {
+    transform: translateX(3px);
   }
 
   /* ---------- visiting the studio, on the gold band ---------- */
