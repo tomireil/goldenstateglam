@@ -186,7 +186,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     </div>
   </section>
 
-  <section class="aband aband--sand">
+  <section class="aband aband--gold">
     <div class="wrap astudio">
       <div class="astudio__text">
         <h2 class="display h-sub">One studio, <em>four days a week</em></h2>
@@ -430,7 +430,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     font-size: 17px;
   }
 
-  /* ---- Training: a light card with a photo ---- */
+  /* ---- Training: a dark card with a photo ---- */
   .atrain-wrap {
     padding-bottom: calc(var(--r) + var(--pad));
   }
@@ -438,11 +438,19 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
   .atrain {
     display: flex;
     flex-direction: column-reverse;
-    border: 1px solid var(--line);
     border-radius: 32px;
     overflow: hidden;
-    background: var(--cream);
+    background: #2f1d19;
+    color: var(--on-dark);
     box-shadow: 0 30px 60px -44px rgba(43, 26, 23, 0.5);
+  }
+
+  .atrain__text :global(h2) {
+    color: var(--ivory);
+  }
+
+  .atrain__text :global(h2 em) {
+    color: var(--champagne);
   }
 
   .atrain__ph {
@@ -474,7 +482,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     font-size: 11.5px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--bronze);
+    color: var(--champagne);
   }
 
   .atrain ul {
@@ -485,17 +493,16 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 
   .atrain li {
     padding: 8px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(232, 207, 166, 0.4);
     border-radius: 999px;
-    background: var(--ivory);
     font-family: var(--serif);
     font-size: 18px;
-    color: var(--ink);
+    color: var(--ivory);
   }
 
   .atrain li a {
     color: inherit;
-    text-decoration-color: var(--bronze);
+    text-decoration-color: var(--champagne);
     text-underline-offset: 4px;
   }
 
@@ -511,8 +518,14 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
     background: var(--sand);
   }
 
-  .aband--ivory {
-    background: var(--ivory);
+  .aband--gold {
+    background: linear-gradient(180deg, #f1e2c6 0%, #ecd9b8 100%);
+  }
+
+  /* a deeper bronze keeps the accents readable on the gold */
+  .aband--gold :global(h2 em),
+  .aband--gold .astudio__links a {
+    color: #6f4c17;
   }
 
   .aband--dark {
@@ -814,7 +827,7 @@ const said = ["Karen O'Connor", 'Arina Paramonova', 'Yuliya Muslimova'].map((n) 
 
   .ahours {
     padding: 10px 24px;
-    border: 1px solid var(--line);
+    border: 1px solid #dcc8a4;
     border-radius: 26px;
     background: var(--ivory);
   }
