@@ -219,8 +219,8 @@ const jsonLd = [
                   )}
                 </header>
                 <div class:list={['rail', { 'rail--fit': fit, 'rail--one': n === 1 }]} data-rail tabindex={fit ? undefined : 0}>
-                  {g.items.map((c) => (
-                    <article class="tc" id={g.id === 'packages' ? c.key : undefined}>
+                  {g.items.map((c, ci) => (
+                    <article class="tc" id={g.id === 'packages' ? c.key : undefined} style={`--i: ${ci}`}>
                       <div class="tc__ph">
                         <Image
                           src={images[c.image].src}
@@ -917,6 +917,32 @@ const jsonLd = [
     }
   }
 
+  /* After a category is picked, its heading fades in and its cards rise into place one by one. */
+  @keyframes tc-in {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.975);
+    }
+  }
+
+  @keyframes hd-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-in .group:not(.is-dim) .group__hd {
+      animation: hd-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    }
+
+    .is-in .group:not(.is-dim) .tc {
+      animation: tc-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+      animation-delay: calc(60ms + min(var(--i, 0), 5) * 75ms);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tc,
     .tc__ph > :global(img),
@@ -982,6 +1008,12 @@ const jsonLd = [
         // Rows start from their first card again, and the arrows are worked out for the new layout.
         document.querySelectorAll<HTMLElement>('[data-rail]').forEach((rail) => (rail.scrollLeft = 0));
         window.dispatchEvent(new Event('resize'));
+        // The cards of the picked category rise into place one after another.
+        if (menu) {
+          menu.classList.remove('is-in');
+          void menu.offsetWidth;
+          menu.classList.add('is-in');
+        }
         // If the bar has followed the page down, bring the top of the list back under it.
         if (menu) {
           const bottom = bar.getBoundingClientRect().bottom;
