@@ -275,7 +275,7 @@ const jsonLd = [
         )
       }
       {
-        s.seeAlso && (
+        s.seeAlso && bestFor.length === 0 && (
           <p class="muted">
             {s.seeAlso.text} <a href={`/services/${s.seeAlso.slug}/`}>{serviceBySlug(s.seeAlso.slug).name}</a>.
           </p>
@@ -293,6 +293,15 @@ const jsonLd = [
               </li>
             ))}
           </ul>
+          {s.seeAlso && (
+            <p class="tbest__also">
+              {s.seeAlso.text}{' '}
+              <a href={`/services/${s.seeAlso.slug}/`}>
+                {serviceBySlug(s.seeAlso.slug).name}
+                <span aria-hidden="true"> →</span>
+              </a>
+            </p>
+          )}
           <div class="tbest__ask">
             <p class="tbest__q">Not sure it’s the <em>right one?</em></p>
             <p>
@@ -839,6 +848,28 @@ const jsonLd = [
 
   .fits span::first-letter {
     text-transform: uppercase;
+  }
+
+  /* a pointer to a related treatment, under the chips */
+  .tbest__also {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted, #6b5a52);
+  }
+
+  .tbest__also a {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--bronze);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .tbest__also a:hover {
+    text-decoration: underline;
   }
 
   /* the question that closes the card, in Veronika's voice, on its dark half */
