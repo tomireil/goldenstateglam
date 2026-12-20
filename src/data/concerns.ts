@@ -9,6 +9,8 @@ export interface Concern {
   ask?: string;
   /** The concern in the visitor's words. */
   title: string;
+  /** One or two words for the page's floating bar. Left off the catch-all entry, which has its own banner. */
+  short?: string;
   /** One or two plain sentences. */
   text: string;
   /** Service slugs, best match first. */
@@ -20,6 +22,7 @@ export interface Concern {
 export const concerns: Concern[] = [
   {
     id: 'clogged-pores',
+    short: 'Clogged pores',
     ask: 'clogged pores and blackheads',
     title: 'Clogged pores and blackheads',
     text: 'The Signature Deep Cleanse is my most thorough clean. Exfoliation loosens what’s sitting in your pores, extractions clear it out, and a mask calms everything down.',
@@ -27,6 +30,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'breakouts',
+    short: 'Breakouts',
     ask: 'breakouts',
     title: 'Breakouts and congested skin',
     text: 'The Clear Skin Facial is built for skin that breaks out. It’s gentler than the deep cleanse and works best as a series.',
@@ -34,6 +38,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'back-breakouts',
+    short: 'Back',
     ask: 'breakouts on my back',
     title: 'Breakouts on your back',
     text: 'The Back Reset is a back facial: deep cleansing, extractions and a purifying mask for a spot that’s hard to reach yourself.',
@@ -41,6 +46,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'dull-dry',
+    short: 'Dry skin',
     ask: 'dull, dry or dehydrated skin',
     title: 'Dull, dry or dehydrated skin',
     text: 'The Korean Glass Skin Facial layers hydrating serums for smooth, dewy skin. For dry or mature skin that needs moisture put back, look at Facial Sculpting Therapy.',
@@ -49,6 +55,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'fine-lines',
+    short: 'Fine lines',
     ask: 'fine lines',
     title: 'Fine lines and skin that’s lost some bounce',
     text: 'The Lift & Firm Facial pairs peptides and a firming mask with sculpting massage and LED light. No needles, no downtime.',
@@ -56,6 +63,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'puffiness',
+    short: 'Puffiness',
     ask: 'a puffy face',
     title: 'A puffy face or facial tension',
     text: 'Two massage-led options. The Lymphatic Drainage Facial Massage is hands only. The Sculpt & Drain Facial adds gua sha tools and shoulder massage.',
@@ -63,6 +71,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'razor-irritation',
+    short: 'For men',
     ask: 'razor irritation',
     title: 'Razor irritation and men’s skin',
     text: 'The Men’s Deep Clean Facial clears clogged pores and gives extra care to the beard and shaving areas. It’s an easy first facial.',
@@ -70,6 +79,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'uneven-tone',
+    short: 'Uneven tone',
     ask: 'uneven tone or marks left by breakouts',
     title: 'Uneven tone, dullness or marks left by breakouts',
     text: 'A Chemical Peel lifts away dull surface skin. New to peels? I always recommend a facial first: the New Client Signature Facial, or the Men’s Deep Clean Facial for men. Then the peel. For stubborn dark spots or texture, the Advanced Italian Skin Renewal and Exopeel go further.',
@@ -77,6 +87,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'texture-scars',
+    short: 'Texture',
     ask: 'rough texture, enlarged pores or fine lines',
     title: 'Rough texture, enlarged pores or fine lines',
     text: 'Microneedling is my full two-hour cosmetic session, with numbing first, for rough texture, enlarged pores and fine lines. Exosome Therapy + Microneedling is the shorter visit, for fine lines, dull or tired-looking skin and uneven texture or tone.',
@@ -84,6 +95,7 @@ export const concerns: Concern[] = [
   },
   {
     id: 'stress',
+    short: 'Stress',
     ask: 'stress',
     title: 'Stress, and trouble switching off',
     text: 'The Deep Relax & Sleep Ritual is a relaxation facial with face, scalp, neck and shoulder massage and a guided sleep meditation.',
