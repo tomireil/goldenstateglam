@@ -105,10 +105,10 @@ const withLinks = (t: string) =>
       const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]+)\)$/);
       return m ? { text: m[1], href: m[2] } : part;
     });
-// Three Google reviews for the wall, quoted in full. Short ones only, and a different three on neighbouring pages.
-const shortReviews = googleReviews.filter((r) => r.text.length >= 90 && r.text.length <= 320);
+// Four short Google reviews for the review strip, quoted in full, and a different set on neighbouring pages.
+const shortReviews = googleReviews.filter((r) => r.text.length >= 50 && r.text.length <= 250);
 const at = services.indexOf(s);
-const reviews = [0, 1, 2].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
+const reviews = [0, 1, 2, 3].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
 // The visit length as a bare number for the menu card, e.g. '75 min' → '75'.
 const minutes = s.time.replace(/\s*min.*$/, '');
 // Town pages linked from the studio band on the three services that clients drive in for most.
@@ -411,25 +411,29 @@ const jsonLd = [
     )
   }
 
-  <section class="trev">
-    <div class="wrap trev__in">
-      <h2 class="display h-sub">What clients <em>say about me</em></h2>
-      <div class="trev__grid">
-        <div class="trev__score">
-          <p class="trev__big">{site.rating}</p>
-          <p class="trev__stars" aria-hidden="true">★★★★★</p>
-          <p>on Google, {site.reviewCount} reviews</p>
-          <a href="/reviews/">Read all reviews</a>
-        </div>
+  <section class="wrap trev">
+    <h2 class="sr-only">What clients say about me</h2>
+    <div class="trev__in" data-rev>
+      <a class="trev__score" href="/reviews/">
+        <strong>{site.rating}</strong>
+        <span>
+          <span class="trev__stars" aria-hidden="true">★★★★★</span>
+          <span>{site.reviewCount} Google reviews</span>
+        </span>
+      </a>
+      <div class="trev__quotes">
         {
-          reviews.map((r) => (
-            <figure class="trev__card">
-              <p class="trev__stars" aria-hidden="true">★★★★★</p>
-              <blockquote>{r.text}</blockquote>
+          reviews.map((r, i) => (
+            <figure class={i === 0 ? 'is-on' : undefined}>
+              <blockquote>“{r.text}”</blockquote>
               <figcaption>{r.name}, on Google</figcaption>
             </figure>
           ))
         }
+      </div>
+      <div class="trev__nav">
+        <button type="button" data-rev-step="-1" aria-label="Previous review"><span class="trev__back"><Arrow /></span></button>
+        <button type="button" data-rev-step="1" aria-label="Next review"><Arrow /></button>
       </div>
     </div>
   </section>
@@ -608,6 +612,19 @@ const jsonLd = [
       box.classList.add('is-all');
       btn.remove();
     });
+  });
+
+  // Review strip: the arrows step through the reviews, which are all in the page.
+  document.querySelectorAll<HTMLElement>('[data-rev]').forEach((box) => {
+    const quotes = [...box.querySelectorAll('figure')];
+    let on = 0;
+    box.querySelectorAll<HTMLButtonElement>('[data-rev-step]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        quotes[on].classList.remove('is-on');
+        on = (on + Number(btn.dataset.revStep) + quotes.length) % quotes.length;
+        quotes[on].classList.add('is-on');
+      }),
+    );
   });
 
   // Sections fade in and rise as they scroll into view. Without the observer, or with reduced motion, nothing is hidden.
@@ -1255,129 +1272,128 @@ const jsonLd = [
     color: var(--bronze);
   }
 
-  /* ---------- review wall on a dark band ---------- */
+  /* ---------- reviews: one slim strip, score on the left, one review at a time ---------- */
   .trev {
-    border-radius: clamp(28px, 4vw, 56px);
-    background: linear-gradient(180deg, #3a2520, var(--ink) 70%);
-    color: var(--on-dark);
+    padding-block: 0;
+  }
+
+  .trev + .tmore {
+    padding-top: clamp(40px, 5vw, 64px);
   }
 
   .trev__in {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding-block: clamp(56px, 7vw, 96px);
-  }
-
-  .trev h2 {
-    color: var(--ivory);
-  }
-
-  .trev h2 :global(em) {
-    color: var(--champagne);
-  }
-
-  .trev__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 36px;
+    padding: 22px 34px;
+    border-radius: 60px;
+    background: var(--sand);
   }
 
   .trev__score {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px;
-    border-radius: 24px;
-    background: var(--champagne);
+    align-items: center;
+    gap: 14px;
+    padding-right: 36px;
+    border-right: 1px solid var(--line-strong);
     color: var(--ink);
-    font-size: 14.5px;
+    text-decoration: none;
   }
 
-  .trev__big {
+  .trev__score strong {
     font-family: var(--serif);
-    font-size: 72px;
+    font-weight: 400;
+    font-size: 46px;
     line-height: 1;
     font-variant-numeric: lining-nums;
   }
 
-  .trev__stars {
-    font-size: 15px;
-    letter-spacing: 0.2em;
-  }
-
-  .trev__score a {
-    margin-top: auto;
-    padding-top: 12px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 18px;
-    color: inherit;
-  }
-
-  .trev__card {
+  .trev__score > span {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .trev__score:hover > span > span:last-child {
+    text-decoration: underline;
+  }
+
+  .trev__stars {
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: #a9803f;
+  }
+
+  /* every review sits in the same cell, so the strip keeps one height */
+  .trev__quotes {
+    display: grid;
+  }
+
+  .trev__quotes figure {
+    grid-area: 1 / 1;
+    align-self: center;
     margin: 0;
-    padding: 24px;
-    border: 1px solid rgba(232, 207, 166, 0.18);
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--ivory);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease,
+      visibility 0.5s;
   }
 
-  .trev__card .trev__stars {
-    color: var(--champagne);
+  .trev__quotes figure.is-on {
+    opacity: 1;
+    visibility: visible;
   }
 
-  .trev__card blockquote {
+  .trev__quotes blockquote {
     margin: 0;
     font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.35;
-  }
-
-  .trev__card figcaption {
-    margin-top: auto;
-    font-size: 13px;
-    color: var(--on-dark);
-  }
-
-  /* ---------- questions: heading on the left, answers on the right ---------- */
-  /* the reviews sit on sand, so dark and light bands take turns down the page */
-  .trev {
-    background: var(--sand);
-    color: var(--text);
-  }
-
-  .trev h2 {
+    font-size: 23px;
+    line-height: 1.25;
     color: var(--ink);
   }
 
-  .trev h2 :global(em) {
-    color: var(--bronze);
-  }
-
-  .trev__score {
-    background: linear-gradient(135deg, #3a2520, var(--ink));
-    color: var(--champagne);
-  }
-
-  .trev__card {
-    border-color: var(--line);
-    background: var(--cream);
-    color: var(--ink);
-  }
-
-  .trev__card .trev__stars {
-    color: var(--gold);
-  }
-
-  .trev__card figcaption {
+  .trev__quotes figcaption {
+    margin-top: 4px;
+    font-size: 13.5px;
     color: var(--muted);
   }
 
+  .trev__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .trev__nav button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .trev__nav button:hover {
+    background: var(--cream);
+  }
+
+  .trev__nav :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .trev__back {
+    display: grid;
+    transform: scaleX(-1);
+  }
+
+  /* ---------- questions: heading on the left, answers on the right ---------- */
   .tfaq :global(.faq details) {
     border: 1px solid var(--line);
   }
@@ -1968,12 +1984,6 @@ const jsonLd = [
     }
   }
 
-  @media (max-width: 979.98px) {
-    .trev__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   /* ---------- phones ---------- */
   @media (max-width: 799.98px) {
     .thero {
@@ -2087,13 +2097,25 @@ const jsonLd = [
       font-size: 21px;
     }
 
-    .trev__grid {
+    .trev__in {
       grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding: 22px;
+      border-radius: 28px;
     }
 
-    /* phones show the score and two reviews */
-    .trev__card:nth-child(n + 4) {
-      display: none;
+    .trev__score {
+      padding: 0 0 14px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .trev__quotes figure {
+      align-self: start;
+    }
+
+    .trev__quotes blockquote {
+      font-size: 20px;
     }
 
     .tfaq__side {
@@ -2325,6 +2347,7 @@ const jsonLd = [
     .gbtn__badge,
     .jlink,
     .tc,
+    .trev__quotes figure,
     .tc__ph > :global(img) {
       transition: none;
     }
