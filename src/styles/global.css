@@ -1137,3 +1137,30 @@ main :is(p, dd, small) a:not([class]):focus-visible,
 .site-footer a:not([class]):hover {
   color: #fff;
 }
+
+/* Phones, on pages with their own pinned bar: the header slides away on the way down (Header.astro),
+   and the page's bar moves up to the top of the screen in its place. */
+@media (max-width: 979px) {
+  .site-header {
+    transition: transform var(--header-ease, 0.45s ease);
+  }
+
+  .site-header.is-away {
+    transform: translateY(-100%);
+  }
+
+  [data-pinbar] {
+    transition: top 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  html.header-away [data-pinbar] {
+    top: 10px;
+  }
+}
+
+@media (max-width: 979px) and (prefers-reduced-motion: reduce) {
+  .site-header,
+  [data-pinbar] {
+    transition: none;
+  }
+}

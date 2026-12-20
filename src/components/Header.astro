@@ -80,6 +80,40 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 </script>
 
 <script is:inline>
+  // Pages with a pinned bar of their own (services, skin concerns): on phones the header slides away while
+  // you scroll down, so that bar can take the top of the screen. Scrolling back up brings the header back.
+  (function () {
+    var header = document.querySelector('[data-header]');
+    // The page's bar comes after the header, so look for it once the page has been read.
+    if (!header) return;
+    document.addEventListener('DOMContentLoaded', function () {
+      if (document.querySelector('[data-pinbar]')) start();
+    });
+    function start() {
+      var phone = window.matchMedia('(max-width: 979px)');
+      var root = document.documentElement;
+      var last = window.scrollY;
+      var set = function (away) {
+        header.classList.toggle('is-away', away);
+        root.classList.toggle('header-away', away);
+      };
+      window.addEventListener(
+        'scroll',
+        function () {
+          var y = window.scrollY;
+          var d = y - last;
+          if (!phone.matches || root.classList.contains('menu-open') || y < 160) set(false);
+          else if (d > 6) set(true);
+          else if (d < -6) set(false);
+          if (Math.abs(d) > 6 || y < 160) last = y;
+        },
+        { passive: true },
+      );
+    }
+  })();
+</script>
+
+<script is:inline>
   // Phone menu: lock the page behind it while it's open, and close it on Escape or when a link is tapped.
   (function () {
     var menu = document.querySelector('details.menu');
