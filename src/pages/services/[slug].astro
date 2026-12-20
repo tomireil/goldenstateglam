@@ -495,9 +495,16 @@ const jsonLd = [
             {related.map((p) => (
               <li>
                 <a class="jlink" href={`/blog/${p.slug}/`}>
-                  <span class="jlink__title">{p.title}</span>
-                  <span class="jlink__meta">
-                    {p.minutes} min read <Arrow />
+                  <Image
+                    src={images[p.image ?? s.image].src}
+                    alt=""
+                    widths={[192, 288]}
+                    sizes="96px"
+                    loading="lazy"
+                  />
+                  <span class="jlink__body">
+                    <span class="jlink__title">{p.title}</span>
+                    <span class="jlink__meta">{p.minutes} min read</span>
                   </span>
                 </a>
               </li>
@@ -1329,50 +1336,58 @@ const jsonLd = [
     padding-block: 0 clamp(56px, 7vw, 96px);
   }
 
-  /* three quiet links, between hairlines */
+  /* three compact cards: a small photo, the title and the reading time */
   .sjournal__list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    column-gap: clamp(24px, 3vw, 48px);
-    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
   }
 
   .jlink {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
+    align-items: center;
+    gap: 16px;
     height: 100%;
-    padding-block: 22px;
-    border-bottom: 1px solid var(--line);
+    padding: 10px 18px 10px 10px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--cream);
     color: var(--ink);
     text-decoration: none;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .jlink:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -30px rgba(43, 26, 23, 0.5);
+  }
+
+  .jlink :global(img) {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .jlink__body {
+    display: grid;
+    gap: 8px;
   }
 
   .jlink__title {
     font-family: var(--serif);
-    font-size: 23px;
+    font-size: 20px;
     line-height: 1.18;
   }
 
   .jlink__meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--bronze);
-  }
-
-  .jlink__meta :global(svg) {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.2s ease;
-  }
-
-  .jlink:hover .jlink__meta :global(svg) {
-    transform: translateX(3px);
   }
 
   /* ---------- more from the menu: the services page's photo cards ---------- */
@@ -1937,6 +1952,7 @@ const jsonLd = [
   @media (prefers-reduced-motion: reduce) {
     .gbtn,
     .gbtn__badge,
+    .jlink,
     .tc,
     .tc__ph > :global(img) {
       transition: none;
