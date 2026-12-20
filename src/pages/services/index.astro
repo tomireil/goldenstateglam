@@ -171,7 +171,6 @@ const jsonLd = [
         filters.map((f, i) => (
           <button class="sbar__b" type="button" data-goal={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
             {f.label}
-            {f.count > 0 && <sup aria-hidden="true">{f.count}</sup>}
           </button>
         ))
       }
@@ -200,7 +199,6 @@ const jsonLd = [
                       ) : (
                         title.last
                       )}
-                      <sup aria-hidden="true">{n}</sup>
                     </h2>
                     {g.note && <p class="group__note muted">{g.note}</p>}
                   </div>
@@ -476,18 +474,6 @@ const jsonLd = [
     color: #fff;
   }
 
-  .sbar__b sup {
-    margin-left: 5px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 13px;
-    color: var(--bronze);
-  }
-
-  .sbar__b[aria-pressed='true'] sup {
-    color: var(--champagne);
-  }
-
   @media (min-width: 740px) {
     .sbar__b {
       padding: 0 20px;
@@ -544,21 +530,10 @@ const jsonLd = [
     color: var(--bronze);
   }
 
-  .group__title sup {
-    display: none;
-    margin-left: 8px;
-    font-style: italic;
-    font-size: 20px;
-    color: var(--bronze);
-    vertical-align: top;
-    position: relative;
-    top: 10px;
-  }
-
   .group__note {
-    max-width: 52ch;
+    max-width: 96ch;
     margin-top: 10px;
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 
   .group__nav {
@@ -847,10 +822,6 @@ const jsonLd = [
   }
 
   @media (min-width: 740px) {
-    .group__title sup {
-      display: inline;
-    }
-
     .group__count,
     .group__prog {
       display: none;
