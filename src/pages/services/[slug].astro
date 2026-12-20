@@ -113,7 +113,6 @@ const reviews = [0, 1, 2, 3].map((k) => shortReviews[(at * 3 + k) % shortReviews
 // Each step of the visit with its icon and a line on what it does for the client.
 const steps = s.includes.map((name) => ({ name, ...stepNote(name) }));
 // Cards per row on desktop, so the last row is never a lone card.
-const stepCols = steps.length % 4 === 0 || steps.length === 7 ? 4 : 3;
 // Town pages linked from the studio band on the three services that clients drive in for most.
 const driveFrom: Record<string, { name: string; slug: string }[]> = {
   'clear-skin-facial': ['Carmichael', 'Orangevale', 'Citrus Heights', 'Folsom', 'Sacramento'],
@@ -295,27 +294,52 @@ const jsonLd = [
         <h2 class="display">Everything in <em>your visit</em></h2>
         <p class="tsteps__lead">Every step below is part of the visit. Nothing here is an extra.</p>
       </div>
-      <ol class="tinc" style={`--cols:${stepCols}`}>
-        {
-          steps.map((st) => (
-            <li>
-              <span class="tinc__ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" set:html={stepIcons[st.icon]} />
-              </span>
-              <div>
-                {/hydroderm/i.test(st.name) ? (
-                  <a class="tinc__name ilink" href="/hydrodermabrasion/">
-                    {st.name}
-                  </a>
-                ) : (
-                  <p class="tinc__name">{st.name}</p>
-                )}
-                {st.note && <p class="tinc__note">{st.note}</p>}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="tfocus" data-steps>
+        <ol class="tinc">
+          {
+            steps.map((st, i) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['tinc__ic', { 'is-on': i === 0 }]}
+                  data-step={i}
+                  aria-label={st.name}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={stepIcons[st.icon]} />
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="tspot">
+          <button type="button" class="tspot__nav tspot__nav--prev" data-step-by="-1" aria-label="Previous step">
+            <span class="trev__back"><Arrow /></span>
+          </button>
+          <div class="tspot__panes">
+            {
+              steps.map((st, i) => (
+                <div class:list={['tspot__pane', { 'is-on': i === 0 }]}>
+                  <p class="tspot__n">
+                    Step {i + 1} of {steps.length}
+                  </p>
+                  {/hydroderm/i.test(st.name) ? (
+                    <a class="tinc__name ilink" href="/hydrodermabrasion/">
+                      {st.name}
+                    </a>
+                  ) : (
+                    <p class="tinc__name">{st.name}</p>
+                  )}
+                  {st.note && <p class="tinc__note">{st.note}</p>}
+                </div>
+              ))
+            }
+          </div>
+          <button type="button" class="tspot__nav tspot__nav--next" data-step-by="1" aria-label="Next step">
+            <Arrow />
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -628,6 +652,36 @@ const jsonLd = [
     );
   });
 
+  // Steps in the visit: tapping an icon (or an arrow) brings that step into the card. All steps are in the page.
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach((box) => {
+    const icons = [...box.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const panes = [...box.querySelectorAll<HTMLElement>('.tspot__pane')];
+    const spot = box.querySelector<HTMLElement>('.tspot')!;
+    let on = 0;
+    const place = () => {
+      const a = icons[on].closest('li')!.getBoundingClientRect();
+      const c = spot.getBoundingClientRect();
+      spot.style.setProperty('--px', `${a.left + a.width / 2 - c.left}px`);
+      box.style.setProperty('--prog', `${(on / Math.max(icons.length - 1, 1)) * 100}%`);
+    };
+    const show = (i: number) => {
+      icons[on].classList.remove('is-on');
+      icons[on].setAttribute('aria-pressed', 'false');
+      panes[on].classList.remove('is-on');
+      on = (i + icons.length) % icons.length;
+      icons[on].classList.add('is-on');
+      icons[on].setAttribute('aria-pressed', 'true');
+      panes[on].classList.add('is-on');
+      place();
+    };
+    icons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    box
+      .querySelectorAll<HTMLButtonElement>('[data-step-by]')
+      .forEach((b) => b.addEventListener('click', () => show(on + Number(b.dataset.stepBy))));
+    place();
+    addEventListener('resize', place);
+  });
+
   // Sections fade in and rise as they scroll into view. Without the observer, or with reduced motion, nothing is hidden.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(
@@ -641,7 +695,7 @@ const jsonLd = [
       { rootMargin: '0px 0px -8% 0px' },
     );
     document
-      .querySelectorAll('.tabout, .tsteps__head, .tinc, .tafter .tcard, .tmore, .trev, .tfaq__in, .sjournal, .tvisit__in')
+      .querySelectorAll('.tabout, .tsteps__head, .tfocus, .tafter .tcard, .tmore, .trev, .tfaq__in, .sjournal, .tvisit__in')
       .forEach((el) => {
         if (el.getBoundingClientRect().top < innerHeight) return;
         el.classList.add('rise');
@@ -997,7 +1051,7 @@ const jsonLd = [
   }
 
   .tsteps__in {
-    padding-block: clamp(52px, 6vw, 88px) calc(clamp(52px, 6vw, 88px) + clamp(28px, 4vw, 56px));
+    padding-block: clamp(40px, 4.5vw, 64px) calc(clamp(40px, 4.5vw, 64px) + clamp(28px, 4vw, 56px));
   }
 
   .tsteps__head {
@@ -1023,39 +1077,76 @@ const jsonLd = [
   }
 
   .tinc {
-    --gap: 14px;
+    --ic: 46px;
+    --ic-on: 62px;
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--gap);
+    align-items: center;
+    justify-content: space-between;
+    max-width: 640px;
+    height: var(--ic-on);
+    margin-inline: auto;
+  }
+
+  /* the thin line that joins the steps; it fills up to the step in focus */
+  .tinc::before {
+    content: '';
+    position: absolute;
+    inset: 50% calc(var(--ic) / 2) auto;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--champagne) var(--prog, 0%),
+      rgba(232, 207, 166, 0.3) var(--prog, 0%)
+    );
   }
 
   .tinc li {
-    flex: 0 0 calc((100% - var(--gap) * (var(--cols) - 1)) / var(--cols));
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 26px 24px 24px;
-    border-radius: 26px;
-    background: var(--cream);
-    box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--ic);
   }
 
   .tinc__ic {
     flex: none;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: var(--ic);
+    height: var(--ic);
+    padding: 0;
+    border: 1px solid rgba(232, 207, 166, 0.5);
     border-radius: 50%;
+    background: #3a2520;
+    color: var(--champagne);
+    cursor: pointer;
+    transition:
+      width 0.3s ease,
+      height 0.3s ease,
+      margin 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .tinc__ic:hover {
+    border-color: var(--champagne);
+  }
+
+  .tinc__ic.is-on {
+    width: var(--ic-on);
+    height: var(--ic-on);
+    margin-inline: calc((var(--ic) - var(--ic-on)) / 2);
+    border-color: transparent;
     background: linear-gradient(145deg, #f1ddb9, #dcbd8a);
     color: var(--ink);
-    box-shadow: 0 10px 20px -12px rgba(43, 26, 23, 0.6);
+    box-shadow:
+      0 0 0 7px rgba(232, 207, 166, 0.16),
+      0 0 40px rgba(232, 207, 166, 0.45);
   }
 
   .tinc__ic svg {
-    width: 24px;
-    height: 24px;
+    width: 45%;
+    height: 45%;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
@@ -1063,17 +1154,93 @@ const jsonLd = [
     stroke-linejoin: round;
   }
 
+  .tspot {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    max-width: 720px;
+    margin: 24px auto 0;
+    padding: 24px 22px;
+    border-radius: 26px;
+    background: var(--cream);
+    text-align: center;
+    box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  /* the pointer under the step in focus */
+  .tspot::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: calc(var(--px, 63px) - 8px);
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--cream);
+    transform: rotate(45deg);
+    transition: left 0.3s ease;
+  }
+
+  .tspot__panes {
+    display: grid;
+  }
+
+  .tspot__pane {
+    grid-area: 1 / 1;
+    align-self: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .tspot__pane.is-on {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .tspot__n {
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  .tspot__nav {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .tspot__nav:hover {
+    background: var(--sand);
+  }
+
+  .tspot__nav :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
   .tinc__name {
     display: block;
     font-family: var(--serif);
-    font-size: 23px;
-    line-height: 1.15;
+    font-size: 28px;
+    line-height: 1.12;
     color: var(--ink);
   }
 
   .tinc__note {
-    margin-top: 5px;
-    font-size: 15px;
+    margin-top: 6px;
+    font-size: 15.5px;
     line-height: 1.45;
     color: var(--text-strong);
   }
@@ -2018,24 +2185,28 @@ const jsonLd = [
     }
 
     .tinc {
-      --gap: 8px;
+      --ic: 32px;
+      --ic-on: 46px;
     }
 
-    .tinc li {
-      flex-basis: 100%;
-      flex-direction: row;
-      align-items: center;
-      padding: 16px 18px;
-      border-radius: 20px;
+    .tspot {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 8px;
+      margin-top: 20px;
+      padding: 22px 18px 16px;
     }
 
-    .tinc__ic {
-      width: 44px;
-      height: 44px;
+    .tspot__panes {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+
+    .tspot__nav--prev {
+      justify-self: end;
     }
 
     .tinc__name {
-      font-size: 21px;
+      font-size: 23px;
     }
 
     .trev__in {
