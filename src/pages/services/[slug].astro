@@ -118,6 +118,19 @@ const driveFrom: Record<string, { name: string; slug: string }[]> = {
   'lift-firm-facial': ['Folsom'],
 }
   [s.slug]?.map((name) => ({ name, slug: name.toLowerCase().replace(/\s+/g, '-') })) ?? [];
+const priceLine: Record<string, string> = {
+  'lift-firm-facial': 'The Lift & Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.',
+  'mens-deep-clean': 'The Men’s Deep Clean Facial is $180 and 90 minutes, with an $80 deposit for new clients.',
+  'clear-skin-facial': 'The Clear Skin Facial is $160 and 75 minutes, with a $50 deposit for new clients.',
+};
+const townLine: Record<string, string> = {
+  'clear-skin-facial': 'Looking for an acne facial in Fair Oaks? I do the Clear Skin Facial myself, at my one studio. People come to me from Carmichael, Orangevale, Citrus Heights, Folsom and Sacramento, and parking is free.',
+  'mens-deep-clean': 'Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.',
+  'lift-firm-facial': 'I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.',
+};
+const aboutParas = [priceLine[s.slug], ...(s.intro ?? []), townLine[s.slug]].filter(Boolean) as string[];
+const lead = aboutParas[0] ?? s.lead;
+const body = aboutParas.slice(1);
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
 
 
@@ -226,65 +239,10 @@ const jsonLd = [
   </div>
 
   <section class="wrap tabout">
-    <div class="tabout__text">
-      {
-        s.slug === 'lift-firm-facial' && (
-          <p class="sabout__p">The Lift &amp; Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.</p>
-        )
-      }
-      {
-        s.slug === 'mens-deep-clean' && (
-          <p class="sabout__p">The Men’s Deep Clean Facial is $180 and 90 minutes, with an $80 deposit for new clients.</p>
-        )
-      }
-      {
-        s.slug === 'clear-skin-facial' && (
-          <p class="sabout__p">The Clear Skin Facial is $160 and 75 minutes, with a $50 deposit for new clients.</p>
-        )
-      }
-      {s.intro?.map((p) => <p class="sabout__p">{p}</p>)}
-      {
-        s.slug === 'clear-skin-facial' && (
-          <p class="sabout__p">
-            Looking for an acne facial in Fair Oaks? I do the Clear Skin Facial myself, at my one studio. People come to
-            me from Carmichael, Orangevale, Citrus Heights, Folsom and Sacramento, and parking is free.
-          </p>
-        )
-      }
-      {
-        s.slug === 'mens-deep-clean' && (
-          <p class="sabout__p">
-            Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients
-            visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.
-          </p>
-        )
-      }
-      {
-        s.slug === 'lift-firm-facial' && (
-          <p class="sabout__p">
-            I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and
-            Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.
-          </p>
-        )
-      }
-      {
-        s.slug === 'signature-deep-cleanse' && (
-          <p class="muted">
-            Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
-          </p>
-        )
-      }
-      {
-        s.seeAlso && bestFor.length === 0 && (
-          <p class="muted">
-            {s.seeAlso.text} <a href={`/services/${s.seeAlso.slug}/`}>{serviceBySlug(s.seeAlso.slug).name}</a>.
-          </p>
-        )
-      }
-    </div>
+    <p class="tabout__lead">{lead}</p>
     {
       bestFor.length > 0 && (
-        <aside class="tbest">
+        <div class="tbest">
           <h2 class="tbest__h">Best for</h2>
           <ul class="fits">
             {bestFor.map((b) => (
@@ -293,26 +251,37 @@ const jsonLd = [
               </li>
             ))}
           </ul>
-          {s.seeAlso && (
-            <p class="tbest__also">
-              {s.seeAlso.text}{' '}
-              <a href={`/services/${s.seeAlso.slug}/`}>
-                {serviceBySlug(s.seeAlso.slug).name}
-                <span aria-hidden="true"> →</span>
-              </a>
-            </p>
-          )}
-          <div class="tbest__ask">
-            <p class="tbest__q">Not sure it’s the <em>right one?</em></p>
-            <p>
-              Tell me what’s going on with your skin, and I’ll tell you honestly whether this facial fits, or which one
-              does.
-            </p>
-            <a class="tbest__btn" href={site.smsHref}>Text me · {site.phoneDisplay}</a>
-          </div>
-        </aside>
+        </div>
       )
     }
+    <div class="tabout__text">
+      {body.map((p) => <p class="sabout__p">{p}</p>)}
+      {
+        s.slug === 'signature-deep-cleanse' && (
+          <p class="muted">
+            Looking for a HydraFacial? Read about <a href="/hydrodermabrasion/">hydrodermabrasion</a> at my studio.
+          </p>
+        )
+      }
+      {
+        s.seeAlso && (
+          <p class="tbest__also">
+            {s.seeAlso.text}{' '}
+            <a href={`/services/${s.seeAlso.slug}/`}>
+              {serviceBySlug(s.seeAlso.slug).name}
+              <span aria-hidden="true"> →</span>
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <div class="tbest__ask">
+      <p class="tbest__q">Not sure it’s the <em>right one?</em></p>
+      <p class="tbest__say">
+        Tell me what’s going on with your skin, and I’ll tell you honestly whether this facial fits, or which one does.
+      </p>
+      <a class="tbest__btn" href={site.smsHref}>Text me · {site.phoneDisplay}</a>
+    </div>
   </section>
 
   <section class="tsteps">
@@ -763,11 +732,20 @@ const jsonLd = [
   }
 
   /* ---------- what it is, and who it's for ---------- */
+  /* one story: the opening line, who it's for, the detail, then the question */
   .tabout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 6vw, 96px);
+    gap: clamp(26px, 3.4vw, 40px);
     padding-block: clamp(48px, 7vw, 96px);
+  }
+
+  .tabout__lead {
+    max-width: 30ch;
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.2;
+    color: var(--ink);
   }
 
   .tabout__text {
@@ -777,18 +755,10 @@ const jsonLd = [
   }
 
   .tabout__text .sabout__p {
-    max-width: 58ch;
+    max-width: 62ch;
     font-size: 17.5px;
     line-height: 1.65;
     color: var(--text-strong);
-  }
-
-  /* the opening paragraph is set larger, in the serif */
-  .tabout__text > .sabout__p:first-child {
-    font-family: var(--serif);
-    font-size: clamp(25px, 2.4vw, 32px);
-    line-height: 1.3;
-    color: var(--ink);
   }
 
   .tabout__text .muted {
@@ -796,15 +766,14 @@ const jsonLd = [
     font-size: 15px;
   }
 
+  /* "Best for" as a row between hairlines, part of the text */
   .tbest {
-    align-self: start;
-    overflow: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 28px;
-    border-radius: 28px;
-    background: var(--sand);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 26px;
+    padding-block: 20px;
+    border-block: 1px solid var(--line);
   }
 
   .tbest__h {
@@ -852,8 +821,6 @@ const jsonLd = [
 
   /* a pointer to a related treatment, under the chips */
   .tbest__also {
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
     font-size: 15px;
     line-height: 1.5;
     color: var(--muted, #6b5a52);
@@ -873,18 +840,22 @@ const jsonLd = [
   }
 
   /* the question that closes the card, in Veronika's voice, on its dark half */
+  /* the question that closes the story: a dark strip, in Veronika's voice */
   .tbest__ask {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    justify-items: start;
     gap: 12px;
-    margin: 8px -28px -28px;
-    padding: 26px 28px 28px;
-    border-radius: 0 0 28px 28px;
+    margin-top: 8px;
+    padding: clamp(26px, 3vw, 36px) clamp(26px, 3.4vw, 44px);
+    border-radius: 28px;
     background: linear-gradient(135deg, #3a2520 0%, var(--ink) 70%);
     color: var(--on-dark);
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.55;
+  }
+
+  .tbest__say {
+    max-width: 46ch;
   }
 
   .tbest__q {
@@ -1655,8 +1626,21 @@ const jsonLd = [
       white-space: nowrap;
     }
 
-    .tabout {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    .tabout__text {
+      display: block;
+      column-count: 2;
+      column-gap: clamp(36px, 5vw, 72px);
+    }
+
+    .tabout__text > * {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .tbest__ask {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px clamp(24px, 3.4vw, 48px);
     }
   }
 
