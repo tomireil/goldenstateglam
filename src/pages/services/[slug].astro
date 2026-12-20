@@ -1091,7 +1091,7 @@ const jsonLd = [
     gap: 18px;
     overflow: hidden;
     padding: clamp(40px, 6vw, 90px) clamp(18px, 4vw, 64px);
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    border-radius: clamp(28px, 4vw, 56px);
     background: var(--ink);
   }
 
@@ -1237,7 +1237,7 @@ const jsonLd = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 36px;
-    padding-block: clamp(30px, 3.4vw, 44px);
+    padding-block: clamp(30px, 3.4vw, 44px) calc(clamp(30px, 3.4vw, 44px) + clamp(28px, 4vw, 56px));
   }
 
   .trev__score {
@@ -2085,8 +2085,9 @@ const jsonLd = [
   /* ---------- finishing touches ---------- */
   /* before and after: a full-width band that shows the photo */
   .tafter__card {
-    padding: clamp(200px, 24vw, 340px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)))
-      clamp(36px, 5vw, 64px);
+    /* laps up over the sand band above; the same amount of photo shows above and below the cards */
+    margin-top: calc(clamp(28px, 4vw, 56px) * -1);
+    padding: clamp(96px, 12vw, 170px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
   }
 
   .tafter__card :global(.tafter__bg) {
@@ -2174,7 +2175,7 @@ const jsonLd = [
 
   @media (max-width: 799.98px) {
     .tafter__card {
-      padding-top: 190px;
+      padding-block: 96px;
     }
 
     .tfaq__photo {
