@@ -322,6 +322,35 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="trev">
+    <h2 class="sr-only">What clients say about me</h2>
+    <div class="wrap">
+    <div class="trev__in" data-rev>
+      <a class="trev__score" href="/reviews/">
+        <strong>{site.rating}</strong>
+        <span>
+          <span class="trev__stars" aria-hidden="true">★★★★★</span>
+          <span>{site.reviewCount} Google reviews</span>
+        </span>
+      </a>
+      <div class="trev__quotes">
+        {
+          reviews.map((r, i) => (
+            <figure class={i === 0 ? 'is-on' : undefined}>
+              <blockquote>“{r.text}”</blockquote>
+              <figcaption>{r.name}, on Google</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="trev__nav">
+        <button type="button" data-rev-step="-1" aria-label="Previous review"><span class="trev__back"><Arrow /></span></button>
+        <button type="button" data-rev-step="1" aria-label="Next review"><Arrow /></button>
+      </div>
+    </div>
+    </div>
+  </section>
+
   <section class="tafter">
     <div class="tafter__card">
     <Image
@@ -339,7 +368,7 @@ const jsonLd = [
         {s.goodToKnow.map((item) => <li>{item}</li>)}
       </ul>
     </div>
-    <div class="tcard tcard--dark">
+    <div class="tcard">
       <p class="eyebrow">After your visit</p>
       <h2 class="display">What to <em>expect</em></h2>
       <ul class="ticks">
@@ -412,33 +441,6 @@ const jsonLd = [
       </section>
     )
   }
-
-  <section class="wrap trev">
-    <h2 class="sr-only">What clients say about me</h2>
-    <div class="trev__in" data-rev>
-      <a class="trev__score" href="/reviews/">
-        <strong>{site.rating}</strong>
-        <span>
-          <span class="trev__stars" aria-hidden="true">★★★★★</span>
-          <span>{site.reviewCount} Google reviews</span>
-        </span>
-      </a>
-      <div class="trev__quotes">
-        {
-          reviews.map((r, i) => (
-            <figure class={i === 0 ? 'is-on' : undefined}>
-              <blockquote>“{r.text}”</blockquote>
-              <figcaption>{r.name}, on Google</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <div class="trev__nav">
-        <button type="button" data-rev-step="-1" aria-label="Previous review"><span class="trev__back"><Arrow /></span></button>
-        <button type="button" data-rev-step="1" aria-label="Next review"><Arrow /></button>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap tmore">
     <div class="tmore__head">
@@ -949,8 +951,8 @@ const jsonLd = [
     margin-top: 8px;
     padding: clamp(26px, 3vw, 36px) clamp(26px, 3.4vw, 44px);
     border-radius: 28px;
-    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 70%);
-    color: var(--on-dark);
+    border: 1px solid var(--line-strong);
+    color: var(--text-strong);
     font-size: 16px;
     line-height: 1.55;
   }
@@ -963,11 +965,11 @@ const jsonLd = [
     font-family: var(--serif);
     font-size: clamp(26px, 2.4vw, 30px);
     line-height: 1.1;
-    color: var(--ivory);
+    color: var(--ink);
   }
 
   .tbest__q :global(em) {
-    color: var(--champagne);
+    color: var(--bronze);
   }
 
   .tbest__btn {
@@ -976,16 +978,16 @@ const jsonLd = [
     min-height: 50px;
     margin-top: 4px;
     padding: 0 22px;
-    border: 1px solid rgba(232, 207, 166, 0.55);
+    border: 1px solid var(--line-strong);
     border-radius: 999px;
-    color: #f3e9dc;
+    color: var(--ink);
     font-size: 15px;
     text-decoration: none;
     transition: background 0.25s ease;
   }
 
   .tbest__btn:hover {
-    background: rgba(232, 207, 166, 0.12);
+    background: var(--cream);
   }
 
   /* ---------- everything in the visit: icon cards on a dark band ---------- */
@@ -1087,7 +1089,7 @@ const jsonLd = [
 
   /* ---------- after the visit / before you come ---------- */
   .tafter {
-    padding-block: clamp(48px, 6vw, 88px);
+    padding-block: 0 clamp(48px, 6vw, 88px);
   }
 
   /* before and after, as two cards laid over a photo */
@@ -1119,10 +1121,6 @@ const jsonLd = [
     backdrop-filter: blur(8px);
   }
 
-  .tafter__card .tcard--dark {
-    background: rgba(43, 26, 23, 0.82);
-  }
-
   .tcard {
     display: flex;
     flex-direction: column;
@@ -1149,21 +1147,6 @@ const jsonLd = [
     color: var(--bronze);
   }
 
-  .tcard--dark {
-    border-color: var(--ink);
-    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
-    color: var(--on-dark);
-  }
-
-  .tcard--dark .eyebrow,
-  .tcard--dark h2 :global(em) {
-    color: var(--champagne);
-  }
-
-  .tcard--dark h2 {
-    color: var(--ivory);
-  }
-
   .ticks,
   .checks {
     display: flex;
@@ -1186,7 +1169,7 @@ const jsonLd = [
     top: 2px;
     width: 20px;
     height: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8cfa6'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a9803f'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
       center / 20px no-repeat;
   }
 
@@ -1250,12 +1233,11 @@ const jsonLd = [
   }
 
   /* ---------- reviews: one slim strip, score on the left, one review at a time ---------- */
+  /* bands sit a hair apart, so each one reads as its own block of colour */
   .trev {
-    padding-block: 0;
-  }
-
-  .trev + .tmore {
-    padding-top: clamp(40px, 5vw, 64px);
+    margin-block: clamp(10px, 1.4vw, 18px);
+    border-radius: clamp(28px, 4vw, 56px);
+    background: var(--sand);
   }
 
   .trev__in {
@@ -1263,9 +1245,7 @@ const jsonLd = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 36px;
-    padding: 22px 34px;
-    border-radius: 60px;
-    background: var(--sand);
+    padding-block: clamp(30px, 3.4vw, 44px);
   }
 
   .trev__score {
@@ -1402,6 +1382,12 @@ const jsonLd = [
     background: var(--sand);
   }
 
+  .tfaq {
+    margin-bottom: clamp(10px, 1.4vw, 18px);
+    border-radius: clamp(28px, 4vw, 56px);
+    background: var(--sand);
+  }
+
   .tfaq__in {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
@@ -1424,7 +1410,7 @@ const jsonLd = [
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding-block: 0 clamp(56px, 7vw, 96px);
+    padding-block: clamp(46px, 6vw, 78px) clamp(56px, 7vw, 96px);
   }
 
   /* three compact cards: a small photo, the title and the reading time */
@@ -2063,8 +2049,6 @@ const jsonLd = [
     .trev__in {
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
-      padding: 22px;
-      border-radius: 28px;
     }
 
     .trev__score {
