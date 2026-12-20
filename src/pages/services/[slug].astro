@@ -318,6 +318,14 @@ const jsonLd = [
 
   <section class="wrap tafter">
     <div class="tafter__card">
+    <Image
+      class="tafter__bg"
+      src={images.package6.src}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2000]}
+      sizes="(min-width: 1320px) 1240px, 100vw"
+      loading="lazy"
+    />
     <div class="tcard">
       <p class="eyebrow">Before you come</p>
       <h2 class="display">Good to <em>know</em></h2>
@@ -325,7 +333,7 @@ const jsonLd = [
         {s.goodToKnow.map((item) => <li>{item}</li>)}
       </ul>
     </div>
-    <div class="tcard">
+    <div class="tcard tcard--dark">
       <p class="eyebrow">After your visit</p>
       <h2 class="display">What to <em>expect</em></h2>
       <ul class="ticks">
@@ -515,6 +523,14 @@ const jsonLd = [
   }
 
   <section class="tvisit">
+    <Image
+      class="tvisit__bg"
+      src={images.stillLife.src}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2000]}
+      sizes="100vw"
+      loading="lazy"
+    />
     <div class="wrap tvisit__in">
       <div class="tvisit__text">
         <h2 class="display h-sub">I’d love to welcome you to my <em>Fair Oaks studio</em></h2>
@@ -922,7 +938,9 @@ const jsonLd = [
   /* ---------- the steps, as an opened two-page menu on a sand band ---------- */
   .tsteps {
     border-radius: clamp(28px, 4vw, 56px);
-    background: var(--sand);
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 45%, rgba(232, 207, 166, 0.26), transparent 70%),
+      linear-gradient(180deg, #3a2520, var(--ink) 70%);
   }
 
   .tsteps__in {
@@ -937,7 +955,7 @@ const jsonLd = [
     margin-inline: auto;
     border-radius: 34px;
     background: var(--cream);
-    box-shadow: 0 50px 80px -50px rgba(43, 26, 23, 0.75);
+    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.7);
   }
 
   /* the fold down the middle */
@@ -1044,24 +1062,37 @@ const jsonLd = [
     padding-block: clamp(48px, 6vw, 88px);
   }
 
-  /* before and after, as two halves of one card */
+  /* before and after, as two cards laid over a photo */
   .tafter__card {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    background: var(--cream);
+    padding: clamp(40px, 6vw, 90px) clamp(18px, 4vw, 64px);
+    border-radius: clamp(28px, 4vw, 56px);
+    background: var(--ink);
+  }
+
+  .tafter__card :global(.tafter__bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.74;
   }
 
   .tafter__card .tcard {
+    position: relative;
     border: 0;
-    border-radius: 0;
-    background: none;
+    background: rgba(255, 252, 248, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
-  .tafter__card .tcard + .tcard {
-    border-left: 1px solid var(--line);
+  .tafter__card .tcard--dark {
+    background: rgba(43, 26, 23, 0.82);
   }
 
   .tcard {
@@ -1127,7 +1158,7 @@ const jsonLd = [
     top: 2px;
     width: 20px;
     height: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a9803f'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8cfa6'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
       center / 20px no-repeat;
   }
 
@@ -1280,6 +1311,39 @@ const jsonLd = [
   }
 
   /* ---------- questions: heading on the left, answers on the right ---------- */
+  /* the reviews sit on sand, so dark and light bands take turns down the page */
+  .trev {
+    background: var(--sand);
+    color: var(--text);
+  }
+
+  .trev h2 {
+    color: var(--ink);
+  }
+
+  .trev h2 :global(em) {
+    color: var(--bronze);
+  }
+
+  .trev__score {
+    background: linear-gradient(135deg, #3a2520, var(--ink));
+    color: var(--champagne);
+  }
+
+  .trev__card {
+    border-color: var(--line);
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .trev__card .trev__stars {
+    color: var(--gold);
+  }
+
+  .trev__card figcaption {
+    color: var(--muted);
+  }
+
   .tfaq :global(.faq details) {
     border: 1px solid var(--line);
   }
@@ -1743,6 +1807,85 @@ const jsonLd = [
     color: var(--bronze);
   }
 
+  /* the ending sits over a photo, darkened so the text reads */
+  .tvisit {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+
+  .tvisit :global(.tvisit__bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tvisit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(43, 26, 23, 0.94) 0%, rgba(43, 26, 23, 0.8) 50%, rgba(43, 26, 23, 0.42) 100%);
+  }
+
+  .tvisit__in {
+    position: relative;
+    z-index: 2;
+  }
+
+  .tvisit h2 {
+    font-size: clamp(38px, 4.6vw, 64px);
+    color: var(--ivory);
+  }
+
+  .tvisit h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .tvisit .tvisit__text p {
+    color: #d9cbbd;
+  }
+
+  .tvisit .tvisit__links a,
+  .tvisit .tvisit__from span,
+  .tvisit .tvisit__read a {
+    color: var(--champagne);
+  }
+
+  .tvisit .tvisit__from a {
+    border-color: rgba(232, 207, 166, 0.4);
+    color: #f3e9dc;
+  }
+
+  .tvisit .tvisit__from a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tvisit :global(.st__facts li) {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f3e9dc;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .tvisit .obtn {
+    border-color: rgba(232, 207, 166, 0.55);
+    color: #f3e9dc;
+  }
+
+  .tvisit .obtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tvisit .tvisit__note {
+    border-top-color: rgba(255, 255, 255, 0.16);
+    color: #b7a698;
+  }
+
   .st__facts {
     display: flex;
     flex-direction: column;
@@ -1860,11 +2003,6 @@ const jsonLd = [
     .tvisit__in,
     .tfaq__in {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .tafter__card .tcard + .tcard {
-      border-left: 0;
-      border-top: 1px solid var(--line);
     }
 
     .thero__eyebrow {
