@@ -11,6 +11,7 @@ import { site, visitFrom } from '../../data/site';
 import { allCities } from '../../data/places';
 import { bookUrl } from '../../data/booking';
 import { posts } from '../../data/posts';
+import { menuPhoto } from '../../data/menuPhotos';
 import { googleReviews } from '../../data/googleReviews';
 
 export function getStaticPaths() {
@@ -469,29 +470,38 @@ const jsonLd = [
     <div class="tmore__row">
       {
         others.map((o) => (
-          <article class="mc">
-            <a class="mc__ph" href={`/services/${o.slug}/`} tabindex="-1" aria-hidden="true">
+          <article class="tc">
+            <div class="tc__ph">
               <Image
-                src={images[o.image].src}
+                src={images[menuPhoto[o.slug]?.image ?? o.image].src}
                 alt=""
-                quality={images[o.image].quality}
+                quality={images[menuPhoto[o.slug]?.image ?? o.image].quality}
                 widths={[420, 640, 960]}
-                sizes="(min-width: 980px) 390px, 82vw"
+                sizes="(min-width: 980px) 390px, 304px"
                 loading="lazy"
-                style={`object-position: ${o.focus}`}
+                style={`object-position: ${menuPhoto[o.slug]?.focus ?? o.focus}`}
               />
-              <span class="mc__time">{o.time}</span>
-            </a>
-            <div class="mc__body">
-              <h3><a href={`/services/${o.slug}/`}>{o.name}</a></h3>
-              <p class="mc__lead">{o.lead}</p>
-              <a class="mc__more" href={`/services/${o.slug}/`} tabindex="-1" aria-hidden="true">Details <Arrow /></a>
-              <div class="mc__ft">
-                <p class="mc__price">
+              <span class="tc__time">{o.time}</span>
+              {o.slug === 'new-client-signature' && <span class="tc__start">Start here</span>}
+            </div>
+            <div class="tc__in">
+              <h3>
+                <a class="tc__link" href={`/services/${o.slug}/`}>
+                  {o.name}
+                </a>
+              </h3>
+              <p class="tc__desc">{o.lead}</p>
+              <p class="tc__more" aria-hidden="true">
+                <span>Details</span> <Arrow />
+              </p>
+              <div class="tc__ft">
+                <p class="tc__price">
                   {o.price}
                   {o.deposit && <small>{o.deposit}</small>}
                 </p>
-                <a class="mc__book" href={bookUrl(o.slug)} rel="nofollow">Book<span class="sr-only">: {o.name}</span> <Arrow /></a>
+                <a class="tc__book" href={bookUrl(o.slug)} rel="nofollow">
+                  Book<span class="sr-only">: {o.name}</span> <Arrow />
+                </a>
               </div>
             </div>
           </article>
@@ -1388,125 +1398,192 @@ const jsonLd = [
     gap: 18px;
   }
 
-  .mc {
+  /* A card: photo on top, details on cream below. */
+  .tc {
     position: relative;
+    flex: 0 0 min(304px, 80vw);
     display: flex;
     flex-direction: column;
-    padding: 7px;
-    border: 1px solid var(--line);
-    border-radius: 28px;
-    background: var(--cream);
-    box-shadow: 0 26px 50px -40px rgba(43, 26, 23, 0.6);
-  }
-
-  .mc__ph {
-    position: relative;
-    display: block;
-    aspect-ratio: 4 / 3;
-    border-radius: 22px;
     overflow: hidden;
-    background: var(--sand);
+    border-radius: 26px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -30px rgba(43, 26, 23, 0.45);
+    color: var(--ink);
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
-  .mc__ph :global(img) {
-    position: absolute;
-    inset: 0;
+  .tc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 50px -30px rgba(43, 26, 23, 0.55);
+  }
+
+  .tc__ph {
+    position: relative;
+    flex: none;
+    height: 230px;
+    margin: 8px 8px 0;
+    border-radius: 19px;
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+
+  .tc__ph > :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.8s ease;
   }
 
-  .mc:hover .mc__ph :global(img) {
+  .tc:hover .tc__ph > :global(img) {
     transform: scale(1.04);
   }
 
-  .mc__time {
+  .tc__time,
+  .tc__start {
     position: absolute;
-    left: 12px;
+    z-index: 1;
     top: 12px;
-    padding: 5px 10px;
+    padding: 8px 11px;
     border-radius: 999px;
-    background: var(--cream);
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
-  .mc__body {
+  .tc__time {
+    left: 12px;
+    background: rgba(255, 252, 248, 0.92);
+  }
+
+  .tc__start {
+    right: 12px;
+    background: var(--champagne);
+  }
+
+  .tc__in {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 18px 14px 10px;
+    gap: 9px;
+    padding: 20px 22px 20px;
   }
 
-  .mc h3 {
+  .tc h3 {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 25px;
-    line-height: 1.1;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 1.08;
+    color: var(--ink);
   }
 
-  .mc h3 a {
-    color: var(--ink);
+  .tc__link {
+    color: inherit;
     text-decoration: none;
   }
 
-  .mc__lead {
-    font-size: 14.5px;
-    color: var(--text-strong);
+  /* the whole card opens the treatment's page; Book sits above it */
+  .tc__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
-  .mc__more {
-    display: inline-flex;
+  .tc__desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* shows that the card opens the treatment's own page; the card's link does the work */
+  .tc__more {
+    display: flex;
     align-items: center;
     gap: 8px;
     font-family: var(--serif);
     font-style: italic;
-    font-size: 17px;
+    font-size: 18px;
+    line-height: 1;
     color: var(--bronze);
-    text-decoration: none;
   }
 
-  .mc__ft {
+  .tc__more span {
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .tc__more :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .tc:hover .tc__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .tc__value {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--bronze);
+  }
+
+  .tc__ft {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
   }
 
-  .mc__price {
-    display: flex;
-    flex-direction: column;
+  .tc__more,
+  .tc__value {
+    margin-bottom: 8px;
+  }
+
+  .tc__price {
+    display: grid;
+    gap: 5px;
     font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1.05;
+    font-size: 29px;
+    line-height: 1;
     color: var(--ink);
   }
 
-  .mc__price small {
+  .tc__price small {
     font-family: var(--sans);
-    font-size: 12px;
+    font-size: 12.5px;
+    line-height: 1.25;
     color: var(--muted);
   }
 
-  .mc__book {
+  .tc__book {
+    position: relative;
+    z-index: 2;
     flex: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 42px;
-    padding: 0 18px;
+    min-height: 46px;
+    padding: 0 20px;
     border-radius: 999px;
     background: var(--ink);
-    color: #fff;
+    color: var(--ivory);
     font-size: 14.5px;
+    font-weight: 500;
     text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .tc__book:hover {
+    background: var(--bronze);
   }
 
   /* ---------- visiting the studio, on the gold band ---------- */
@@ -1781,8 +1858,8 @@ const jsonLd = [
       display: none;
     }
 
-    .mc {
-      flex: 0 0 82%;
+    .tc {
+      flex: 0 0 min(304px, 80vw);
       scroll-snap-align: start;
     }
   }
@@ -1811,7 +1888,8 @@ const jsonLd = [
     .gbtn,
     .gbtn__badge,
     .jcard__photo :global(img),
-    .mc__ph :global(img) {
+    .tc,
+    .tc__ph > :global(img) {
       transition: none;
     }
   }
