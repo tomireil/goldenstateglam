@@ -321,18 +321,18 @@ const jsonLd = [
   </section>
 
   <section class="wrap tafter">
-    <div class="tcard tcard--dark">
-      <p class="eyebrow">After your visit</p>
-      <h2 class="display">What to <em>expect</em></h2>
-      <ul class="ticks">
-        {s.expect.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
     <div class="tcard">
       <p class="eyebrow">Before you come</p>
       <h2 class="display">Good to <em>know</em></h2>
       <ul class="checks">
         {s.goodToKnow.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="tcard tcard--dark">
+      <p class="eyebrow">After your visit</p>
+      <h2 class="display">What to <em>expect</em></h2>
+      <ul class="ticks">
+        {s.expect.map((item) => <li>{item}</li>)}
       </ul>
     </div>
   </section>
