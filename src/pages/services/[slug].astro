@@ -12,6 +12,7 @@ import { bookUrl } from '../../data/booking';
 import { posts } from '../../data/posts';
 import { menuPhoto } from '../../data/menuPhotos';
 import { googleReviews } from '../../data/googleReviews';
+import { stepNote, stepIcons } from '../../data/stepNotes';
 
 export function getStaticPaths() {
   return services.map((service) => {
@@ -109,6 +110,10 @@ const withLinks = (t: string) =>
 const shortReviews = googleReviews.filter((r) => r.text.length >= 50 && r.text.length <= 250);
 const at = services.indexOf(s);
 const reviews = [0, 1, 2, 3].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
+// Each step of the visit with its icon and a line on what it does for the client.
+const steps = s.includes.map((name) => ({ name, ...stepNote(name) }));
+// Cards per row on desktop, so the last row is never a lone card.
+const stepCols = steps.length % 4 === 0 || steps.length === 7 ? 4 : 3;
 // The visit length as a bare number for the menu card, e.g. '75 min' → '75'.
 const minutes = s.time.replace(/\s*min.*$/, '');
 // Town pages linked from the studio band on the three services that clients drive in for most.
@@ -288,31 +293,32 @@ const jsonLd = [
 
   <section class="tsteps">
     <div class="wrap tsteps__in">
-      <div class="tmenu">
-        <div class="tmenu__page tmenu__cover">
-          <h2 class="display h-sub">What’s in <em>your visit</em></h2>
-          <p class="tmenu__min">{minutes}<small>minutes, in this order</small></p>
-        </div>
-        <div class="tmenu__page tmenu__list">
-          <ol class="steps">
-            {
-              s.includes.map((item, i) => (
-                <li>
-                  {/hydroderm/i.test(item) ? (
-                    <a class="steps__x ilink" href="/hydrodermabrasion/">
-                      {item}
-                    </a>
-                  ) : (
-                    <span class="steps__x">{item}</span>
-                  )}
-                  <span class="steps__dots" aria-hidden="true" />
-                  <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
+      <div class="tsteps__head">
+        <p class="tsteps__kick">{steps.length} steps · {minutes} minutes · all included</p>
+        <h2 class="display">Everything in <em>your visit</em></h2>
+        <p class="tsteps__lead">Every step below is part of the visit. Nothing here is an extra.</p>
       </div>
+      <ol class="tinc" style={`--cols:${stepCols}`}>
+        {
+          steps.map((st) => (
+            <li>
+              <span class="tinc__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={stepIcons[st.icon]} />
+              </span>
+              <div>
+                {/hydroderm/i.test(st.name) ? (
+                  <a class="tinc__name ilink" href="/hydrodermabrasion/">
+                    {st.name}
+                  </a>
+                ) : (
+                  <p class="tinc__name">{st.name}</p>
+                )}
+                {st.note && <p class="tinc__note">{st.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
@@ -636,7 +642,7 @@ const jsonLd = [
       { rootMargin: '0px 0px -8% 0px' },
     );
     document
-      .querySelectorAll('.tabout, .tmenu, .tafter .tcard, .tmore, .trev, .tfaq__in, .sjournal, .tvisit__in')
+      .querySelectorAll('.tabout, .tsteps__head, .tinc, .tafter .tcard, .tmore, .trev, .tfaq__in, .sjournal, .tvisit__in')
       .forEach((el) => {
         if (el.getBoundingClientRect().top < innerHeight) return;
         el.classList.add('rise');
@@ -982,126 +988,101 @@ const jsonLd = [
     background: rgba(232, 207, 166, 0.12);
   }
 
-  /* ---------- the steps, as an opened two-page menu on a sand band ---------- */
+  /* ---------- everything in the visit: icon cards on a dark band ---------- */
   .tsteps {
     border-radius: clamp(28px, 4vw, 56px);
     background:
-      radial-gradient(ellipse 60% 70% at 50% 45%, rgba(232, 207, 166, 0.26), transparent 70%),
-      linear-gradient(180deg, #3a2520, var(--ink) 70%);
+      radial-gradient(55% 70% at 50% 0%, rgba(232, 207, 166, 0.2), transparent 70%),
+      var(--ink);
   }
 
   .tsteps__in {
-    padding-block: clamp(52px, 7vw, 96px);
+    padding-block: clamp(52px, 6vw, 88px);
   }
 
-  .tmenu {
-    position: relative;
+  .tsteps__head {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    max-width: 1060px;
-    margin-inline: auto;
-    border-radius: 34px;
-    background: var(--cream);
-    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.7);
-  }
-
-  /* the fold down the middle */
-  .tmenu::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 42.5%;
-    width: 60px;
-    margin-left: -30px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(43, 26, 23, 0.07) 48%,
-      rgba(43, 26, 23, 0.1) 50%,
-      rgba(43, 26, 23, 0.04) 52%,
-      transparent
-    );
-    pointer-events: none;
-  }
-
-  .tmenu__page {
-    position: relative;
-    padding: clamp(36px, 4.5vw, 60px);
-  }
-
-  /* thin gold frame inside each page */
-  .tmenu__page::before {
-    content: '';
-    position: absolute;
-    inset: 12px;
-    border: 1px solid rgba(169, 128, 63, 0.5);
-    border-radius: 24px;
-    pointer-events: none;
-  }
-
-  .tmenu__cover {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+    justify-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
     text-align: center;
   }
 
-  .tmenu__min {
-    margin-top: 6px;
-    font-family: var(--serif);
-    font-size: clamp(84px, 9vw, 124px);
-    line-height: 0.85;
-    font-variant-numeric: lining-nums;
+  .tsteps__kick {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--champagne);
+  }
+
+  .tsteps h2 {
+    font-size: clamp(36px, 4vw, 56px);
+    color: #fff;
+  }
+
+  .tsteps h2 :global(em) {
+    color: var(--champagne);
+  }
+
+  .tsteps__lead {
+    font-size: 17px;
+    color: #d9cbbd;
+  }
+
+  .tinc {
+    --gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+
+  .tinc li {
+    flex: 0 0 calc((100% - var(--gap) * (var(--cols) - 1)) / var(--cols));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 26px 24px 24px;
+    border-radius: 26px;
+    background: var(--cream);
+    box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  .tinc__ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f1ddb9, #dcbd8a);
     color: var(--ink);
+    box-shadow: 0 10px 20px -12px rgba(43, 26, 23, 0.6);
   }
 
-  .tmenu__min small {
+  .tinc__ic svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tinc__name {
     display: block;
-    margin-top: 8px;
-    font-size: 21px;
-    font-style: italic;
-    color: var(--bronze);
-  }
-
-  .tmenu__list {
-    display: flex;
-    align-items: center;
-  }
-
-  .steps {
-    width: 100%;
-  }
-
-  /* name, dotted leader, number: like a printed menu */
-  .steps li {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding-block: 12px;
-  }
-
-  .steps__x {
     font-family: var(--serif);
-    font-size: clamp(22px, 2.1vw, 27px);
+    font-size: 23px;
     line-height: 1.15;
     color: var(--ink);
   }
 
-  .steps__dots {
-    flex: 1;
-    min-width: 24px;
-    border-bottom: 1px dotted var(--line-strong);
-    transform: translateY(-6px);
-  }
-
-  .steps__n {
-    font-family: var(--serif);
-    font-size: 19px;
-    font-variant-numeric: lining-nums;
-    color: #7a551d;
+  .tinc__note {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text-strong);
   }
 
   /* ---------- after the visit / before you come ---------- */
@@ -2058,38 +2039,24 @@ const jsonLd = [
       padding: 0 10px;
     }
 
-    .tmenu {
-      grid-template-columns: minmax(0, 1fr);
-      border-radius: 28px;
+    .tinc {
+      --gap: 8px;
     }
 
-    .tmenu::after {
-      display: none;
-    }
-
-    .tmenu__page {
-      padding: 30px 24px;
-    }
-
-    .tmenu__page::before {
-      inset: 8px;
+    .tinc li {
+      flex-basis: 100%;
+      flex-direction: row;
+      align-items: center;
+      padding: 16px 18px;
       border-radius: 20px;
     }
 
-    .tmenu__cover {
-      padding-bottom: 20px;
+    .tinc__ic {
+      width: 44px;
+      height: 44px;
     }
 
-    /* on phones the two pages share one frame */
-    .tmenu__list {
-      padding-top: 0;
-    }
-
-    .tmenu__list::before {
-      display: none;
-    }
-
-    .steps__x {
+    .tinc__name {
       font-size: 21px;
     }
 
@@ -2140,36 +2107,6 @@ const jsonLd = [
   }
 
   /* ---------- finishing touches ---------- */
-  /* the menu cover is a champagne page */
-  .tmenu {
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  }
-
-  .tmenu::after {
-    left: 35%;
-  }
-
-  .tmenu__cover {
-    border-radius: 34px 0 0 34px;
-    background: linear-gradient(160deg, #efd9b4, #dcbd8a);
-  }
-
-  .tmenu__cover::before {
-    border-color: rgba(43, 26, 23, 0.28);
-  }
-
-  .tmenu__cover h2 :global(em) {
-    color: #6b4a17;
-  }
-
-  .tmenu__min {
-    font-size: clamp(76px, 8vw, 112px);
-  }
-
-  .tmenu__min small {
-    color: #5b3f14;
-  }
-
   /* before and after: a full-width band that shows the photo */
   .tafter__card {
     padding: clamp(200px, 24vw, 340px) max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)))
@@ -2260,19 +2197,6 @@ const jsonLd = [
   }
 
   @media (max-width: 799.98px) {
-    .tmenu {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .tmenu__cover {
-      padding-bottom: 30px;
-      border-radius: 28px 28px 0 0;
-    }
-
-    .tmenu__list {
-      padding-top: 22px;
-    }
-
     .tafter__card {
       padding-top: 190px;
     }
