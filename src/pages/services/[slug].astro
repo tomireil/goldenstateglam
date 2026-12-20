@@ -2,7 +2,6 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import FaqList from '../../components/FaqList.astro';
 import { categories, services, type Service, serviceBySlug } from '../../data/facials';
 import { faqJsonLd, type Faq } from '../../data/faqs';
@@ -320,6 +319,7 @@ const jsonLd = [
   </section>
 
   <section class="wrap tafter">
+    <div class="tafter__card">
     <div class="tcard">
       <p class="eyebrow">Before you come</p>
       <h2 class="display">Good to <em>know</em></h2>
@@ -327,12 +327,13 @@ const jsonLd = [
         {s.goodToKnow.map((item) => <li>{item}</li>)}
       </ul>
     </div>
-    <div class="tcard tcard--dark">
+    <div class="tcard">
       <p class="eyebrow">After your visit</p>
       <h2 class="display">What to <em>expect</em></h2>
       <ul class="ticks">
         {s.expect.map((item) => <li>{item}</li>)}
       </ul>
+    </div>
     </div>
   </section>
 
@@ -479,7 +480,14 @@ const jsonLd = [
         <p>Still not sure this is the one for your skin? Text me before you book and I’ll tell you.</p>
         <a class="obtn" href={site.smsHref}>Text me a question</a>
       </div>
-      <FaqList items={faqs} />
+      <div class="tfaq__list" data-faq-more>
+        <FaqList items={faqs} />
+        {faqs.length > 5 && (
+          <button class="tfaq__all" type="button" data-faq-all>
+            Show all {faqs.length} questions
+          </button>
+        )}
+      </div>
     </div>
   </section>
 
@@ -513,7 +521,7 @@ const jsonLd = [
   <section class="tvisit">
     <div class="wrap tvisit__in">
       <div class="tvisit__text">
-        <h2 class="display h-sub">Visiting <em>the studio</em></h2>
+        <h2 class="display h-sub">I’d love to welcome you to my <em>Fair Oaks studio</em></h2>
         <p>Every visit is at my one studio in Fair Oaks. {visitFrom}</p>
         <p class="tvisit__links"><a href={site.mapsUrl}>Directions</a><a href="/areas/">Drive times</a></p>
         {
@@ -538,6 +546,7 @@ const jsonLd = [
           )
         }
       </div>
+      <div class="tvisit__side">
       <ul class="st__facts">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
@@ -552,15 +561,30 @@ const jsonLd = [
           <span>Free parking on site</span>
         </li>
       </ul>
+        <div class="tvisit__acts">
+          <a class="gbtn" href={bookUrl(s.slug)}>Book now <span class="gbtn__badge"><Arrow /></span></a>
+          <a class="obtn" href={site.smsHref}>Text me</a>
+        </div>
+      </div>
+      <p class="tvisit__note">
+        Services here are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see a
+        qualified healthcare professional.
+      </p>
     </div>
   </section>
 
-  <p class="wrap sdisclaimer small muted">
-    Services here are cosmetic skincare, not medical treatment, and results vary. For a medical skin concern, see a
-    qualified healthcare professional.
-  </p>
-  <CtaBand service={s.slug} />
 </Base>
+
+<script>
+  // "Show all questions": the answers are all in the page; this only reveals the rest of the list.
+  document.querySelectorAll<HTMLElement>('[data-faq-more]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-faq-all]');
+    btn?.addEventListener('click', () => {
+      box.classList.add('is-all');
+      btn.remove();
+    });
+  });
+</script>
 
 <style>
   /* ---------- top: dark photo hero, as on the services page ---------- */
@@ -753,10 +777,9 @@ const jsonLd = [
   }
 
   .tabout__lead {
-    max-width: 32ch;
     text-wrap: balance;
     font-family: var(--serif);
-    font-size: clamp(28px, 3.2vw, 42px);
+    font-size: clamp(28px, 3.6vw, 50px);
     line-height: 1.2;
     color: var(--ink);
   }
@@ -1027,10 +1050,27 @@ const jsonLd = [
 
   /* ---------- after the visit / before you come ---------- */
   .tafter {
+    padding-block: clamp(48px, 6vw, 88px);
+  }
+
+  /* before and after, as two halves of one card */
+  .tafter__card {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding-block: clamp(48px, 6vw, 88px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--cream);
+  }
+
+  .tafter__card .tcard {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .tafter__card .tcard + .tcard {
+    border-left: 1px solid var(--line);
   }
 
   .tcard {
@@ -1096,7 +1136,7 @@ const jsonLd = [
     top: 2px;
     width: 20px;
     height: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8cfa6'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a9803f'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3C/svg%3E")
       center / 20px no-repeat;
   }
 
@@ -1249,9 +1289,34 @@ const jsonLd = [
   }
 
   /* ---------- questions: heading on the left, answers on the right ---------- */
-  .tfaq {
-    margin-top: clamp(10px, 1.4vw, 16px);
-    border-radius: clamp(28px, 4vw, 56px);
+  .tfaq :global(.faq details) {
+    border: 1px solid var(--line);
+  }
+
+  /* the first five questions show; the button reveals the rest */
+  .tfaq__list:not(.is-all) :global(.faq details:nth-of-type(n + 6)) {
+    display: none;
+  }
+
+  .tfaq__all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+
+  .tfaq__all:hover {
     background: var(--sand);
   }
 
@@ -1594,16 +1659,38 @@ const jsonLd = [
   }
 
   /* ---------- visiting the studio, on the gold band ---------- */
+  /* the ending: where the studio is, how to book, and the small print, on sand above the footer */
   .tvisit {
-    border-radius: clamp(28px, 4vw, 56px);
-    background: linear-gradient(180deg, #f1e2c6, #ecd9b8);
+    border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+    background: var(--sand);
+  }
+
+  .tvisit__side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tvisit__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tvisit__note {
+    grid-column: 1 / -1;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
   }
 
   .tvisit__in {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: clamp(28px, 5vw, 80px);
-    align-items: center;
+    align-items: start;
     padding-block: clamp(56px, 7vw, 96px);
   }
 
@@ -1627,7 +1714,7 @@ const jsonLd = [
     font-family: var(--serif);
     font-style: italic;
     font-size: 19px;
-    color: #6f4c17;
+    color: var(--bronze);
   }
 
   .tvisit__from {
@@ -1641,7 +1728,7 @@ const jsonLd = [
     font-size: 12px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #6f4c17;
+    color: var(--bronze);
   }
 
   .tvisit__from ul {
@@ -1675,7 +1762,7 @@ const jsonLd = [
     font-family: var(--serif);
     font-style: italic;
     font-size: 18px;
-    color: #6f4c17;
+    color: var(--bronze);
   }
 
   .st__facts {
@@ -1701,11 +1788,6 @@ const jsonLd = [
     fill: none;
     stroke: currentColor;
     stroke-width: 1.6;
-  }
-
-  .sdisclaimer {
-    max-width: 70ch;
-    padding-block: clamp(28px, 4vw, 44px);
   }
 
   @media (min-width: 980px) {
@@ -1796,10 +1878,28 @@ const jsonLd = [
       font-size: 15px;
     }
 
-    .tafter,
+    .tafter__card,
     .tvisit__in,
     .tfaq__in {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tafter__card .tcard + .tcard {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .thero__eyebrow {
+      display: none;
+    }
+
+    .tvisit__acts {
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+    }
+
+    .tvisit__acts .obtn {
+      padding: 0 10px;
     }
 
     .tmenu {
