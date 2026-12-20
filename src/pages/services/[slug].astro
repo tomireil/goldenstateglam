@@ -1144,9 +1144,14 @@ const jsonLd = [
       0 0 40px rgba(232, 207, 166, 0.45);
   }
 
+  .tinc__ic.is-on svg {
+    width: var(--sv-on, 27px);
+    height: var(--sv-on, 27px);
+  }
+
   .tinc__ic svg {
-    width: 45%;
-    height: 45%;
+    width: var(--sv, 20px);
+    height: var(--sv, 20px);
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
@@ -1221,8 +1226,10 @@ const jsonLd = [
     transition: background 0.2s ease;
   }
 
-  .tspot__nav:hover {
-    background: var(--sand);
+  @media (hover: hover) {
+    .tspot__nav:hover {
+      background: var(--sand);
+    }
   }
 
   .tspot__nav :global(svg) {
@@ -2184,9 +2191,23 @@ const jsonLd = [
       padding: 0 10px;
     }
 
+    /* the row sits inside the card's width, so the first and last steps and their glow stay on screen */
     .tinc {
-      --ic: 32px;
-      --ic-on: 46px;
+      --ic: 30px;
+      --ic-on: 44px;
+      --sv: 14px;
+      --sv-on: 20px;
+      margin-inline: 24px;
+    }
+
+    .tinc__ic.is-on {
+      box-shadow:
+        0 0 0 5px rgba(232, 207, 166, 0.16),
+        0 0 26px rgba(232, 207, 166, 0.45);
+    }
+
+    .tspot::before {
+      left: calc(var(--px, 39px) - 8px);
     }
 
     .tspot {
