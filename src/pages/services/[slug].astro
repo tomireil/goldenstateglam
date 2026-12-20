@@ -988,8 +988,9 @@ const jsonLd = [
   }
 
   /* ---------- everything in the visit: icon cards on a dark band ---------- */
+  /* the steps, the reviews and the before/after photo join as one stack: round on the outside only */
   .tsteps {
-    border-radius: clamp(28px, 4vw, 56px);
+    border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
     background:
       radial-gradient(55% 70% at 50% 0%, rgba(232, 207, 166, 0.2), transparent 70%),
       var(--ink);
@@ -1090,7 +1091,7 @@ const jsonLd = [
     gap: 18px;
     overflow: hidden;
     padding: clamp(40px, 6vw, 90px) clamp(18px, 4vw, 64px);
-    border-radius: clamp(28px, 4vw, 56px);
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
     background: var(--ink);
   }
 
@@ -1223,10 +1224,7 @@ const jsonLd = [
   }
 
   /* ---------- reviews: one slim strip, score on the left, one review at a time ---------- */
-  /* bands sit a hair apart, so each one reads as its own block of colour */
   .trev {
-    margin-block: clamp(10px, 1.4vw, 18px);
-    border-radius: clamp(28px, 4vw, 56px);
     background: var(--sand);
   }
 
