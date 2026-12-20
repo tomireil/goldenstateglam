@@ -128,7 +128,9 @@ const townLine: Record<string, string> = {
   'mens-deep-clean': 'Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.',
   'lift-firm-facial': 'I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.',
 };
-const aboutParas = [priceLine[s.slug], ...(s.intro ?? []), townLine[s.slug]].filter(Boolean) as string[];
+// the description opens the section; the plain price sentence (kept for search and AI answers) follows it
+const introParas = s.intro ?? [];
+const aboutParas = [introParas[0], priceLine[s.slug], ...introParas.slice(1), townLine[s.slug]].filter(Boolean) as string[];
 const lead = aboutParas[0] ?? s.lead;
 const body = aboutParas.slice(1);
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
@@ -741,7 +743,8 @@ const jsonLd = [
   }
 
   .tabout__lead {
-    max-width: 30ch;
+    max-width: 32ch;
+    text-wrap: balance;
     font-family: var(--serif);
     font-size: clamp(28px, 3.2vw, 42px);
     line-height: 1.2;
