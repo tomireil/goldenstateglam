@@ -315,9 +315,14 @@ const jsonLd = [
               </li>
             ))}
           </ul>
-          <p class="tbest__ask">
-            Not sure it fits? <a href={site.smsHref}>Text me <Arrow /></a>
-          </p>
+          <div class="tbest__ask">
+            <p class="tbest__q">Not sure it’s the <em>right one?</em></p>
+            <p>
+              Tell me what’s going on with your skin, and I’ll tell you honestly whether this facial fits, or which one
+              does.
+            </p>
+            <a class="tbest__btn" href={site.smsHref}>Text me · {site.phoneDisplay}</a>
+          </div>
         </aside>
       )
     }
@@ -785,6 +790,7 @@ const jsonLd = [
 
   .tbest {
     align-self: start;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -836,19 +842,48 @@ const jsonLd = [
     text-transform: uppercase;
   }
 
+  /* the question that closes the card, in Veronika's voice, on its dark half */
   .tbest__ask {
-    font-size: 15px;
-    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 8px -28px -28px;
+    padding: 26px 28px 28px;
+    border-radius: 0 0 28px 28px;
+    background: linear-gradient(135deg, #3a2520 0%, var(--ink) 70%);
+    color: var(--on-dark);
+    font-size: 15.5px;
+    line-height: 1.55;
   }
 
-  .tbest__ask a {
+  .tbest__q {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.4vw, 30px);
+    line-height: 1.1;
+    color: var(--ivory);
+  }
+
+  .tbest__q :global(em) {
+    color: var(--champagne);
+  }
+
+  .tbest__btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 18px;
-    color: var(--bronze);
+    min-height: 50px;
+    margin-top: 4px;
+    padding: 0 22px;
+    border: 1px solid rgba(232, 207, 166, 0.55);
+    border-radius: 999px;
+    color: #f3e9dc;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+
+  .tbest__btn:hover {
+    background: rgba(232, 207, 166, 0.12);
   }
 
   /* ---------- the steps, as an opened two-page menu on a sand band ---------- */
