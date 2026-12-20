@@ -78,40 +78,70 @@ const jsonLd = [
 ---
 
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
-  <section class="hd-hero bg-sand">
-    <div class="wrap hd-hero__in">
-      <div class="hd-hero__text stack">
-        <h1 class="display h-page">Hydrodermabrasion, <em>a water-based deep clean in Fair Oaks</em></h1>
-        <p class="lede">
-          A gentle, water-based exfoliation that lifts dead skin and debris without scrubbing. I do it with a Zemits
-          machine, and it’s part of {withIt.length} of my facials.
-        </p>
-        <div class="actions">
-          <a class="btn" href={bookUrl(s.slug)}>Book now <Arrow /></a>
-          <a class="btn btn--outline" href={`/services/${s.slug}/`}>See the facial</a>
+  <div class="hyd">
+    <section class="hphoto">
+      <Image
+        class="hphoto__img"
+        src={images.hydro.src}
+        alt={images.hydro.alt}
+        widths={[640, 960, 1440, 1920, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+
+    <div class="wrap hcard-wrap">
+      <div class="hcard">
+        <div class="hcard__main">
+          <p class="eyebrow">Hydrodermabrasion · Fair Oaks</p>
+          <h1 class="display hcard__title">Hydrodermabrasion, <em>a water-based deep clean in Fair Oaks</em></h1>
+          <p class="hcard__lede">
+            A gentle, water-based exfoliation that lifts dead skin and debris without scrubbing. I do it with a Zemits
+            machine, and it’s part of {withIt.length} of my facials.
+          </p>
+          <div class="hacts">
+            <a class="gbtn" href={bookUrl(s.slug)}>
+              Book now
+              <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+            </a>
+            <a class="obtn" href={`/services/${s.slug}/`}>See the facial</a>
+          </div>
         </div>
-      </div>
-      <div class="hd-hero__photo">
-        <Image
-          src={images.facialMask.src}
-          alt={images.facialMask.alt}
-          widths={[420, 640, 840, 1200, 1600]}
-          sizes="(min-width: 900px) 780px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          style={`object-position: ${s.focus}`}
-        />
-        <div class="hd-hero__tag">
-          <strong>{s.price}</strong>
-          <span>{s.time} · {s.short}</span>
+        <div class="hcard__facts">
+          <p class="hcard__price">
+            <strong>{s.price}</strong>
+            <span>{s.time} · {s.name}</span>
+          </p>
+          <p class="hcard__count">
+            <span class="eyebrow">Part of</span>
+            <strong>{withIt.length}</strong>
+            <span>of my facials</span>
+          </p>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="wrap hd">
-    <div class="hd__cols">
-      <div class="stack hd__copy">
+    <section class="wrap hpts">
+      <article>
+        <span aria-hidden="true">01</span>
+        <h2>Gentle</h2>
+        <p>Water does the exfoliating. There’s no scrubbing.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">02</span>
+        <h2>Thorough</h2>
+        <p>In the {s.name}, it comes with a double cleanse, extractions where needed and a targeted mask.</p>
+      </article>
+      <article>
+        <span aria-hidden="true">03</span>
+        <h2>Easy to plan</h2>
+        <p>Slight redness after extractions usually fades within a few hours.</p>
+      </article>
+    </section>
+
+    <section class="wrap hwhat">
+      <div class="hwhat__copy">
         <h2 class="display h-sub">What is <em>hydrodermabrasion?</em></h2>
         <p>
           It’s exfoliation done with water. Nothing gritty is rubbed across your skin. The treatment lifts dead skin
@@ -125,281 +155,576 @@ const jsonLd = [
           It’s best for {s.bestFor}.
         </p>
       </div>
-      <div class="hd__card">
+      <div class="vcard">
         <p class="eyebrow">What’s in the visit</p>
-        <h2 class="hd__card-title">{s.name}</h2>
+        <h2 class="vcard__title">{s.name}</h2>
         <ol>
           {s.includes.map((x) => <li class:list={{ 'is-on': /hydroderm/i.test(x) }}>{x}</li>)}
         </ol>
-        <a class="btn hd__card-btn" href={`/services/${s.slug}/`}>
-          {s.price} · {s.time} <Arrow />
+        <a class="gbtn" href={`/services/${s.slug}/`}>
+          {s.price} · {s.time}
+          <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
         </a>
       </div>
-    </div>
+    </section>
 
-    <div class="hd__which stack">
-      <h2 class="display h-sub">Facials that <em>include it</em></h2>
-      <ul>
-        {
-          withIt.map((x) => (
-            <li>
-              <a href={`/services/${x.slug}/`}>
-                <span class="hd__which-name">{x.name}</span>
-                <span class="hd__which-meta">
-                  {x.price} · {x.time}
-                </span>
-                <Arrow />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <section class="hband">
+      <div class="wrap">
+        <h2 class="display h-sub">Facials that <em>include it</em></h2>
+        <ul class="hrail">
+          {
+            withIt.map((x) => (
+              <li class="hrc">
+                <a class="hrc__ph" href={`/services/${x.slug}/`} tabindex="-1" aria-hidden="true">
+                  <Image
+                    src={images[x.image].src}
+                    alt=""
+                    quality={images[x.image].quality}
+                    widths={[400, 640, 900]}
+                    sizes="(min-width: 900px) 340px, 80vw"
+                    loading="lazy"
+                    style={`object-position: ${x.focus}`}
+                  />
+                </a>
+                <div class="hrc__b">
+                  <a class="hrc__main" href={`/services/${x.slug}/`}>
+                    <span class="hrc__name">{x.name}</span>
+                    <span class="hrc__meta">
+                      {x.price} · {x.time}
+                    </span>
+                  </a>
+                  <a class="hrc__book" href={bookUrl(x.slug)}>
+                    Book<span class="sr-only">: {x.name}</span>
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
 
-    <div class="hd__three">
-      <article>
-        <span>01</span>
-        <h3>Gentle</h3>
-        <p>Water does the exfoliating. There’s no scrubbing.</p>
-      </article>
-      <article>
-        <span>02</span>
-        <h3>Thorough</h3>
-        <p>In the {s.name}, it comes with a double cleanse, extractions where needed and a targeted mask.</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h3>Easy to plan</h3>
-        <p>Slight redness after extractions usually fades within a few hours.</p>
-      </article>
-    </div>
-
-    <div class="hd__faq">
-      <h2 class="display h-sub">Common <em>questions</em></h2>
-      <FaqList items={faqs} />
-      <p class="muted small">
-        Dry or dehydrated skin instead? See the <a href="/services/korean-glass-skin/">Korean Glass Skin Facial</a>,
-        or find <a href="/which-facial/">which facial fits your skin</a>. Facials here are cosmetic skincare, not
-        medical treatment, and results vary.
-      </p>
-    </div>
-  </section>
+    <section class="hfaq">
+      <div class="wrap hfaq__in">
+        <div class="hfaq__side">
+          <h2 class="display h-sub">Common <em>questions</em></h2>
+          <p class="hfaq__note">
+            Dry or dehydrated skin instead? See the <a href="/services/korean-glass-skin/">Korean Glass Skin Facial</a>,
+            or find <a href="/which-facial/">which facial fits your skin</a>. Facials here are cosmetic skincare, not
+            medical treatment, and results vary.
+          </p>
+        </div>
+        <FaqList items={faqs} />
+      </div>
+    </section>
+  </div>
   <CtaBand service={s.slug} />
 </Base>
 
 <style>
-  .hd-hero {
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  .hyd {
+    --r: clamp(28px, 4vw, 56px);
   }
 
-  .hd-hero__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 28px clamp(32px, 6vw, 88px);
-    padding-block: clamp(16px, 2.5vw, 32px) clamp(36px, 5vw, 64px);
-  }
-
-  .hd-hero__text {
-    flex: 1 1 420px;
-    min-width: 0;
-    gap: 18px;
-  }
-
-  .hd-hero__photo {
+  /* ---- A photo across the top, with the headline card over its bottom edge ---- */
+  .hphoto {
     position: relative;
-    flex: 1 1 380px;
-    min-width: 0;
-    aspect-ratio: 5 / 4;
-    border-radius: 32px;
+    height: 360px;
     overflow: hidden;
+    border-radius: 0 0 var(--r) var(--r);
+    background: var(--ink);
   }
 
-  .hd-hero__photo :global(img) {
+  .hphoto :global(.hphoto__img) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 40%;
   }
 
-  .hd-hero__tag {
+  .hphoto::after {
+    content: '';
     position: absolute;
-    left: 16px;
-    bottom: 16px;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(43, 26, 23, 0.45), rgba(43, 26, 23, 0) 50%);
+  }
+
+  .hcard-wrap {
+    position: relative;
+    z-index: 2;
+    margin-top: -90px;
+  }
+
+  .hcard {
+    display: grid;
+    gap: 22px;
+    padding: 24px 20px;
+    border-radius: 32px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 50px 90px -50px rgba(43, 26, 23, 0.7);
+  }
+
+  .hcard__main {
     display: flex;
     flex-direction: column;
-    padding: 12px 18px;
-    border-radius: 18px;
-    background: var(--champagne);
-    color: var(--ink);
-    font-size: 14px;
+    gap: 18px;
   }
 
-  .hd-hero__tag strong {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 30px;
+  .hcard__title {
+    font-size: clamp(38px, 4.4vw, 66px);
     line-height: 1;
   }
 
-
-  .hd {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(40px, 6vw, 80px);
-    padding-block: clamp(40px, 6vw, 80px) var(--section);
+  .hcard__title :global(em) {
+    display: block;
   }
 
-  .hd__cols {
+  .hcard__lede {
+    max-width: 48ch;
+    font-size: 17px;
+    color: var(--text-strong);
+  }
+
+  .hcard__facts {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 32px clamp(32px, 6vw, 88px);
+    gap: 14px 28px;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: var(--sand);
   }
 
-  .hd__copy {
-    flex: 1 1 400px;
-    min-width: 0;
-    gap: 16px;
-    color: var(--text-strong);
-    font-size: 18px;
-  }
-
-  .hd__card {
-    flex: 1 1 340px;
-    min-width: 0;
+  .hcard__facts p {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: clamp(24px, 3vw, 36px);
-    border-radius: 28px;
-    background: var(--ink);
-    color: var(--ivory);
+    gap: 4px;
   }
 
-  .hd__card .eyebrow {
-    color: var(--champagne);
-  }
-
-  .hd__card-title {
+  .hcard__facts strong {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 32px;
-    line-height: 1.1;
-    color: var(--ivory);
-  }
-
-  .hd__card ol {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hd__card li {
-    padding-block: 10px;
-    border-bottom: 1px solid rgb(255 255 255 / 0.14);
-  }
-
-  .hd__card li.is-on {
-    color: var(--champagne);
-    font-weight: 500;
-  }
-
-  .hd__card-btn {
-    margin-top: 8px;
-    align-self: flex-start;
-    background: var(--champagne);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
     color: var(--ink);
+    font-variant-numeric: lining-nums;
   }
 
-  .hd__which {
-    gap: 20px;
+  .hcard__facts span {
+    font-size: 15px;
+    color: var(--text-strong);
   }
 
-  .hd__which ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-    gap: 12px;
+  .hcard__count {
+    order: 0;
   }
 
-  .hd__which li a {
+  .hacts {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 2px 14px;
-    min-height: 64px;
-    padding: 12px 20px;
-    border-radius: 18px;
-    background: var(--sand);
+    gap: 10px;
+  }
+
+  /* the gold button with the dark arrow badge, as on the homepage */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 60px;
+    padding: 0 8px 0 28px;
+    border-radius: 999px;
+    background: var(--champagne);
     color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .gbtn:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .gbtn__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .gbtn:hover .gbtn__badge {
+    transform: translateX(3px);
+  }
+
+  .obtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 16px;
+    white-space: nowrap;
     text-decoration: none;
     transition: background 0.2s ease;
   }
 
-  .hd__which li a:hover {
-    background: var(--champagne);
+  .obtn:hover {
+    background: rgb(43 26 23 / 0.06);
   }
 
-  .hd__which-name {
-    flex: 1 1 0;
-    min-width: 0;
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.15;
-  }
-
-  .hd__which-meta {
-    order: 3;
-    flex-basis: 100%;
-    font-size: 14px;
-    color: var(--text-strong);
-  }
-
-  .hd__three {
+  /* ---- Three short points, as big numbers ---- */
+  .hpts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 20px;
+    gap: 22px;
+    padding-block: clamp(48px, 6vw, 88px);
   }
 
-  .hd__three article {
+  .hpts article {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 28px;
-    border-radius: 24px;
-    background: var(--sand);
-    color: var(--text-strong);
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
   }
 
-  .hd__three span {
+  .hpts span {
     font-family: var(--serif);
-    font-size: 20px;
-    color: var(--text-strong);
+    font-size: 48px;
+    line-height: 1;
+    color: #a5783a;
+    font-variant-numeric: lining-nums;
   }
 
-  .hd__three h3 {
+  .hpts h2 {
     font-family: var(--serif);
     font-weight: 400;
     font-size: 28px;
     color: var(--ink);
   }
 
-  .hd__faq {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 820px;
+  .hpts p {
+    color: var(--text-strong);
   }
 
-  @media (max-width: 700px) {
-    .hd-hero__photo {
-      order: -1;
-      flex-basis: 100%;
-      aspect-ratio: 4 / 3;
+  /* ---- What it is, beside the dark card listing the visit ---- */
+  .hwhat {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    padding-bottom: clamp(56px, 6vw, 88px);
+  }
+
+  .hwhat__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 17px;
+    color: var(--text-strong);
+  }
+
+  .vcard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: 32px;
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgb(232 207 166 / 0.16), transparent 60%),
+      linear-gradient(135deg, #3a2520 0%, var(--ink) 62%);
+    color: var(--on-dark);
+    box-shadow: 0 40px 70px -40px rgba(43, 26, 23, 0.7);
+  }
+
+  .vcard .eyebrow {
+    color: var(--champagne);
+  }
+
+  .vcard__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--ivory);
+  }
+
+  .vcard ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: v;
+  }
+
+  .vcard li {
+    counter-increment: v;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgb(232 207 166 / 0.16);
+    font-size: 16px;
+  }
+
+  .vcard li::before {
+    content: counter(v, decimal-leading-zero);
+    width: 22px;
+    font-family: var(--serif);
+    font-size: 15px;
+    color: #bfae9c;
+  }
+
+  .vcard li.is-on {
+    margin-inline: -14px;
+    padding-inline: 14px;
+    border-radius: 14px;
+    border-color: transparent;
+    background: var(--champagne);
+    color: var(--ink);
+  }
+
+  .vcard li.is-on::before {
+    color: #7a551d;
+  }
+
+  .vcard .gbtn {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+
+  /* ---- Facials that include it: a row of tall photo cards ---- */
+  .hband {
+    padding-block: clamp(56px, 7vw, 96px) calc(var(--r) + clamp(40px, 5vw, 72px));
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--sand);
+    overflow-x: clip;
+  }
+
+  .hband h2 {
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  .hrail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 14px;
+    margin: 0 calc(var(--gutter, 20px) * -1);
+    padding: 0 var(--gutter, 20px) 8px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 20px);
+    scrollbar-width: none;
+  }
+
+  .hrail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hrc {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 30px;
+    overflow: hidden;
+    background: var(--sand-deep);
+    scroll-snap-align: start;
+  }
+
+  .hrc__ph :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .hrc:hover .hrc__ph :global(img) {
+    transform: scale(1.03);
+  }
+
+  .hrc__b {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px 14px 18px;
+    border-radius: 22px;
+    background: var(--cream);
+  }
+
+  .hrc__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .hrc__name {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .hrc__meta {
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+
+  .hrc__book {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .hrc__book:hover {
+    background: #dfc393;
+  }
+
+  /* ---- Questions, with the heading and note beside them ---- */
+  .hfaq {
+    position: relative;
+    margin-top: calc(var(--r) * -1);
+    padding-block: clamp(56px, 7vw, 96px) clamp(24px, 3vw, 40px);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--ivory);
+  }
+
+  .hfaq__in {
+    display: grid;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .hfaq__side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hfaq__note {
+    max-width: 36ch;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  @media (max-width: 739.98px) {
+    .hcard .eyebrow {
+      display: none;
     }
 
-    .hd-hero__in {
-      padding-top: 20px;
+    .hacts .gbtn {
+      flex: 6;
+      min-width: 0;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+
+    .hacts .obtn {
+      flex: 4;
+      min-width: 0;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 740px) {
+    .hphoto {
+      height: clamp(520px, 70svh, 640px);
+    }
+
+    .hcard-wrap {
+      margin-top: -300px;
+    }
+
+    .hcard {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(28px, 3.6vw, 52px);
+    }
+
+    .hcard__facts {
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      padding: 28px;
+    }
+
+    .hcard__facts strong {
+      font-size: 58px;
+    }
+
+    .hpts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 48px);
+    }
+
+    .hpts span {
+      font-size: 56px;
+    }
+
+    .hwhat {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 80px);
+    }
+
+    /* the row runs on past the right edge of the page, so it reads as one to swipe */
+    .hrail {
+      grid-auto-columns: 320px;
+      gap: 18px;
+      margin-left: 0;
+      margin-right: calc(50% - 50vw);
+      padding-left: 0;
+      padding-right: max(var(--gutter, 20px), calc(50vw - 50%));
+      scroll-padding-inline: 0;
+    }
+
+    .hfaq__in {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: clamp(28px, 5vw, 80px);
+    }
+
+    .hfaq__side {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gbtn,
+    .gbtn__badge,
+    .hrc__ph :global(img) {
+      transition: none;
     }
   }
 </style>

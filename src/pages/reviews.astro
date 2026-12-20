@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Arrow from '../components/Arrow.astro';
 import { site } from '../data/site';
+import { images } from '../data/images';
 import { googleReviews } from '../data/googleReviews';
 
 const path = '/reviews/';
@@ -16,115 +19,404 @@ const jsonLd = [
     ],
   },
 ];
+
+// Every few cards, one review of a middling length is set wide on a dark card.
+let since = 9;
+const cards = googleReviews.map((r) => {
+  since++;
+  const wide = since >= 4 && r.text.length > 120 && r.text.length < 420;
+  if (wide) since = 0;
+  return { ...r, wide };
+});
+// Phones show this many and open the rest with the button.
+const firstOnPhone = 6;
+const initial = (n: string) => n.replace(/[^\p{L}]/gu, '').charAt(0).toUpperCase() || '★';
+const star = 'M8 1.5l2 4.2 4.6.6-3.4 3.2.9 4.5L8 11.8 3.9 14l.9-4.5L1.4 6.3 6 5.7z';
 ---
 
 <Base path={path} jsonLd={jsonLd}>
-  <section class="wrap reviews-page">
-    <div class="reviews-page__intro stack" style="gap: 22px">
-      <p class="eyebrow eyebrow--rule">Reviews</p>
-      <h1 class="display h-page">What clients have said</h1>
-      <p class="lede">
-        These are Google reviews of my Fair Oaks studio, quoted as they were written. Golden State Glam is 5.0 on
-        Google from 26 reviews (as of Dec 2026).
-      </p>
-      <p>
-        <a class="link" href={site.reviewsUrl}>Read them on Google too</a>
-      </p>
-    </div>
+  <div class="rv">
+    <section class="wrap rhero">
+      <div class="rhero__text">
+        <p class="eyebrow">Reviews</p>
+        <h1 class="display rhero__title">What clients have said</h1>
+        <p class="rhero__lede">
+          These are Google reviews of my Fair Oaks studio, quoted as they were written. Golden State Glam is 5.0 on
+          Google from 26 reviews (as of Dec 2026).
+        </p>
+        <a class="gbtn" href={site.reviewsUrl}>
+          Read them on Google too
+          <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+        </a>
+      </div>
+      <div class="rhero__art">
+        <div class="rhero__ph">
+          <Image
+            src={images.studioCover.src}
+            alt={images.studioCover.alt}
+            widths={[480, 800, 1100]}
+            sizes="(min-width: 860px) 460px, 90vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="rscore">
+          <strong>{site.rating}</strong>
+          <svg class="rstars" viewBox="0 0 84 16" role="img" aria-label="5 out of 5 stars">
+            {[0, 17, 34, 51, 68].map((x) => <path transform={`translate(${x})`} d={star} />)}
+          </svg>
+          <span>on Google, {site.reviewCount} reviews</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="reviews-page__list">
-      {
-        googleReviews.map((r, i) => (
-          <figure class:list={['review', { 'review--dark': i % 2 === 1 }]}>
-            <div class="review__mark" aria-hidden="true">
-              “
-            </div>
-            <blockquote>{r.text}</blockquote>
-            <figcaption>{r.name} · Google review</figcaption>
-          </figure>
-        ))
-      }
+    <section class="rband">
+      <div class="wrap">
+        <div class="rgrid" id="review-list">
+          {
+            cards.map((r, i) => (
+              <figure class:list={['rc', { 'rc--wide': r.wide, 'rc--more': i >= firstOnPhone }]}>
+                <svg class="rstars" viewBox="0 0 84 16" aria-hidden="true">
+                  {[0, 17, 34, 51, 68].map((x) => <path transform={`translate(${x})`} d={star} />)}
+                </svg>
+                <blockquote>{r.text}</blockquote>
+                <figcaption>
+                  <span class="rc__av" aria-hidden="true">
+                    {initial(r.name)}
+                  </span>
+                  {r.name} · Google review
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <button class="rmore" type="button" aria-controls="review-list" aria-expanded="false">Show more reviews</button>
+      </div>
+    </section>
+
+    <div class="rend">
+      <CtaBand />
     </div>
-  </section>
-  <CtaBand />
+  </div>
 </Base>
 
 <style>
-  .reviews-page {
-    padding-block: clamp(28px, 4vw, 56px) var(--section);
+  .rv {
+    --r: clamp(28px, 4vw, 56px);
   }
 
-  .reviews-page__intro {
-    max-width: 40rem;
-    margin-inline: auto;
-    text-align: center;
-    color: var(--text-strong);
-    margin-bottom: clamp(36px, 5vw, 72px);
-  }
-
-  .reviews-page__intro .lede {
-    margin-inline: auto;
-  }
-
-  .reviews-page__list {
+  /* ---- Headline area: words on the left, her portrait with the score on the right ---- */
+  .rhero {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 32px;
+    align-items: center;
+    padding-block: clamp(28px, 5vw, 72px) clamp(56px, 6vw, 80px);
   }
 
-  @media (min-width: 800px) {
-    .reviews-page__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
-  }
-
-  .review {
-    padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px);
-    background: var(--cream);
-    border: 1px solid #e6dccd;
-    border-radius: 28px;
+  .rhero__text {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 20px;
   }
 
-  .review--dark {
+  .rhero__title {
+    max-width: 11ch;
+    font-size: clamp(44px, 5.6vw, 84px);
+    line-height: 1;
+  }
+
+  .rhero__lede {
+    max-width: 44ch;
+    font-size: 17px;
+    color: var(--text-strong);
+  }
+
+  .rhero__art {
+    position: relative;
+  }
+
+  .rhero__ph {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 32px;
+    overflow: hidden;
     background: var(--ink);
-    border-color: var(--ink);
-    color: var(--ivory);
-    box-shadow: 0 30px 60px -30px rgba(43, 26, 23, 0.7);
+    box-shadow: 0 40px 70px -44px rgba(43, 26, 23, 0.7);
   }
 
-  .review__mark {
+  .rhero__ph :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .rscore {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 24px;
+    background: var(--cream);
+    box-shadow: 0 30px 60px -30px rgba(43, 26, 23, 0.6);
+  }
+
+  .rscore strong {
     font-family: var(--serif);
-    font-size: 84px;
-    line-height: 0.6;
-    padding-top: 22px;
-    color: var(--gold);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 0.9;
+    color: var(--ink);
+    font-variant-numeric: lining-nums;
   }
 
-  .review--dark .review__mark {
-    color: #f1d9b0;
+  .rscore span {
+    font-size: 14px;
+    color: var(--text-strong);
   }
 
-  .review blockquote {
+  .rstars {
+    width: 90px;
+    height: 17px;
+    fill: #b08440;
+  }
+
+  /* the gold button with the dark arrow badge, as on the homepage */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 60px;
+    padding: 0 8px 0 28px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .gbtn:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .gbtn__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .gbtn:hover .gbtn__badge {
+    transform: translateX(3px);
+  }
+
+  /* ---- The reviews, two columns on a sand band, a wide dark one every few cards ---- */
+  .rband {
+    padding-block: clamp(48px, 7vw, 90px) calc(var(--r) + clamp(32px, 5vw, 72px));
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--sand);
+  }
+
+  .rgrid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .rc {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 26px 24px 22px;
+    border-radius: 28px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .rc blockquote {
     flex: 1;
     font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(20px, 1.8vw, 24px);
-    line-height: 1.35;
+    font-size: 19px;
+    line-height: 1.38;
+    color: var(--ink);
     white-space: pre-wrap;
   }
 
-  .review figcaption {
+  .rc figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 13px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .review--dark figcaption {
+  .rc__av {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sand);
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 0;
+    color: #7a551d;
+  }
+
+  .rc--wide {
+    padding: clamp(28px, 3.4vw, 52px);
+    border-color: var(--ink);
+    background: linear-gradient(150deg, #3a2520 0%, var(--ink) 70%);
+    box-shadow: 0 30px 60px -36px rgba(43, 26, 23, 0.7);
+  }
+
+  .rc--wide blockquote {
+    font-style: italic;
+    font-size: clamp(21px, 2vw, 28px);
+    color: var(--ivory);
+  }
+
+  .rc--wide figcaption {
     color: var(--champagne);
   }
+
+  .rc--wide .rc__av {
+    background: rgb(232 207 166 / 0.15);
+    color: var(--champagne);
+  }
+
+  .rc--wide .rstars {
+    fill: var(--champagne);
+  }
+
+  .rmore {
+    display: none;
+  }
+
+  /* the closing band laps over the bottom of the reviews */
+  .rend {
+    position: relative;
+    margin-top: calc(var(--r) * -1);
+    padding-top: clamp(28px, 4vw, 48px);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--ivory);
+  }
+
+  @media (max-width: 739.98px) {
+    .rhero .eyebrow {
+      display: none;
+    }
+
+    .rhero .gbtn {
+      align-self: stretch;
+    }
+
+    /* phones: the first few reviews, then a button for the rest */
+    .rgrid:not(.is-open) .rc--more {
+      display: none;
+    }
+
+    .rmore {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+      font-size: 15.5px;
+      cursor: pointer;
+    }
+
+    .rgrid.is-open + .rmore {
+      display: none;
+    }
+  }
+
+  @media (min-width: 740px) {
+    .rhero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 5vw, 80px);
+    }
+
+    .rhero__ph {
+      aspect-ratio: 4 / 5;
+    }
+
+    .rscore {
+      left: -40px;
+      bottom: 40px;
+      padding: 24px 28px;
+    }
+
+    .rscore strong {
+      font-size: 64px;
+    }
+
+    .rgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 22px;
+    }
+
+    .rc {
+      padding: 28px 28px 24px;
+    }
+
+    .rc blockquote {
+      font-size: 20px;
+    }
+
+    .rc--wide blockquote {
+      font-size: clamp(22px, 2vw, 28px);
+    }
+
+    .rc--wide {
+      grid-column: span 2;
+      gap: 20px;
+      padding: clamp(30px, 3.4vw, 52px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gbtn,
+    .gbtn__badge {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  // Phones: "Show more reviews" opens the rest of the list.
+  const more = document.querySelector<HTMLButtonElement>('.rmore');
+  more?.addEventListener('click', () => {
+    document.getElementById('review-list')?.classList.add('is-open');
+    more.setAttribute('aria-expanded', 'true');
+  });
+</script>

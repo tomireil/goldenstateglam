@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import heroPhoto from '../assets/room-mask-rest.jpg';
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import FaqList from '../components/FaqList.astro';
@@ -45,43 +46,55 @@ const jsonLd = [
 <Base path={path} jsonLd={jsonLd}>
   <div class="gift">
     <section class="ghero">
+      <Image
+        class="ghero__photo"
+        src={heroPhoto}
+        alt=""
+        widths={[640, 960, 1440, 1920, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
       <div class="wrap ghero__in">
-        <div class="ghero__text">
-          <h1 class="display h-page">A facial gift card in <em>Fair Oaks</em></h1>
-          <p class="ghero__lead">
-            Give someone an hour to themselves. Buy a gift card online and send it by email, today or on a day you
-            choose.
-          </p>
-          <div class="actions">
-            <a class="btn" href={giftCardsUrl}>Buy a gift card <Arrow /></a>
-            <a class="btn btn--outline" href="/services/">See the menu</a>
-          </div>
-          <p class="ghero__fine">$50 to $1,500. Gift card sales are final.</p>
-        </div>
-        <div class="ghero__art">
-          <div class="gcard" role="img" aria-label="A Golden State Glam gift card">
-            <span class="gcard__brand">
-              Golden State <em>Glam</em>
-            </span>
-            <span class="gcard__ring" aria-hidden="true">G</span>
-            <span class="gcard__label">Gift card</span>
-            <span class="gcard__sub">Facials &amp; skincare · Fair Oaks</span>
-          </div>
+        <p class="eyebrow ghero__eyebrow">Gift cards · Fair Oaks</p>
+        <h1 class="display ghero__title">A facial gift card in <em>Fair Oaks</em></h1>
+        <p class="ghero__lead">
+          Give someone an hour to themselves. Buy a gift card online and send it by email, today or on a day you
+          choose.
+        </p>
+        <div class="ghero__acts">
+          <a class="gbtn" href={giftCardsUrl}>
+            Buy a gift card
+            <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+          </a>
+          <a class="obtn obtn--light" href="/services/">See the menu</a>
         </div>
       </div>
     </section>
 
-    <section class="wrap gsec">
+    <div class="wrap gcardrow">
+      <div class="gcardrow__art">
+        <div class="gcard" role="img" aria-label="A Golden State Glam gift card">
+          <span class="gcard__brand">
+            Golden State <em>Glam</em>
+          </span>
+          <span class="gcard__ring" aria-hidden="true">G</span>
+          <span class="gcard__label">Gift card</span>
+          <span class="gcard__sub">Facials &amp; skincare · Fair Oaks</span>
+        </div>
+      </div>
+      <p class="gcardrow__fine">$50 to $1,500. Gift card sales are final.</p>
+    </div>
+
+    <section class="wrap gsteps">
       <h2 class="display h-sub">How it <em>works</em></h2>
-      <ol class="gsteps">
+      <ol>
         {
           steps.map((x, i) => (
             <li>
-              <span>{i + 1}</span>
-              <div>
-                <strong>{x.title}</strong>
-                <p>{x.text}</p>
-              </div>
+              <span class="gsteps__n" aria-hidden="true">0{i + 1}</span>
+              <strong>{x.title}</strong>
+              <p>{x.text}</p>
             </li>
           ))
         }
@@ -89,52 +102,70 @@ const jsonLd = [
     </section>
 
     <section class="gband">
-      <div class="wrap gsec">
+      <div class="wrap">
         <h2 class="display h-sub">What it could <em>cover</em></h2>
-        <div class="gideas">
+        <div class="xg" data-xg>
           {
-            ideas.map(({ s, tag }) => (
-              <a class="gidea" href={`/services/${s.slug}/`}>
-                <span class="gidea__photo">
-                  <Image
-                    src={images[s.image].src}
-                    alt=""
-                    quality={images[s.image].quality}
-                    widths={[400, 800, 1200, 1600]}
-                    sizes="(min-width: 900px) 540px, 80vw"
-                    loading="lazy"
-                    style={`object-position: ${s.focus}`}
-                  />
-                </span>
-                <span class="gidea__tag">{tag}</span>
-                <span class="gidea__text">
-                  <strong>{s.name}</strong>
-                  <span>
+            ideas.map(({ s, tag }, i) => (
+              <article class:list={['xp', { 'is-open': i === 0 }]} data-xp>
+                <Image
+                  class="xp__img"
+                  src={images[s.image].src}
+                  alt=""
+                  quality={images[s.image].quality}
+                  widths={[480, 800, 1200, 1600]}
+                  sizes="(min-width: 860px) 900px, 100vw"
+                  loading="lazy"
+                  style={`object-position: ${s.focus}`}
+                />
+                <button class="xp__tab" type="button" data-xp-tab aria-expanded={i === 0 ? 'true' : 'false'}>
+                  <span class="xp__name">{s.name}</span>
+                </button>
+                <div class="xp__card">
+                  <p class="xp__meta">{tag}</p>
+                  <h3>{s.name}</h3>
+                  <p class="xp__price">
                     {s.price} · {s.time}
-                  </span>
-                </span>
-              </a>
+                  </p>
+                  <a class="xp__more" href={`/services/${s.slug}/`}>
+                    See the facial <Arrow />
+                  </a>
+                </div>
+              </article>
             ))
           }
         </div>
-        <p class="gband__men">Men start with the Men’s Deep Clean Facial.</p>
-        <p class="gband__note">
-          I’m Veronika, and they’ll see me at the studio in Fair Oaks. The full menu starts at {priceFrom}.
-        </p>
+        <div class="gband__notes">
+          <p>Men start with the Men’s Deep Clean Facial.</p>
+          <p>I’m Veronika, and they’ll see me at the studio in Fair Oaks. The full menu starts at {priceFrom}.</p>
+        </div>
       </div>
     </section>
 
-    <section class="wrap gsec">
-      <h2 class="display h-sub">Good to <em>know</em></h2>
-      <FaqList items={faqs} openFirst={false} />
+    <section class="gfaq">
+      <div class="wrap gfaq__in">
+        <div class="gfaq__side">
+          <p class="eyebrow">Gift cards</p>
+          <h2 class="display h-sub">Good to <em>know</em></h2>
+          <p class="gfaq__fine">$50 to $1,500. Gift card sales are final.</p>
+          <a class="gbtn" href={giftCardsUrl}>
+            Buy a gift card
+            <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+          </a>
+        </div>
+        <FaqList items={faqs} openFirst={false} />
+      </div>
     </section>
 
-    <section class="wrap gclose">
-      <div class="gclose__card">
+    <section class="gclose">
+      <div class="wrap gclose__in">
         <h2 class="display h-sub">Ready to <em>give one?</em></h2>
-        <div class="actions">
-          <a class="btn" href={giftCardsUrl}>Buy a gift card <Arrow /></a>
-          <a class="btn btn--outline" href={site.smsHref}>Text me</a>
+        <div class="gclose__acts">
+          <a class="gbtn" href={giftCardsUrl}>
+            Buy a gift card
+            <span class="gbtn__badge" aria-hidden="true"><Arrow /></span>
+          </a>
+          <a class="obtn" href={site.smsHref}>Text me</a>
         </div>
       </div>
     </section>
@@ -142,43 +173,173 @@ const jsonLd = [
 </Base>
 
 <style>
+  .gift {
+    --r: clamp(28px, 4vw, 56px);
+  }
+
+  /* ---- Headline area: a photo with the words low on the left, as on the services page ---- */
   .ghero {
-    background: var(--sand);
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    position: relative;
+    height: clamp(560px, 72svh, 680px);
+    overflow: hidden;
+    border-radius: 0 0 var(--r) var(--r);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .ghero :global(.ghero__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  .ghero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(43, 26, 23, 0.88) 0, rgba(43, 26, 23, 0.6) 45%, rgba(43, 26, 23, 0.1) 85%),
+      linear-gradient(0deg, rgba(43, 26, 23, 0.5), rgba(43, 26, 23, 0) 45%);
   }
 
   .ghero__in {
-    display: flex;
-    flex-wrap: wrap-reverse;
-    align-items: center;
-    gap: 24px clamp(32px, 6vw, 80px);
-    padding-block: clamp(24px, 3.4vw, 52px) clamp(30px, 4vw, 60px);
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 clamp(70px, 8vw, 100px);
+    display: grid;
+    justify-items: start;
+    gap: 18px;
   }
 
-  .ghero__text {
-    flex: 1 1 400px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .ghero__eyebrow {
+    color: var(--champagne);
+  }
+
+  .ghero__title {
+    font-size: clamp(42px, 5.8vw, 86px);
+    line-height: 0.95;
+    color: #fff;
+  }
+
+  .ghero__title em {
+    display: block;
+    color: var(--champagne);
   }
 
   .ghero__lead {
     max-width: 42ch;
     font-size: 18px;
-    color: var(--text-strong);
+    color: #efe4d6;
   }
 
-  .ghero__fine {
+  .ghero__acts,
+  .gclose__acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* the gold button with the dark arrow badge, as on the homepage */
+  .gbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 60px;
+    padding: 0 8px 0 28px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+    transition:
+      background 0.2s ease,
+      transform 0.25s ease;
+  }
+
+  .gbtn:hover {
+    background: #dfc393;
+    transform: translateY(-2px);
+  }
+
+  .gbtn__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform 0.25s ease;
+  }
+
+  .gbtn:hover .gbtn__badge {
+    transform: translateX(3px);
+  }
+
+  .obtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 16px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .obtn:hover {
+    background: rgb(43 26 23 / 0.06);
+  }
+
+  .obtn--light {
+    border-color: rgb(232 207 166 / 0.55);
+    color: var(--ivory);
+  }
+
+  .obtn--light:hover {
+    background: rgb(232 207 166 / 0.12);
+  }
+
+  /* ---- The gift card, sitting over the bottom edge of the photo ---- */
+  .gcardrow {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -120px;
+  }
+
+  .gcardrow__art {
+    width: min(300px, 82vw);
+  }
+
+  .gcardrow__art .gcard {
+    width: 100%;
+    max-width: none;
+    transform: rotate(-5deg);
+    box-shadow:
+      0 50px 80px -30px rgb(0 0 0 / 0.6),
+      0 0 0 1px rgb(232 207 166 / 0.5);
+  }
+
+  .gcardrow__fine {
+    margin-top: 24px;
     font-size: 14px;
     color: var(--text-strong);
-  }
-
-  .ghero__art {
-    flex: 0 1 440px;
-    width: 100%;
-    margin-inline: auto;
-    padding-block: 6px 14px;
   }
 
   /* the gift card itself, drawn in the site's colours */
@@ -292,49 +453,42 @@ const jsonLd = [
     color: rgb(255 255 255 / 0.7);
   }
 
-  .gsec {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    padding-block: clamp(38px, 5vw, 68px);
+
+  /* ---- How it works: three big numbers ---- */
+  .gsteps {
+    padding-block: clamp(40px, 5vw, 64px) clamp(64px, 7vw, 100px);
   }
 
-  .gsteps {
+  .gsteps ol {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-    gap: 12px;
+    gap: 18px;
+    margin-top: 30px;
+    padding: 0;
+    list-style: none;
   }
 
   .gsteps li {
-    display: flex;
-    gap: 14px;
-    padding: 18px;
-    border-radius: 20px;
-    background: var(--cream);
-    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 2px 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-strong);
   }
 
-  .gsteps span {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--champagne);
+  .gsteps__n {
+    grid-row: span 2;
     font-family: var(--serif);
-    font-size: 20px;
-    font-variant-numeric: lining-nums;
+    font-size: 44px;
     line-height: 1;
-    color: var(--ink);
+    color: #a5783a;
+    font-variant-numeric: lining-nums;
   }
 
   .gsteps strong {
-    display: block;
-    margin-bottom: 2px;
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 23px;
+    font-size: 25px;
     line-height: 1.15;
     color: var(--ink);
   }
@@ -343,38 +497,40 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
+  /* ---- What it could cover: photo panels that open, as on the homepage and About page ---- */
   .gband {
+    padding-block: clamp(56px, 7vw, 96px) calc(var(--r) + clamp(40px, 5vw, 72px));
+    border-radius: var(--r) var(--r) 0 0;
     background: var(--sand);
-    border-radius: clamp(28px, 4vw, 56px);
   }
 
-  .gideas {
+  .gband h2 {
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+
+  .xg {
     display: flex;
-    gap: 12px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .gideas::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gidea {
+  .xp {
     position: relative;
-    flex: 0 0 70%;
-    aspect-ratio: 1 / 1.05;
-    border-radius: 24px;
+    height: 84px;
+    border-radius: 26px;
     overflow: hidden;
-    background: var(--ink);
+    background: var(--sand-deep);
     color: #fff;
-    text-decoration: none;
-    scroll-snap-align: start;
+    transition:
+      height 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+      flex-grow 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
-  .gidea__photo :global(img) {
+  .xp.is-open {
+    height: 480px;
+  }
+
+  .xp :global(.xp__img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -382,89 +538,327 @@ const jsonLd = [
     object-fit: cover;
   }
 
-  .gidea::after {
-    content: '';
+  .xp__tab {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(27 16 14 / 0.88) 0%, rgb(27 16 14 / 0.2) 55%, rgb(27 16 14 / 0) 100%);
-  }
-
-  .gidea__tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    z-index: 1;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--champagne);
-    font-size: 13px;
-    color: var(--ink);
-  }
-
-  .gidea__text {
-    position: absolute;
-    inset: auto 20px 18px;
     z-index: 1;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 15px;
+    align-items: center;
+    width: 100%;
+    padding: 0 22px;
+    border: 0;
+    background: linear-gradient(0deg, rgba(43, 26, 23, 0.72), rgba(43, 26, 23, 0.35));
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
   }
 
-  .gidea__text strong {
+  .xp.is-open .xp__tab {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .xp__name {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 25px;
+    font-size: 23px;
     line-height: 1.1;
   }
 
-  .gband__men {
-    margin: 18px 0 0;
-    color: var(--text-strong);
+  .xp__card {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px;
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--ink);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s 0.25s;
   }
-  .gband__note {
-    max-width: 60ch;
+
+  .xp.is-open .xp__card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.4s ease 0.25s,
+      transform 0.4s ease 0.25s;
+  }
+
+  .xp__meta {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  .xp__card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.08;
+  }
+
+  .xp__price {
+    font-size: 15px;
     color: var(--text-strong);
   }
 
+  .xp__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--bronze);
+    text-decoration: none;
+  }
+
+  .xp__more :global(svg) {
+    transition: transform 0.2s ease;
+  }
+
+  .xp__more:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .gband__notes {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 15.5px;
+    color: var(--text-strong);
+  }
+
+  /* ---- Good to know: heading and button beside the questions ---- */
+  .gfaq {
+    position: relative;
+    margin-top: calc(var(--r) * -1);
+    padding-block: clamp(56px, 7vw, 96px);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--ivory);
+  }
+
+  .gfaq__in {
+    display: grid;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .gfaq__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .gfaq__fine {
+    font-size: 14.5px;
+    color: var(--text-strong);
+  }
+
+  /* ---- Closing: a soft gold band ---- */
   .gclose {
-    padding-block: 0 var(--section);
+    padding-block: clamp(56px, 6vw, 90px);
+    border-radius: var(--r) var(--r) 0 0;
+    background: linear-gradient(180deg, #f1e2c6, #ecd9b8);
   }
 
-  .gclose__card {
+  .gclose__in {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 18px 32px;
-    padding: clamp(24px, 4vw, 44px);
-    border-radius: 28px;
-    background: var(--sand);
+    gap: 24px;
   }
 
-  /* on the narrowest phones the two buttons need a little less padding to sit side by side */
-  @media (max-width: 350px) {
-    .gift .actions .btn {
-      padding-inline: 10px;
-      font-size: 14px;
+  .gclose h2 :global(em) {
+    color: #7a551d;
+  }
+
+  /* Phones: one row of buttons, 60/40; the eyebrow is left out of the photo */
+  @media (max-width: 739.98px) {
+    .ghero {
+      height: 620px;
     }
 
-    .gift .actions .btn :global(svg) {
+    .ghero::after {
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.95) 0, rgba(43, 26, 23, 0.65) 55%, rgba(43, 26, 23, 0.15) 100%);
+    }
+
+    .ghero__in {
+      bottom: 140px;
+    }
+
+    .ghero__eyebrow {
       display: none;
     }
-  }
 
-  @media (min-width: 900px) {
-    .gideas {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-inline: 0;
-      padding-inline: 0;
-      overflow: visible;
+    .ghero__lead {
+      font-size: 16px;
     }
 
-    .gidea {
-      aspect-ratio: 4 / 3.4;
+    .ghero__acts,
+    .gclose__acts {
+      flex-wrap: nowrap;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .ghero__acts .gbtn,
+    .gclose__acts .gbtn {
+      flex: 6;
+      min-width: 0;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+
+    .ghero__acts .obtn,
+    .gclose__acts .obtn {
+      flex: 4;
+      min-width: 0;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+
+    .gcardrow {
+      margin-top: -110px;
+    }
+  }
+
+  @media (min-width: 740px) {
+    .gcardrow {
+      align-items: flex-end;
+      margin-top: -260px;
+      pointer-events: none;
+    }
+
+    .gcardrow__art {
+      width: min(440px, 38vw);
+      margin-right: clamp(0px, 3vw, 40px);
+    }
+
+    .gcardrow__fine {
+      margin-right: clamp(0px, 3vw, 40px);
+      pointer-events: auto;
+    }
+
+    .gsteps ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 48px);
+      margin-top: 36px;
+    }
+
+    .gsteps li {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 22px;
+    }
+
+    .gsteps__n {
+      font-size: 64px;
+    }
+
+    .gsteps strong {
+      font-size: 28px;
+    }
+
+    .gband__notes {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .gfaq__in {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: clamp(28px, 5vw, 80px);
+    }
+
+    .gfaq__side {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .xg {
+      flex-direction: row;
+      height: 540px;
+    }
+
+    .xp {
+      flex: 0 1 150px;
+      height: auto;
+    }
+
+    .xp.is-open {
+      flex-grow: 1;
+      height: auto;
+    }
+
+    .xp__tab {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 26px 0;
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.75), rgba(43, 26, 23, 0.05) 60%);
+    }
+
+    .xp__name {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 25px;
+      white-space: nowrap;
+    }
+
+    .xp__card {
+      left: 22px;
+      right: auto;
+      bottom: 22px;
+      width: 400px;
+      padding: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xp,
+    .xp__tab,
+    .xp__card,
+    .gbtn,
+    .gbtn__badge {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  // "What it could cover": one panel is open at a time. Without this script the first one stays open.
+  document.querySelectorAll<HTMLElement>('[data-xg]').forEach((row) => {
+    const panels = Array.from(row.querySelectorAll<HTMLElement>('[data-xp]'));
+    const canHover = window.matchMedia('(hover: hover) and (min-width: 860px)');
+    const open = (panel: HTMLElement) =>
+      panels.forEach((p) => {
+        const on = p === panel;
+        p.classList.toggle('is-open', on);
+        p.querySelector('[data-xp-tab]')?.setAttribute('aria-expanded', String(on));
+      });
+    panels.forEach((p) => {
+      p.querySelector('[data-xp-tab]')?.addEventListener('click', () => open(p));
+      p.addEventListener('mouseenter', () => canHover.matches && open(p));
+    });
+  });
+</script>
