@@ -40,6 +40,8 @@ If your plans change, please give me at least 24 hours' notice to cancel or resc
 
 The Back Reset page has a short guide to choosing between it and the [Clear Skin Facial](/services/clear-skin-facial/). Both are cosmetic skincare. For severe or painful acne, see a dermatologist first.
 
+If you're a man, my [back facial for men](/blog/back-facial-for-men-fair-oaks/) post covers what happens, what to wear, and how the Back Reset fits with a facial.
+
 ## Ready to book?
 
 Use Book now on this page. It opens the booking page for the Back Reset, where you pick a time. The studio is at 7996 California Ave, Suite A, Fair Oaks.
