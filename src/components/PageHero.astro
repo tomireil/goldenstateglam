@@ -1,0 +1,211 @@
+---
+// The dark photo headline used across the redesigned pages: a photo with the title low on the left,
+// as on the services and skin concern pages. Phones get the title, one line and any buttons.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  image: ImageMetadata;
+  /** object-position on desktop, and on phones */
+  focus?: string;
+  focusPhone?: string;
+  eyebrow?: string;
+  /** The h1, as HTML: words in <em> come out in champagne. */
+  title: string;
+  sub?: string;
+  link?: { label: string; href: string };
+  /** 'short' for a lower photo, 'tall' when a card sits over the bottom edge */
+  size?: 'short' | 'tall';
+  /** keep the <em> part on the same line as the rest on desktop */
+  inline?: boolean;
+}
+
+const { image, focus = '60% 45%', focusPhone, eyebrow, title, sub, link, size, inline = false } = Astro.props;
+const hasActs = Astro.slots.has('default');
+---
+
+<section
+  class:list={['phero', size && `phero--${size}`, { 'phero--inline': inline }]}
+  style={`--focus: ${focus}; --focus-phone: ${focusPhone ?? focus}`}
+>
+  <Image class="phero__photo" src={image} alt="" widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="wrap phero__in">
+    <div class="phero__text">
+      {eyebrow && <p class="eyebrow phero__eyebrow">{eyebrow}</p>}
+      <h1 class="display phero__title" set:html={title} />
+      {sub && <p class="phero__sub">{sub}</p>}
+      {hasActs && <div class="phero__acts"><slot /></div>}
+    </div>
+    {
+      link && (
+        <a class="phero__link" href={link.href}>
+          <span>{link.label}</span>
+          <Arrow />
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    height: clamp(440px, 62svh, 600px);
+    overflow: hidden;
+    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .phero--short {
+    height: clamp(380px, 50svh, 500px);
+  }
+
+  .phero--tall {
+    height: clamp(520px, 70svh, 660px);
+  }
+
+  .phero :global(.phero__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+  }
+
+  /* darker on the left and along the bottom, where the words sit */
+  .phero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(43, 26, 23, 0.88) 0, rgba(43, 26, 23, 0.55) 45%, rgba(43, 26, 23, 0.12) 85%),
+      linear-gradient(0deg, rgba(43, 26, 23, 0.55), rgba(43, 26, 23, 0) 45%);
+  }
+
+  .phero__in {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 clamp(68px, 9vw, 104px);
+    display: grid;
+    gap: 22px;
+  }
+
+  .phero--tall .phero__in {
+    bottom: clamp(110px, 12vw, 150px);
+  }
+
+  .phero__eyebrow {
+    color: var(--champagne);
+  }
+
+  .phero__title {
+    font-size: clamp(38px, 6.4vw, 92px);
+    line-height: 0.95;
+    color: #fff;
+  }
+
+  .phero__title :global(em) {
+    display: block;
+    color: var(--champagne);
+  }
+
+  .phero__sub {
+    max-width: 42ch;
+    margin-top: 16px;
+    font-size: 17px;
+    color: #efe4d6;
+  }
+
+  .phero__acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .phero__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(232, 207, 166, 0.6);
+    color: var(--champagne);
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  .phero__link :global(svg) {
+    transition: transform 0.2s ease;
+  }
+
+  .phero__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 739.98px) {
+    .phero {
+      height: auto;
+      min-height: 400px;
+    }
+
+    .phero :global(.phero__photo) {
+      object-position: var(--focus-phone);
+    }
+
+    .phero::after {
+      background: linear-gradient(0deg, rgba(43, 26, 23, 0.95) 0, rgba(43, 26, 23, 0.65) 50%, rgba(43, 26, 23, 0.1) 100%);
+    }
+
+    .phero__in {
+      position: relative;
+      inset: auto;
+      padding-top: 190px;
+      padding-bottom: 64px;
+    }
+
+    .phero--tall .phero__in {
+      padding-bottom: 110px;
+    }
+
+    .phero__eyebrow,
+    .phero__link {
+      display: none;
+    }
+
+    .phero__sub {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+
+    /* primary and secondary button share one row, 60 / 40 */
+    .phero__acts {
+      display: grid;
+      grid-template-columns: 6fr 4fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .phero__title {
+      margin-top: clamp(14px, 2vw, 26px);
+    }
+
+    .phero--inline .phero__title :global(em) {
+      display: inline;
+    }
+
+    .phero__in {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 60px;
+    }
+
+    .phero__link {
+      margin-bottom: 8px;
+    }
+  }
+</style>

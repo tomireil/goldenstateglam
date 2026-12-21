@@ -1,0 +1,254 @@
+/* Shared pieces of the redesigned areas, contact, FAQ and journal pages.
+   Imported by those pages only, so nothing else on the site changes. */
+
+/* the gold button with the dark arrow badge, as on the homepage and About page */
+.pr-gbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 58px;
+  padding: 0 7px 0 26px;
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 18px 34px -22px rgba(43, 26, 23, 0.6);
+  transition:
+    background 0.2s ease,
+    transform 0.25s ease;
+}
+
+.pr-gbtn:hover {
+  background: #dfc393;
+  transform: translateY(-2px);
+}
+
+.pr-gbtn__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.25s ease;
+}
+
+.pr-gbtn:hover .pr-gbtn__badge {
+  transform: translateX(3px);
+}
+
+/* outline button for dark grounds */
+.pr-obtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 207, 166, 0.55);
+  color: #f3e7d6;
+  font-size: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.pr-obtn:hover {
+  background: rgba(255, 252, 248, 0.08);
+}
+
+/* serif italic link with an arrow */
+.pr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--bronze);
+  text-decoration: none;
+}
+
+.pr-link svg {
+  transition: transform 0.2s ease;
+}
+
+.pr-link:hover svg {
+  transform: translateX(3px);
+}
+
+.pr-eb {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.pr-h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.pr-h2 em {
+  color: var(--bronze);
+}
+
+/* the floating bar on the edge of the photo, like the About page numbers */
+.pr-nbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: -34px;
+  padding-inline: 14px;
+}
+
+.pr-nbar__in {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 44px -22px rgba(43, 26, 23, 0.45);
+}
+
+.pr-nbar__i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text-strong);
+}
+
+.pr-nbar__i + .pr-nbar__i {
+  border-left: 1px solid var(--line);
+}
+
+.pr-nbar__i b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+  color: #7a551d;
+}
+
+.pr-nbar__i svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 1.6;
+}
+
+/* rounded bands that lap over the section before */
+.pr-band {
+  --pr-r: clamp(28px, 4vw, 56px);
+  position: relative;
+  border-radius: var(--pr-r) var(--pr-r) 0 0;
+  padding-block: clamp(56px, 7vw, 100px) calc(var(--pr-r) + clamp(48px, 6vw, 88px));
+}
+
+.pr-band + .pr-band,
+.pr-band + .pr-end {
+  margin-top: calc(var(--pr-r) * -1);
+}
+
+.pr-band--sand {
+  background: var(--sand);
+}
+
+.pr-band--ivory {
+  background: var(--ivory);
+}
+
+.pr-band--dark {
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgb(232 207 166 / 0.1), transparent 60%),
+    linear-gradient(160deg, #3a2520 0%, var(--ink) 55%);
+  color: var(--on-dark);
+}
+
+.pr-band--dark .pr-h2 {
+  color: var(--ivory);
+}
+
+.pr-band--dark .pr-h2 em,
+.pr-band--dark .pr-eb {
+  color: var(--champagne);
+}
+
+/* the closing band (CtaBand) on ivory, lapping over the band before */
+.pr-end {
+  --pr-r: clamp(28px, 4vw, 56px);
+  position: relative;
+  background: var(--ivory);
+  border-radius: var(--pr-r) var(--pr-r) 0 0;
+  padding-top: clamp(36px, 5vw, 64px);
+}
+
+@media (max-width: 739.98px) {
+  .pr-nbar {
+    padding-inline: 12px;
+  }
+
+  .pr-nbar__in {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px;
+  }
+
+  .pr-nbar__i {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .pr-nbar__i b {
+    font-size: 24px;
+  }
+
+  .pr-gbtn,
+  .pr-obtn {
+    min-height: 54px;
+    font-size: 15px;
+  }
+
+  .pr-gbtn {
+    padding-left: 20px;
+  }
+
+  .pr-obtn {
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-gbtn,
+  .pr-gbtn__badge,
+  .pr-link svg {
+    transition: none;
+  }
+
+  .pr-gbtn:hover {
+    transform: none;
+  }
+}
