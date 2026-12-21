@@ -1194,3 +1194,16 @@ main :is(p, dd, small) a:not([class]):focus-visible,
     transition: none;
   }
 }
+
+/* The header's Book now is the site's gold button. */
+.site-header__cta .btn {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.site-header__cta .btn:hover {
+  border-color: #dfc393;
+  background: #dfc393;
+  color: var(--ink);
+}
