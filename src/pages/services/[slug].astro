@@ -123,6 +123,7 @@ const driveFrom: Record<string, { name: string; slug: string }[]> = {
 const priceLine: Record<string, string> = {
   'lift-firm-facial': 'The Lift & Firm Facial is $185 and 75 minutes, with a $50 deposit for new clients.',
   'mens-deep-clean': 'The Men’s Deep Clean Facial is $180 and 90 minutes, with an $80 deposit for new clients.',
+  microneedling: 'Microneedling is $320 and 120 minutes, with an $80 deposit for new clients.',
   'clear-skin-facial': 'The Clear Skin Facial is $160 and 75 minutes, with a $50 deposit for new clients.',
 };
 const townLine: Record<string, string> = {
@@ -130,12 +131,80 @@ const townLine: Record<string, string> = {
   'mens-deep-clean': 'Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.',
   'lift-firm-facial': 'I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.',
 };
+// More on the visit for the pages whose description is short. Written only from the facts already on the page
+// (steps, what to expect, good to know), so nothing here is a new claim.
+const moreAbout: Record<string, string[]> = {
+  'new-client-signature': [
+    'We start by talking. I ask what bothers you about your skin, what you use at home, and whether you have allergies or take prescriptions. Then I look at your skin up close and choose each step for it: a double cleanse, gentle exfoliation, hydrodermabrasion, a nourishing mask and a facial massage.',
+    'You can come with or without makeup, because the double cleanse takes care of it. There’s no downtime, so you can go straight back to your day. Before you leave I tell you which facial to book next and how often to come, and you take home a simple plan for your skin.',
+  ],
+  'signature-deep-cleanse': [
+    'The visit starts with a double cleanse and a professional exfoliation, then hydrodermabrasion. I do extractions only where your skin needs them. A mask chosen for your skin follows, then a facial massage, and I finish with hydration and SPF.',
+    'Most clients see clearer, smoother-looking skin after the first visit. A little redness after extractions is normal and usually fades within a few hours. Skip retinol and exfoliating acids for three days before you come. Most clients come back every four to six weeks, and the three and six-session packages are built on this facial.',
+  ],
+  'korean-glass-skin': [
+    'I cleanse and gently exfoliate first, then use hydrodermabrasion. After that come the hydrating serums, one light layer at a time, a soothing treatment and a nourishing mask. I finish with moisturizer and SPF.',
+    'Nothing harsh is used, so redness is unlikely and there’s no downtime. Your skin looks plump and luminous the same day. It’s gentle enough for sensitive skin, and it’s a good choice in winter, after travel, or before photos.',
+  ],
+  'lymphatic-drainage-facial-massage': [
+    'After a gentle cleanse, most of the 70 minutes is massage. The strokes are slow and light, and I change the sculpting techniques to suit your face. Moisturizing skincare and a calming finishing ritual close the visit.',
+    'Afterward your face looks less puffy, feels lighter and looks well rested. The de-puffing effect is temporary. This is a cosmetic facial massage. It isn’t medical lymphatic drainage or a permanent lift.',
+  ],
+  'deep-relax-sleep-ritual': [
+    'There’s nothing you need to do during this visit. After a gentle cleanse, the massage is slow and unhurried, and each area gets its own time: face, scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you from start to finish.',
+    'Most clients leave with looser shoulders and a rested face, feeling recharged, like after a good nap. It’s a relaxation ritual first and a skin treatment second. It isn’t a medical treatment for stress, anxiety or sleep problems.',
+  ],
+  'facial-sculpting-therapy': [
+    'The exfoliation is gentle. After it I work peptide-rich skincare into your skin, apply a nourishing treatment mask, and give you a relaxing facial massage. Hydrating finishing products seal it in.',
+    'Afterward your skin looks smoother, plumper and more radiant. It feels comfortable and holds moisture better.',
+  ],
+  'sculpt-drain-facial': [
+    'The visit opens with warm towels and a cleanse. Then I work with the gua sha stone and my hands, over your face, neck and shoulders, with slow strokes. A cooling mask and SPF finish the hour.',
+    'Afterward your jawline looks less puffy and your face feels relaxed. The results are temporary and build with regular visits. Drink plenty of water afterward. This is a cosmetic massage, not medical lymphatic drainage, and I don’t recommend it over active breakouts or irritated skin.',
+  ],
+  'back-reset': [
+    'The hour starts with a deep cleanse, and hydration finishes it. Afterward your skin feels smoother and looks clearer. Mild redness can last a few hours.',
+    'Wear a loose top to your appointment, and skip heavy workouts and hot showers for the rest of the day. If you’re getting ready for a wedding or a vacation, book it one to two weeks ahead.',
+  ],
+  'chemical-peel': [
+    'The visit is 45 minutes: a skin assessment, a cleanse and prep, the peel I’ve chosen for your skin, a calming finish and SPF. You’ll feel light tingling during the peel. Mild flaking for two to five days is normal, and then your skin looks smoother and more even. I send you home with aftercare instructions.',
+    'Stop retinol and exfoliating acids five days before your visit. Afterward, stay out of the sun, skip heavy workouts, don’t pick at flaking skin for a week, and wear sunscreen every day. A peel isn’t suitable during pregnancy, on sunburned skin, or within six months of taking isotretinoin.',
+  ],
+  'advanced-italian-skin-renewal': [
+    'The four formulas are Radiance for brightening, Restructa for texture and clarity, Juvena for aging skin, and Intima for body areas. The visit is 80 minutes: a skin assessment, a cleanse and prep, the peel, a calming finish and SPF. You may feel tingling or warmth during the peel, and flaking lasts three to seven days.',
+    'I always recommend a facial first, then the peel. Stop retinol and exfoliating acids five days before your visit. Afterward, stay out of the sun, skip heavy workouts, don’t pick at flaking skin for a week, and wear sunscreen every day. It isn’t suitable during pregnancy, on sunburned skin, or within six months of taking isotretinoin.',
+  ],
+  'exopeel-premium-skin-renewal': [
+    'The visit is 105 minutes: a skin assessment, a cleanse and prep, the Exopeel protocol I’ve selected for you, a calming finish and SPF. Your skin may feel tight for a day or two, followed by several days of peeling. As it settles, texture looks softer, tone looks more even, and fine lines look less noticeable.',
+    'Plan it at least two weeks before any event. If you’re new to the studio, you start with a New Client Signature Facial, or the Men’s Deep Clean Facial for men. Stop retinol and exfoliating acids five days before your visit, and afterward stay out of the sun and wear sunscreen every day. I send you home with aftercare instructions.',
+  ],
+  'exosome-therapy-microneedling': [
+    'The visit is 90 minutes. It begins with a deep cleanse and gentle exfoliation, with hydro or deep pore cleansing if your skin needs it. The exosome infusion comes next, then the massage, LED light therapy and the jelly mask. Finishing skincare and SPF close the visit.',
+    'Afterward your skin looks smoother, firmer and more radiant, with softer-looking fine lines and less of that tired look. When you book, tell me about any recent skin treatments, prescriptions or allergies.',
+  ],
+  microneedling: [
+    'The two hours include cleansing and skin preparation, gentle exfoliation, numbing and a scalp massage. It’s suitable for all skin types, and the numbing keeps you comfortable throughout.',
+    'Once the skin settles, texture looks smoother, pores look smaller, tone looks more even and fine lines look softer, with a healthy glow. When you book, tell me about any recent skin treatments, prescriptions or allergies.',
+  ],
+};
+// the plain price sentence for every page, from the menu's own numbers
+const minutes = s.time.replace(/\bmin\b/, 'minutes');
+const depositPart = s.deposit ? `, with ${/^\$8/.test(s.deposit) ? 'an' : 'a'} ${s.deposit}` : '';
+const autoPrice = s.price.startsWith('from')
+  ? `The ${s.name} starts at ${s.price.replace('from ', '')} and takes ${minutes}${depositPart}.`
+  : `The ${s.name} is ${s.price} and ${minutes}${depositPart}.`;
 // the description opens the section; the plain price sentence (kept for search and AI answers) follows it
 const introParas = s.intro ?? [];
-const aboutParas = [introParas[0], priceLine[s.slug], ...introParas.slice(1), townLine[s.slug]].filter(Boolean) as string[];
+const aboutParas = [
+  introParas[0],
+  priceLine[s.slug] ?? autoPrice,
+  ...introParas.slice(1),
+  ...(moreAbout[s.slug] ?? []),
+  townLine[s.slug],
+].filter(Boolean) as string[];
 const lead = aboutParas[0] ?? s.lead;
 const body = aboutParas.slice(1);
-const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
+const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim().replace(/^or\s+/, '')).filter(Boolean) : [];
 
 
 // Search results cut titles at about 60 characters and descriptions at about 160, so long names get a shorter form.
@@ -245,8 +314,15 @@ const jsonLd = [
   <section class="wrap tabout">
     <div class="tabout__main">
       <p class="tabout__lead">{lead}</p>
-      <div class="tabout__text">
-        {body.map((p) => <p class="sabout__p">{p}</p>)}
+      <div class="tabout__text" data-about>
+        {body.map((p, i) => <p class:list={['sabout__p', i > 1 && 'sabout__p--more']}>{p}</p>)}
+        {
+          body.length > 2 && (
+            <button class="tabout__more" type="button" data-about-more>
+              Read more
+            </button>
+          )
+        }
         {
           s.slug === 'signature-deep-cleanse' && (
             <p class="muted">
@@ -638,6 +714,15 @@ const jsonLd = [
 </Base>
 
 <script>
+  // "Read more" on phones: the text is all in the page; this only reveals the rest.
+  document.querySelectorAll<HTMLElement>('[data-about]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-about-more]');
+    btn?.addEventListener('click', () => {
+      box.classList.add('is-all');
+      btn.remove();
+    });
+  });
+
   // "Show all questions": the answers are all in the page; this only reveals the rest of the list.
   document.querySelectorAll<HTMLElement>('[data-faq-more]').forEach((box) => {
     const btn = box.querySelector<HTMLButtonElement>('[data-faq-all]');
@@ -910,7 +995,7 @@ const jsonLd = [
   }
 
   .tabout__lead {
-    max-width: 30ch;
+    max-width: 38ch;
     text-wrap: balance;
     font-family: var(--serif);
     font-size: clamp(23px, 2.5vw, 34px);
@@ -929,6 +1014,20 @@ const jsonLd = [
     font-size: 16px;
     line-height: 1.6;
     color: var(--text-strong);
+  }
+
+  .tabout__more {
+    display: none;
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--bronze);
+    cursor: pointer;
   }
 
   .tabout__text .muted {
@@ -2126,6 +2225,20 @@ const jsonLd = [
 
   /* ---------- phones ---------- */
   @media (max-width: 979.98px) {
+    .tabout__text:not(.is-all) .sabout__p--more {
+      display: none;
+    }
+
+    .tabout__more {
+      display: inline-block;
+      order: 1;
+    }
+
+    .tabout__text .tbest__also,
+    .tabout__text .muted {
+      order: 2;
+    }
+
     .tbest {
       order: -1;
       gap: 8px;
