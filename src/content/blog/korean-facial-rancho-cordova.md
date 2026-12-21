@@ -37,4 +37,6 @@ When you book, tell me about allergies, prescriptions, recent skin treatments an
 
 The drive is about 10 to 15 minutes by car and the facial is 75 minutes. Directions are on my [Rancho Cordova page](/areas/rancho-cordova/), and hours, deposits and cancellation are in the [FAQ](/faq/).
 
+## Ready to book?
+
 Book now on this page is the way in. It opens the booking page for the Korean Glass Skin Facial, where you pick a time. Still deciding? Text me at (916) 304-3810.

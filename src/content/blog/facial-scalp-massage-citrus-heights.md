@@ -37,4 +37,6 @@ Aromatherapy is part of this visit, so tell me about any scent sensitivities whe
 
 The Deep Relax & Sleep Ritual lists an $80 deposit for new clients, and the booking screen shows the final price and deposit.
 
+## Ready to book?
+
 To reserve, use Book now on this page. It opens the booking page for the Deep Relax & Sleep Ritual, where you pick a time.
