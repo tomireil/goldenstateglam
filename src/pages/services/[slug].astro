@@ -204,7 +204,12 @@ const aboutParas = [
 ].filter(Boolean) as string[];
 const lead = aboutParas[0] ?? s.lead;
 const body = aboutParas.slice(1);
-const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim().replace(/^or\s+/, '')).filter(Boolean) : [];
+// two lists don't split cleanly at their commas, so they are written out
+const bestForFixed: Record<string, string[]> = {
+  'deep-relax-sleep-ritual': ['stress', 'tiredness', 'tension in the face, neck or shoulders', 'anyone who finds it hard to switch off'],
+  'exopeel-premium-skin-renewal': ['a visible change in tone and texture', 'anyone who can plan for a few days of recovery'],
+};
+const bestFor = bestForFixed[s.slug] ?? (s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim().replace(/^or\s+/, '')).filter(Boolean) : []);
 
 
 // Search results cut titles at about 60 characters and descriptions at about 160, so long names get a shorter form.
