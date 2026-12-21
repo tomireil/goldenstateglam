@@ -130,9 +130,77 @@ const townLine: Record<string, string> = {
   'mens-deep-clean': 'Looking for a men’s facial in Fair Oaks? This is a deep cleansing facial for men, with extra care for the beard and shaving areas, and I do it myself. Clients visit me from Carmichael, Orangevale, Citrus Heights and Sacramento, and parking at the studio is free.',
   'lift-firm-facial': 'I do this facial at my one studio in Fair Oaks. It’s about 10 minutes by car from Carmichael and Orangevale, about 10 to 15 minutes from Citrus Heights, and about 15 minutes from Folsom.',
 };
+// More about the treatment on the pages whose intro was only a line or two. Written from each service's own
+// menu details (who it's for, what to expect, what to know); nothing here is a new claim.
+const moreParas: Record<string, string[]> = {
+  'new-client-signature': [
+    'Every first visit starts with a conversation. I ask about your routine, any allergies or prescriptions, and what you’d like to change, then look closely at your skin before I choose a single product.',
+    'The facial itself covers a double cleanse, gentle exfoliation, hydrodermabrasion, a nourishing mask and facial massage. Before you go, I tell you which facial I’d book next and how often to come.',
+  ],
+  'signature-deep-cleanse': [
+    'Choose it when your pores feel clogged, blackheads keep coming back, or your skin looks dull and uneven. Extractions are done only where they’re needed, so the visit is thorough without being rough.',
+    'Most clients see clearer, smoother-looking skin after the first visit and come back every four to six weeks. Any redness after extractions usually fades within a few hours.',
+  ],
+  'korean-glass-skin': [
+    'The visit starts with a cleanse, gentle exfoliation and hydrodermabrasion, so your skin is clean and smooth before the serums go on. A soothing treatment and a nourishing mask come next, and I finish with moisturizer and SPF.',
+    'Nothing harsh is used, so it’s gentle enough for sensitive skin and there’s no downtime. Skin looks plump and luminous the same day, which makes it a good choice in winter, after travel, or before photos.',
+  ],
+  'lymphatic-drainage-facial-massage': [
+    'Choose it when your face feels puffy, your jaw is tight, or you simply love a long facial massage. Almost all of the 70 minutes is hands-on work.',
+    'Afterward your face looks less puffy, feels lighter and looks well rested. The de-puffing effect is temporary, and this is a cosmetic facial massage, not medical lymphatic drainage.',
+  ],
+  'deep-relax-sleep-ritual': [
+    'Choose it when you’re stressed or tired, when tension sits in your face, neck or shoulders, or when you find it hard to switch off. It’s a relaxation ritual first and a skin treatment second.',
+    'Ninety minutes later you leave with looser shoulders and a rested face, feeling recharged, like after a good nap. It isn’t a medical treatment for stress, anxiety or sleep problems.',
+  ],
+  'facial-sculpting-therapy': [
+    'Choose it for mature skin, visible fine lines, dryness, or skin that has lost its radiance. A relaxing facial massage is part of the visit, and hydrating products finish it.',
+    'Afterward skin looks smoother, plumper and more radiant, and it feels comfortable and holds moisture better. I do every visit myself at my studio in Fair Oaks.',
+  ],
+  'sculpt-drain-facial': [
+    'Choose it when your face looks puffy, your jaw or brow feels tight, or stress shows on your face. In 60 minutes you get a cleanse, gua sha, and massage for your face, neck and shoulders.',
+    'Afterward your jawline looks less puffy and your face feels relaxed. Results are temporary and build with regular visits. It’s a cosmetic massage, not medical lymphatic drainage, and I don’t recommend it over active breakouts or irritated skin.',
+  ],
+  'back-reset': [
+    'Choose it for back breakouts, clogged pores or rough texture. For a wedding or vacation, book it one to two weeks ahead.',
+    'Skin feels smoother and looks clearer afterward, and mild redness can last a few hours. Wear a loose top to your appointment, and skip heavy workouts and hot showers for the rest of the day.',
+  ],
+  'chemical-peel': [
+    'Expect light tingling during the peel, then mild flaking for two to five days before smoother, more even-looking skin shows. There are six peels on my menu, and I choose one with you after I’ve seen your skin.',
+  ],
+  'advanced-italian-skin-renewal': [
+    'Choose it for stubborn uneven tone, dark spots or rough texture. One of the four formulas is made for body areas.',
+    'You’ll feel tingling or warmth during the peel, then flaking for three to seven days. I always recommend a facial first, then the peel.',
+  ],
+  'exopeel-premium-skin-renewal': [
+    'Choose it when you want a visible change in tone and texture and can plan for a few days of recovery. Book it at least two weeks before any event.',
+    'Skin may feel tight for a day or two, followed by several days of peeling. As it settles, texture looks softer, tone looks more even, and fine lines look less noticeable. New clients start with a facial first.',
+  ],
+  'exosome-therapy-microneedling': [
+    'Choose it for fine lines, dull or tired-looking skin, and uneven texture or tone. The visit finishes with skincare and SPF.',
+    'Afterward skin looks smoother, firmer and more radiant. It’s cosmetic skincare, and results vary. Tell me about any recent skin treatments, prescriptions or allergies when you book.',
+  ],
+  microneedling: [
+    'Choose it for rough texture, enlarged pores and fine lines. It’s suitable for all skin types, and numbing is applied first to keep you comfortable.',
+    'Once the skin settles, texture looks smoother, pores look smaller, tone looks more even and fine lines look softer. Tell me about any recent skin treatments, prescriptions or allergies when you book.',
+  ],
+};
+// The plain price sentence, from the menu's own numbers, for the pages that have no hand-written one.
+const minutes = s.time.replace(/\bmin\b/, 'minutes');
+const depositPart = s.deposit ? `, with ${/^\$8/.test(s.deposit) ? 'an' : 'a'} ${s.deposit}` : '';
+const named = /microneedling/.test(s.slug) ? s.name : `The ${s.name}`;
+const autoPrice = s.price.startsWith('from')
+  ? `${named} starts at ${s.price.replace('from ', '')} and takes ${minutes}${depositPart}.`
+  : `${named} is ${s.price} and ${minutes}${depositPart}.`;
 // the description opens the section; the plain price sentence (kept for search and AI answers) follows it
 const introParas = s.intro ?? [];
-const aboutParas = [introParas[0], priceLine[s.slug], ...introParas.slice(1), townLine[s.slug]].filter(Boolean) as string[];
+const aboutParas = [
+  introParas[0],
+  priceLine[s.slug] ?? autoPrice,
+  ...introParas.slice(1),
+  ...(moreParas[s.slug] ?? []),
+  townLine[s.slug],
+].filter(Boolean) as string[];
 const lead = aboutParas[0] ?? s.lead;
 const body = aboutParas.slice(1);
 const bestFor = s.bestFor ? s.bestFor.split(/,\s*(?:and\s+)?|\s+and\s+/).map((x) => x.trim()).filter(Boolean) : [];
