@@ -1050,7 +1050,7 @@ const jsonLd = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 26px clamp(40px, 6vw, 96px);
+    gap: 26px clamp(32px, 4vw, 56px);
     padding-block: clamp(36px, 4.6vw, 64px);
   }
 
@@ -1061,8 +1061,7 @@ const jsonLd = [
   }
 
   .tabout__lead {
-    max-width: 38ch;
-    text-wrap: balance;
+    text-wrap: pretty;
     font-family: var(--serif);
     font-size: clamp(23px, 2.5vw, 34px);
     line-height: 1.22;
@@ -1076,7 +1075,7 @@ const jsonLd = [
   }
 
   .tabout__text .sabout__p {
-    max-width: 64ch;
+    max-width: none;
     font-size: 16px;
     line-height: 1.6;
     color: var(--text-strong);
@@ -2285,7 +2284,7 @@ const jsonLd = [
     }
 
     .tabout {
-      grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 372px);
     }
   }
 
