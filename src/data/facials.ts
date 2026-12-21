@@ -111,7 +111,7 @@ export const services: Service[] = [
     slug: 'new-client-signature',
     questions: [
       { q: 'What happens at a first visit?', a: 'It starts with a short consultation and a close look at your skin. Then you get a full facial: double cleanse, gentle exfoliation, hydrodermabrasion, a nourishing mask, facial massage, hydration and SPF. You leave with a simple home care plan.' },
-      { q: 'Should I come without makeup?', a: 'Come with or without makeup. The double cleanse takes care of it.' },
+      { q: 'Should I come without makeup?', a: 'Either is fine. If you’re wearing makeup, I remove it in the double cleanse.' },
     ],
     name: 'New Client Signature Facial',
     short: 'New Client Signature',
@@ -155,8 +155,8 @@ export const services: Service[] = [
         q: 'Do you offer HydraFacial?',
         a: 'I offer hydrodermabrasion with a Zemits machine. It’s the same kind of water-based treatment as a HydraFacial, from a different brand. It’s part of this facial and most of the others on my menu.',
       },
-      { q: 'How often should I get a deep cleansing facial?', a: 'Most clients come back every four to six weeks.' },
-      { q: 'Will my skin be red after extractions?', a: 'Slight redness after extractions is normal. It usually fades within a few hours.' },
+      { q: 'How often should I get a deep cleansing facial?', a: 'Every four to six weeks suits most clients.' },
+      { q: 'Will my skin be red after extractions?', a: 'A little, sometimes. It’s normal, and it’s usually gone within a few hours.' },
     ],
     name: 'Signature Deep Cleanse',
     term: 'deep cleansing facial',
@@ -207,12 +207,12 @@ export const services: Service[] = [
         q: 'Is there an acne facial near me in Carmichael, Citrus Heights or Sacramento?',
         a: 'Yes. The Clear Skin Facial is done at my one studio in Fair Oaks. By car, Carmichael is about 10 minutes away, Citrus Heights and Rancho Cordova about 10 to 15, Roseville about 20 to 25, and downtown Sacramento about 25. Parking is free, and the visit runs 75 minutes, so leave time for the drive.',
       },
-      { q: 'How many visits will I need?', a: 'Breakout-prone skin responds best to a series. Most clients start with six visits, two weeks apart.' },
+      { q: 'How many visits will I need?', a: 'Plan on a series. Six visits, spaced two weeks apart, is where most clients begin.' },
       {
         q: 'Is there a package for a series of Clear Skin Facials?',
         a: 'Both of my packages, Signature Skin Refresh and Signature Skin Maintenance, are Signature Deep Cleanse visits. No Clear Skin package is listed, and the Clear Skin Facial is booked as a single visit. Eligible services are provided before purchase, so text me at (916) 304-3810 before you buy a package.',
       },
-      { q: 'Can a facial treat severe acne?', a: 'This is a cosmetic treatment. Severe or painful acne is best seen by a dermatologist first.' },
+      { q: 'Can a facial treat severe acne?', a: 'No. A facial is cosmetic care. If your acne is severe or painful, see a dermatologist before booking.' },
     ],
     seeAlso: { text: 'Breakouts on your back too? See the', slug: 'back-reset' },
     name: 'Clear Skin Facial',
@@ -392,7 +392,7 @@ export const services: Service[] = [
   {
     slug: 'lymphatic-drainage-facial-massage',
     questions: [
-      { q: 'Is this medical lymphatic drainage?', a: 'No. This is a cosmetic facial massage. It isn’t medical lymphatic drainage or a permanent lift.' },
+      { q: 'Is this medical lymphatic drainage?', a: 'No. It’s a cosmetic facial massage, and it doesn’t give a permanent lift.' },
       { q: 'How long does the result last?', a: 'The de-puffing effect is temporary.' },
     ],
     seeAlso: { text: 'Want gua sha tools and shoulder massage too? See the', slug: 'sculpt-drain-facial' },
@@ -543,7 +543,7 @@ export const services: Service[] = [
     slug: 'back-reset',
     questions: [
       { q: 'How far ahead of an event should I book a back facial?', a: 'One to two weeks ahead of a wedding or vacation.' },
-      { q: 'What should I wear?', a: 'Wear a loose top. Skip heavy workouts and hot showers for the rest of the day.' },
+      { q: 'What should I wear?', a: 'A loose top. Afterward, keep the rest of the day easy: no heavy workouts or hot showers.' },
     ],
     name: 'Back Reset',
     term: 'back facial',
@@ -585,7 +585,7 @@ export const services: Service[] = [
     seoTitle: "Chemical Peels in Fair Oaks | from $120 | Golden State Glam",
     questions: [
       { q: 'Does a chemical peel hurt?', a: 'Expect light tingling during the peel.' },
-      { q: 'How long is the downtime after a chemical peel?', a: 'Expect mild flaking for two to five days. Stop retinol and exfoliating acids five days before your visit.' },
+      { q: 'How long is the downtime after a chemical peel?', a: 'Plan for two to five days of mild flaking. To prepare, pause retinol and exfoliating acids for the five days before you come.' },
     ],
     seeAlso: { text: 'Stubborn dark spots or texture? See the', slug: 'advanced-italian-skin-renewal' },
     name: 'Chemical Peel',
@@ -620,7 +620,7 @@ export const services: Service[] = [
       heading: 'Who the Chemical Peel is for, and what makes it different',
       paragraphs: [
         'I always recommend a facial first, then the peel. It’s 45 minutes, from $120, and you pick one of the six peels when you book. Expect mild flaking for two to five days. I recommend the peel that fits your skin type and concern.',
-        'It’s for dullness, uneven tone, fine lines and marks left by breakouts. For stubborn dark spots or texture, the [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) goes further. The [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/) is the one to read about if you want my most advanced peel. Results vary.',
+        'It’s for dullness, uneven tone, fine lines and marks left by breakouts. If dark spots or texture are stubborn, the [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) is the stronger option. The [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/) is the one to read about if you want my most advanced peel. Results vary.',
       ],
     },
     // The six 45-minute peels on the booking menu, with their prices. The booking menu also has a $450, 120-minute
@@ -671,8 +671,8 @@ export const services: Service[] = [
     ],
     goodToKnow: [
       'I always recommend a facial first, then the peel. If you’re new to the studio, that facial is the New Client Signature Facial, or the Men’s Deep Clean Facial for men.',
-      peelAftercare,
-      peelNotFor,
+      'Leave retinol and exfoliating acids out of your routine for five days before this peel. For the week after, keep your skin out of the sun, wear sunscreen daily, skip heavy workouts and let the flaking skin shed without picking.',
+      'I don’t do this peel during pregnancy, on sunburned skin, or within six months of taking isotretinoin.',
     ],
     bestFor: 'stubborn uneven tone, dark spots, and rough texture',
     distinct: {
@@ -739,8 +739,8 @@ export const services: Service[] = [
     goodToKnow: [
       'Plan this at least two weeks before any event.',
       'New clients start with a New Client Signature Facial, or the Men’s Deep Clean Facial for men.',
-      peelAftercare,
-      peelNotFor,
+      'No retinol or exfoliating acids in the five days before your Exopeel. While your skin peels, protect it: shade, sunscreen every day, no heavy workouts, and no picking for a week.',
+      'The Exopeel isn’t an option during pregnancy, on sunburned skin, or within six months of taking isotretinoin.',
     ],
     bestFor: 'anyone who wants a visible change in tone and texture and can plan for a few days of recovery',
     distinct: {
@@ -782,7 +782,7 @@ export const services: Service[] = [
       'Better-looking texture, tone and elasticity, with softer-looking fine lines and less of that tired look.',
     ],
     goodToKnow: [
-      'Tell us about any recent skin treatments, prescriptions or allergies when you book.',
+      'Tell me about any recent skin treatments, prescriptions or allergies when you book.',
       'Want the longer session with numbing? See Microneedling.',
     ],
     bestFor: 'fine lines, dull or tired-looking skin, and uneven texture or tone',
@@ -821,7 +821,7 @@ export const services: Service[] = [
     goodToKnow: [
       'Suitable for all skin types.',
       'Numbing is applied first to keep you comfortable.',
-      'Tell us about any recent skin treatments, prescriptions or allergies when you book.',
+      'Tell me about any recent skin treatments, prescriptions or allergies when you book.',
     ],
     bestFor: 'rough texture, enlarged pores, and fine lines',
     seoTitle: 'Microneedling near Sacramento | Golden State Glam, Fair Oaks',

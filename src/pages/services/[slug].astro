@@ -54,6 +54,44 @@ const list = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
 const own = s.questions ?? [];
 const asks = (re: RegExp) => own.some((x) => re.test(x.q));
+// These two answers say what the "What to expect" and "Good to know" cards say, in different words,
+// so the page doesn't show the same sentences twice.
+const afterAns: Record<string, string> = {
+  'new-client-signature': 'Clean, soft and hydrated, from the same day, and you don’t need any downtime. You also go home knowing which facial I’d book for you next and how often to come in.',
+  'signature-deep-cleanse': 'Clearer and smoother to look at, for most clients from the first visit. Where I did extractions you may see a little redness, which normally goes within a few hours.',
+  'clear-skin-facial': 'Calmer and less congested, usually from the first visit. Extractions can leave some redness, and it settles within a day.',
+  'mens-deep-clean': 'Cleaner to look at and calmer to the touch. If I did extractions, expect mild redness that goes within a few hours.',
+  'korean-glass-skin': 'Plump and luminous, the same day. The facial is gentle, so you’re unlikely to be red and you don’t need any downtime.',
+  'lift-firm-facial': 'More awake, from the same day. With regular visits the effect builds.',
+  'lymphatic-drainage-facial-massage': 'Less puffy, lighter and well rested. The de-puffing doesn’t last, so think of it as a temporary result.',
+  'deep-relax-sleep-ritual': 'Rested. Most people notice calm, looser shoulders and the recharged feeling that follows a good nap.',
+  'facial-sculpting-therapy': 'Smoother, plumper and more radiant to look at, and more comfortable, because it holds moisture better.',
+  'sculpt-drain-facial': 'Relaxed, with a jawline that looks less puffy. The result is temporary, and regular visits build on it.',
+  'back-reset': 'Smoother to the touch and clearer to look at. Some mild redness for a few hours is normal.',
+  'chemical-peel': 'You feel light tingling while the peel is on. Over the next two to five days the skin flakes mildly, and after that it looks smoother and more even.',
+  'advanced-italian-skin-renewal': 'You may feel tingling or warmth while the peel is on. The skin then flakes for three to seven days, and once that’s over the tone looks visibly more even and the texture smoother.',
+  'exopeel-premium-skin-renewal': 'Tight for the first day or two, then peeling for several days. When it settles, the texture looks softer, the tone more even and fine lines less noticeable.',
+  'exosome-therapy-microneedling': 'Smoother, firmer and more radiant to look at. Texture, tone and elasticity look better, fine lines look softer, and the tired look eases.',
+  microneedling: 'Once it settles: smoother texture, pores that look smaller, a more even tone, softer-looking fine lines and a healthy glow.',
+};
+const prepAns: Record<string, string> = {
+  'new-client-signature': 'You don’t need to take your makeup off first. Do let me know about allergies, prescriptions and any recent skin treatments when you book.',
+  'signature-deep-cleanse': 'Leave out retinol and exfoliating acids for the three days before. If you plan to come regularly, every four to six weeks is typical, and the three and six-session packages use this facial.',
+  'clear-skin-facial': 'Let me know if you’re on prescription acne medication. Breakouts respond best to a series, typically six visits spaced two weeks apart. It’s cosmetic skincare, so for severe or painful acne, see a dermatologist first.',
+  'mens-deep-clean': 'Shave the day before your visit, not that morning. You can keep your beard.',
+  'korean-glass-skin': 'There’s nothing to prepare. It suits sensitive skin, and people often book it in winter, after a trip, or ahead of photos.',
+  'lift-firm-facial': 'There are no needles and you need no downtime. If it’s for an event, come three to five days before it.',
+  'lymphatic-drainage-facial-massage': 'There’s nothing to prepare. Keep in mind it’s a cosmetic facial massage, not medical lymphatic drainage, and the lift it gives isn’t permanent.',
+  'deep-relax-sleep-ritual': 'There’s nothing to prepare. Come expecting rest more than skincare, and remember it isn’t medical care for stress, anxiety or sleep problems.',
+  'facial-sculpting-therapy': 'There’s nothing to prepare. I choose the steps for your skin on the day, so you may get some of the listed steps or all of them.',
+  'sculpt-drain-facial': 'Come when your skin is calm: I don’t do it over active breakouts or irritation. Drink plenty of water afterward. It’s a cosmetic massage, not medical lymphatic drainage.',
+  'back-reset': 'Come in a loose top. For the rest of that day, no heavy workouts and no hot showers. Ahead of a wedding or a vacation, leave one to two weeks.',
+  'chemical-peel': 'Pause retinol and exfoliating acids five days ahead. In the week after: no sun, no heavy workouts, no picking at flaking skin, and sunscreen daily. Peels aren’t for pregnancy, sunburned skin, or anyone who took isotretinoin in the past six months.',
+  'advanced-italian-skin-renewal': 'Have a facial with me first. Then pause retinol and exfoliating acids five days ahead of the peel, and for the week after protect the skin: shade, daily sunscreen, no heavy workouts, no picking. It isn’t for pregnancy, sunburned skin, or anyone within six months of isotretinoin.',
+  'exopeel-premium-skin-renewal': 'Book it at least two weeks ahead of any event, and if you’re new, have a facial with me first. Retinol and exfoliating acids stop five days ahead. Afterward: shade, daily sunscreen, no heavy workouts, no picking. It’s not available during pregnancy, on sunburned skin, or in the six months after isotretinoin.',
+  'exosome-therapy-microneedling': 'Tell me when you book about recent skin treatments, prescriptions or allergies. If you’d like the longer session with numbing, look at Microneedling.',
+  microneedling: 'It suits all skin types, and numbing goes on first so you stay comfortable. When you book, tell me about recent skin treatments, prescriptions and allergies.',
+};
 const procedure: Faq[] = [
 
       !asks(/happen|includ|step/i) && {
@@ -62,11 +100,11 @@ const procedure: Faq[] = [
       },
       {
         q: 'What will my skin be like afterward?',
-        a: s.expect.join(' '),
+        a: afterAns[s.slug] ?? s.expect.join(' '),
       },
       !asks(/prepare|before/i) && {
         q: 'How should I prepare, and what should I know?',
-        a: s.goodToKnow.join(' '),
+        a: prepAns[s.slug] ?? s.goodToKnow.join(' '),
       },
       s.bestFor && {
         q: 'Who is it best for?',
@@ -107,11 +145,34 @@ const withLinks = (t: string) =>
       return m ? { text: m[1], href: m[2] } : part;
     });
 // Four short Google reviews for the review strip, quoted in full, and a different set on neighbouring pages.
-const shortReviews = googleReviews.filter((r) => r.text.length >= 50 && r.text.length <= 250);
+// Reviews that thank someone by another name are left out here: this page says Veronika does every treatment.
+const shortReviews = googleReviews.filter((r) => r.text.length >= 50 && r.text.length <= 250 && !/\bNi[ck]ole?\b/i.test(r.text));
 const at = services.indexOf(s);
 const reviews = [0, 1, 2, 3].map((k) => shortReviews[(at * 3 + k) % shortReviews.length]);
 // Each step of the visit with its icon and a line on what it does for the client.
-const steps = s.includes.map((name) => ({ name, ...stepNote(name) }));
+// The three peels share most step names, so two of them get their own lines here and the pages don't repeat each other.
+const ownStepNotes: Record<string, (string | null)[]> = {
+  'advanced-italian-skin-renewal': [
+    'I check your tone, texture and any dark spots, then pick one of the four formulas.',
+    'Skin is cleaned and prepared so the formula goes on evenly.',
+    null,
+    'Calms the warmth and tingling once the peel comes off.',
+    'Sun protection goes on before you step outside.',
+    'What to do, and what to avoid, during the three to seven days of flaking.',
+  ],
+  'exopeel-premium-skin-renewal': [
+    'I look at your skin and choose the Exopeel protocol for it.',
+    'A thorough cleanse and prep, so the peel takes evenly.',
+    null,
+    'Settles your skin before you leave.',
+    'Your skin leaves with sun protection on.',
+    'A plan for the tight days and the peeling that follows.',
+  ],
+};
+const steps = s.includes.map((name, i) => {
+  const base = stepNote(name);
+  return { name, ...base, note: ownStepNotes[s.slug]?.[i] ?? base.note };
+});
 // Cards per row on desktop, so the last row is never a lone card.
 // Town pages linked from the studio band on the three services that clients drive in for most.
 const driveFrom: Record<string, { name: string; slug: string }[]> = {
