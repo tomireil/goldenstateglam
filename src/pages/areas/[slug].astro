@@ -65,7 +65,7 @@ const faqs = [
   local
     ? {
         q: 'Where in Fair Oaks is the studio?',
-        a: `At ${site.fullAddress}. ${parking}`,
+        a: `At ${site.fullAddress}, on California Avenue.`,
       }
     : {
         q: `How far is Golden State Glam from ${area.name}?`,
@@ -79,7 +79,8 @@ const faqs = [
           a: `No. I have one studio, in Fair Oaks, and I do every treatment there myself. Clients drive over from ${area.name} for their visits.`,
         },
       ]),
-  { q: 'Is there parking?', a: parking },
+  // The Fair Oaks copy already says the parking line once, so its answer here is worded differently.
+  { q: 'Is there parking?', a: local ? 'Yes, free parking, with spaces on site and on the street.' : parking },
   // Each town page swaps in one question that is only about that town. Fair Oaks keeps the shared one.
   area.faq ?? {
     q: 'Which facial should I book first?',
@@ -104,6 +105,7 @@ const jsonLd = [
 <Base path={path} title={title} description={description} jsonLd={jsonLd}>
   <PageHero
     image={images.glowHands.src}
+    alt={images.glowHands.alt}
     focus="55% 40%"
     focusPhone="70% 40%"
     eyebrow={local ? 'Fair Oaks studio' : `Facials near ${area.name} · Fair Oaks studio`}

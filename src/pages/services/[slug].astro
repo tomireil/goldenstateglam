@@ -161,9 +161,9 @@ const ownStepNotes: Record<string, (string | null)[]> = {
     'What to do, and what to avoid, during the three to seven days of flaking.',
   ],
   'exopeel-premium-skin-renewal': [
-    'I look at your skin and choose the Exopeel protocol for it.',
+    'I look at your skin first, so the Exopeel is set up for it.',
     'A thorough cleanse and prep, so the peel takes evenly.',
-    null,
+    'One protocol, with no menu of peels to pick from.',
     'Settles your skin before you leave.',
     'Your skin leaves with sun protection on.',
     'A plan for the tight days and the peeling that follows.',
@@ -196,7 +196,7 @@ const townLine: Record<string, string> = {
 // (steps, what to expect, good to know), so nothing here is a new claim.
 const moreAbout: Record<string, string[]> = {
   'new-client-signature': [
-    'We start by talking. I ask what bothers you about your skin, what you use at home, and whether you have allergies or take prescriptions. Then I look at your skin up close and choose each step for it: a double cleanse, gentle exfoliation, hydrodermabrasion, a nourishing mask and a facial massage.',
+    'First I ask what bothers you about your skin, what you use at home, and whether you have allergies or take prescriptions. Then I look at your skin up close and choose each step for it: a double cleanse, gentle exfoliation, hydrodermabrasion, a nourishing mask and a facial massage.',
     'You can come with or without makeup, because the double cleanse takes care of it. There’s no downtime, so you can go straight back to your day. Before you leave I tell you which facial to book next and how often to come, and you take home a simple plan for your skin.',
   ],
   'signature-deep-cleanse': [
@@ -212,7 +212,7 @@ const moreAbout: Record<string, string[]> = {
     'Afterward your face looks less puffy, feels lighter and looks well rested. The de-puffing effect is temporary. It’s a cosmetic facial massage, so it doesn’t replace medical lymphatic drainage and the lift isn’t permanent.',
   ],
   'deep-relax-sleep-ritual': [
-    'There’s nothing you need to do during this visit. After a gentle cleanse, the massage is slow and unhurried, and each area gets its own time: face, scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you from start to finish.',
+    'There’s nothing you need to do during this visit. After a gentle cleanse, the massage is slow, and each area gets its own time: face, scalp, neck, shoulders, hands and ears. Warm towels and aromatherapy stay with you from start to finish.',
     'Most clients leave with looser shoulders and a rested face, feeling recharged, like after a good nap. Think of it as rest for your whole body with skincare built in, not as a medical answer to stress, anxiety or poor sleep.',
   ],
   'facial-sculpting-therapy': [
@@ -228,7 +228,7 @@ const moreAbout: Record<string, string[]> = {
     'Wear a loose top to your appointment, and skip heavy workouts and hot showers for the rest of the day. If you’re getting ready for a wedding or a vacation, book it one to two weeks ahead.',
   ],
   'chemical-peel': [
-    'The visit is 45 minutes: a skin assessment, a cleanse and prep, the peel I’ve chosen for your skin, a calming finish and SPF. You’ll feel light tingling during the peel. Mild flaking for two to five days is normal, and then your skin looks smoother and more even. I explain the aftercare before you leave.',
+    'The visit is 45 minutes: a skin assessment, a cleanse and prep, the peel that suits your skin, a calming finish and SPF. You’ll feel light tingling during the peel. Mild flaking for two to five days is normal, and then your skin looks smoother and more even. I explain the aftercare before you leave.',
     'Preparing for a chemical peel is simple: pause retinol and exfoliating acids for the five days before you come. For the week after, keep out of the sun, put sunscreen on daily, skip heavy workouts and let the flaking skin come away by itself. I don’t do peels during pregnancy, on sunburned skin, or within six months of isotretinoin.',
   ],
   'advanced-italian-skin-renewal': [
@@ -251,9 +251,18 @@ const moreAbout: Record<string, string[]> = {
 // the plain price sentence for every page, from the menu's own numbers
 const minutes = s.time.replace(/\bmin\b/, 'minutes');
 const depositPart = s.deposit ? `, with ${/^\$8/.test(s.deposit) ? 'an' : 'a'} ${s.deposit}` : '';
+// Names that read badly after "The" get their own opening, e.g. "Exosome Therapy + Microneedling is…" or "A Chemical Peel starts at…".
+const priceSubject: Record<string, string> = {
+  'exosome-therapy-microneedling': s.name,
+  'facial-sculpting-therapy': s.name,
+  'chemical-peel': `A ${s.name}`,
+  'advanced-italian-skin-renewal': `An ${s.name}`,
+  'exopeel-premium-skin-renewal': `An ${s.name}`,
+};
+const subject = priceSubject[s.slug] ?? `The ${s.name}`;
 const autoPrice = s.price.startsWith('from')
-  ? `The ${s.name} starts at ${s.price.replace('from ', '')} and takes ${minutes}${depositPart}.`
-  : `The ${s.name} is ${s.price} and ${minutes}${depositPart}.`;
+  ? `${subject} starts at ${s.price.replace('from ', '')} and takes ${minutes}${depositPart}.`
+  : `${subject} is ${s.price} for ${minutes}${depositPart}.`;
 // the description opens the section; the plain price sentence (kept for search and AI answers) follows it
 const introParas = s.intro ?? [];
 const aboutParas = [
@@ -265,8 +274,10 @@ const aboutParas = [
 ].filter(Boolean) as string[];
 const lead = aboutParas[0] ?? s.lead;
 const body = aboutParas.slice(1);
-// two lists don't split cleanly at their commas, so they are written out
+// some lists don't split cleanly at their commas, so they are written out
 const bestForFixed: Record<string, string[]> = {
+  'korean-glass-skin': ['dull skin', 'dehydrated skin', 'rough-feeling skin'],
+  'clear-skin-facial': ['oily skin', 'congested skin', 'breakout-prone skin'],
   'deep-relax-sleep-ritual': ['stress', 'tiredness', 'tension in the face, neck or shoulders', 'anyone who finds it hard to switch off'],
   'exopeel-premium-skin-renewal': ['a visible change in tone and texture', 'anyone who can plan for a few days of recovery'],
 };
@@ -381,14 +392,7 @@ const jsonLd = [
     <div class="tabout__main">
       <p class="tabout__lead">{lead}</p>
       <div class="tabout__text" data-about>
-        {body.map((p, i) => <p class:list={['sabout__p', i > 1 && 'sabout__p--more']}>{p}</p>)}
-        {
-          body.length > 2 && (
-            <button class="tabout__more" type="button" data-about-more>
-              Read more
-            </button>
-          )
-        }
+        {body.map((p) => <p class="sabout__p">{p}</p>)}
         {
           s.slug === 'signature-deep-cleanse' && (
             <p class="muted">
@@ -679,7 +683,7 @@ const jsonLd = [
       <div class="tfaq__list" data-faq-more>
         <FaqList items={faqs} />
         {faqs.length > 5 && (
-          <button class="tfaq__all" type="button" data-faq-all>
+          <button class="tfaq__all" type="button" data-faq-all hidden>
             Show all {faqs.length} questions
           </button>
         )}
@@ -780,19 +784,14 @@ const jsonLd = [
 </Base>
 
 <script>
-  // "Read more" on phones: the text is all in the page; this only reveals the rest.
-  document.querySelectorAll<HTMLElement>('[data-about]').forEach((box) => {
-    const btn = box.querySelector<HTMLButtonElement>('[data-about-more]');
-    btn?.addEventListener('click', () => {
-      box.classList.add('is-all');
-      btn.remove();
-    });
-  });
-
   // "Show all questions": the answers are all in the page; this only reveals the rest of the list.
+  // The list is only shortened here, once the button can work, so without JavaScript every question shows.
   document.querySelectorAll<HTMLElement>('[data-faq-more]').forEach((box) => {
     const btn = box.querySelector<HTMLButtonElement>('[data-faq-all]');
-    btn?.addEventListener('click', () => {
+    if (!btn) return;
+    box.classList.add('is-short');
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
       box.classList.add('is-all');
       btn.remove();
     });
@@ -1079,20 +1078,6 @@ const jsonLd = [
     font-size: 16px;
     line-height: 1.6;
     color: var(--text-strong);
-  }
-
-  .tabout__more {
-    display: none;
-    align-self: flex-start;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    background: none;
-    font-family: var(--serif);
-    font-size: 18px;
-    font-style: italic;
-    color: var(--bronze);
-    cursor: pointer;
   }
 
   .tabout__text .muted {
@@ -1710,7 +1695,7 @@ const jsonLd = [
   }
 
   /* the first five questions show; the button reveals the rest */
-  .tfaq__list:not(.is-all) :global(.faq details:nth-of-type(n + 6)) {
+  .tfaq__list.is-short:not(.is-all) :global(.faq details:nth-of-type(n + 6)) {
     display: none;
   }
 
@@ -1730,6 +1715,10 @@ const jsonLd = [
     color: var(--ink);
     cursor: pointer;
     transition: background 0.25s ease;
+  }
+
+  .tfaq__all[hidden] {
+    display: none;
   }
 
   .tfaq__all:hover {
@@ -2290,15 +2279,6 @@ const jsonLd = [
 
   /* ---------- phones ---------- */
   @media (max-width: 979.98px) {
-    .tabout__text:not(.is-all) .sabout__p--more {
-      display: none;
-    }
-
-    .tabout__more {
-      display: inline-block;
-      order: 1;
-    }
-
     .tabout__text .tbest__also,
     .tabout__text .muted {
       order: 2;

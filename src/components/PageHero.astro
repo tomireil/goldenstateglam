@@ -7,6 +7,8 @@ import Arrow from './Arrow.astro';
 
 interface Props {
   image: ImageMetadata;
+  /** what the photo shows; leave out only when the photo is decoration */
+  alt?: string;
   /** object-position on desktop, and on phones */
   focus?: string;
   focusPhone?: string;
@@ -21,7 +23,7 @@ interface Props {
   inline?: boolean;
 }
 
-const { image, focus = '60% 45%', focusPhone, eyebrow, title, sub, link, size, inline = false } = Astro.props;
+const { image, alt = '', focus = '60% 45%', focusPhone, eyebrow, title, sub, link, size, inline = false } = Astro.props;
 const hasActs = Astro.slots.has('default');
 ---
 
@@ -29,7 +31,7 @@ const hasActs = Astro.slots.has('default');
   class:list={['phero', size && `phero--${size}`, { 'phero--inline': inline }]}
   style={`--focus: ${focus}; --focus-phone: ${focusPhone ?? focus}`}
 >
-  <Image class="phero__photo" src={image} alt="" widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <Image class="phero__photo" src={image} alt={alt} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
   <div class="wrap phero__in">
     <div class="phero__text">
       {eyebrow && <p class="eyebrow phero__eyebrow">{eyebrow}</p>}

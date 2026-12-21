@@ -5,7 +5,7 @@
 export type StepIcon = 'search' | 'drop' | 'spark' | 'wave' | 'dot' | 'leaf' | 'sun' | 'home' | 'heart' | 'shield' | 'check';
 
 const rules: [RegExp, StepIcon, string][] = [
-  [/consultation/i, 'search', 'We talk through your skin and your goals before I start.'],
+  [/consultation/i, 'search', 'I ask about your skin and your goals before I start.'],
   [/skin assessment/i, 'search', 'I look closely at your skin first, so the treatment fits what it needs that day.'],
   [/numbing/i, 'drop', 'A numbing cream, to keep you comfortable throughout.'],
   [/exosome infusion/i, 'drop', 'An exosome serum is worked into the skin as part of the treatment.'],
@@ -17,7 +17,7 @@ const rules: [RegExp, StepIcon, string][] = [
   [/double cleanse/i, 'drop', 'The first cleanse lifts sunscreen and makeup, the second cleans the skin itself.'],
   [/deep cleanse/i, 'drop', 'Lifts oil and build-up, so everything after it works better.'],
   [/cleans/i, 'drop', 'A soft cleanse, so I start with clean, comfortable skin.'],
-  [/peel formula|peel chosen|exopeel protocol/i, 'spark', 'I choose the peel and its strength for your skin, not from a set list.'],
+  [/peel formula|peel matched|exopeel protocol/i, 'spark', 'Its strength is matched to your skin, not to a set routine.'],
   [/enzyme or light peel/i, 'spark', 'Loosens dead skin and clogged pores across the back.'],
   [/exfoliat/i, 'spark', 'Clears dull surface cells, so your skin feels smoother straight away.'],
   [/steam/i, 'wave', 'Softens the skin, so extractions are easier and gentler.'],

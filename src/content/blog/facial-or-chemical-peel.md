@@ -52,7 +52,7 @@ Peels aren't suitable during pregnancy, on sunburned skin, or within six months 
 
 There are two steps up.
 
-The [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) starts at $220. It's for stubborn uneven tone, dark spots and rough texture, and flaking lasts three to seven days. If you're new to peels, I always start with a facial first so I can see how your skin responds, then we choose the peel that fits your skin type and concern.
+The [Advanced Italian Skin Renewal](/services/advanced-italian-skin-renewal/) starts at $220. It's for stubborn uneven tone, dark spots and rough texture, and flaking lasts three to seven days. If you're new to peels, I always start with a facial first so I can see how your skin responds, then I suggest the peel that suits your skin and your concern.
 
 The [Exopeel Premium Skin Renewal](/services/exopeel-premium-skin-renewal/) is $450 and my most advanced peel. Plan it at least two weeks before any event.
 

@@ -605,7 +605,7 @@ export const services: Service[] = [
     includes: [
       'Skin assessment',
       'Cleanse and prep',
-      'A peel chosen for your skin',
+      'A peel matched to your skin',
       'A calming finish',
       'SPF',
       'Aftercare instructions',

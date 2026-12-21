@@ -15,6 +15,7 @@ import '../styles/pages-redesign.css';
 <Base path="/faq/" jsonLd={[faqJsonLd(faqs)]}>
   <PageHero
     image={images.clearSkin.src}
+    alt={images.clearSkin.alt}
     focus="50% 40%"
     focusPhone="60% 40%"
     eyebrow="First visit"
@@ -26,7 +27,7 @@ import '../styles/pages-redesign.css';
     <aside class="faq-page__side">
       <div class="ask">
         <div class="ask__photo">
-          <Image src={images.studioCover.src} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 400px, 100vw" />
+          <Image src={images.studioCover.src} alt={images.studioCover.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 400px, 100vw" />
         </div>
         <div class="ask__body">
           <h2>Don’t see your <em>question?</em></h2>
