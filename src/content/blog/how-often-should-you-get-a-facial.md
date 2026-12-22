@@ -25,7 +25,7 @@ Breakout-prone skin responds best to a series. With the [Clear Skin Facial](/ser
 
 The [Lift & Firm Facial](/services/lift-firm-facial/) makes skin look more awake the same day, and the effect builds with regular visits.
 
-The same goes for the [Sculpt & Drain Facial](/services/sculpt-drain-facial/). The de-puffing is temporary, and results build when you keep coming.
+The same goes for the [Sculpt & Drain Facial](/services/sculpt-drain-facial/). The [de-puffing](/blog/lymphatic-drainage-facial-fair-oaks/) is temporary, and results build when you keep coming.
 
 ## Whenever you need it: relaxation
 

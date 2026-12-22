@@ -24,7 +24,7 @@ My facials are built around your skin. The [Signature Deep Cleanse Facial](/serv
 There are four on the menu. Here's how I'd sort them.
 
 - **[Deep Relax & Sleep Ritual](/services/deep-relax-sleep-ritual/).** Choose this when you want the longest stretch of rest. It's slow massage of the face, scalp, neck and shoulders, with warm towels and aromatherapy.
-- **[Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/).** Choose this for gentle, rhythmic facial massage with cooling mask care. It's a shorter visit than the Deep Relax ritual.
+- **[Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/).** Choose this for [gentle, rhythmic facial massage](/blog/lymphatic-drainage-facial-fair-oaks/) with cooling mask care. It's a shorter visit than the Deep Relax ritual.
 - **[Facial Sculpting Therapy](/services/facial-sculpting-therapy/).** Choose this if you'd like a massage-focused facial with scalp and neck massage and a hydrating mask.
 - **[Sculpt & Drain Facial](/services/sculpt-drain-facial/).** Choose this if you're curious about gua sha, a smooth stone tool that glides over the skin. Here it's paired with massage for your face, neck and shoulders. Warm towels start the visit and a cooling mask ends it.
 

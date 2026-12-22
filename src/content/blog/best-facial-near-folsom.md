@@ -35,7 +35,7 @@ Want a longer, hands-on massage? The [Lymphatic Drainage Facial Massage](/servic
 - **Lymphatic Drainage Facial Massage, $110, 70 minutes.** It's the most massage-focused treatment on my menu, with a gentle cleanse and moisturizer, and no extractions or peels.
 - **Sculpt & Drain Facial, $150, 60 minutes.** It pairs gua sha, a smooth stone tool, with lymphatic-style massage for the face, neck and shoulders.
 
-Both are cosmetic, and any change in puffiness is temporary.
+Both are cosmetic, and any change in [puffiness](/blog/lymphatic-drainage-facial-fair-oaks/) is temporary.
 
 ## What should I tell you before your visit?
 

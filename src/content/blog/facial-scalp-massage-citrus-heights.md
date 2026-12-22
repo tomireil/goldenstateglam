@@ -26,7 +26,7 @@ Deep Relax is one of four massage-focused visits on my menu, and the only one of
 
 - **Deep Relax & Sleep Ritual**, $180 and 90 minutes: the longest of the four, with the scalp massage and the sleep meditation.
 - **[Facial Sculpting Therapy](/services/facial-sculpting-therapy/)**, $150 and 80 minutes: a facial for dry or mature skin, with peptide skincare, a nourishing mask and facial massage.
-- **[Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/)**, $110 and 70 minutes: hands-on facial massage for puffiness and facial tension.
+- **[Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/)**, $110 and 70 minutes: hands-on facial massage for [puffiness](/blog/lymphatic-drainage-facial-fair-oaks/) and facial tension.
 - **[Sculpt & Drain Facial](/services/sculpt-drain-facial/)**, $150 and 60 minutes: gua sha and lymphatic massage for puffiness and facial tension.
 
 My post on [facial massage or a facial](/blog/facial-massage-or-facial-fair-oaks/) helps you choose between them. If clogged pores or breakouts are what's on your mind, the [Citrus Heights page](/areas/citrus-heights/) points you to a cleansing facial, and it has the roads and drive details.

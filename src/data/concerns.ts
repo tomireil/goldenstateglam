@@ -68,6 +68,7 @@ export const concerns: Concern[] = [
     title: 'A puffy face or facial tension',
     text: 'Two massage-led options. The Lymphatic Drainage Facial Massage is hands only. The Sculpt & Drain Facial adds gua sha tools and shoulder massage.',
     services: ['lymphatic-drainage-facial-massage', 'sculpt-drain-facial'],
+    link: { text: 'massage-led', href: '/blog/lymphatic-drainage-facial-fair-oaks/' },
   },
   {
     id: 'razor-irritation',
