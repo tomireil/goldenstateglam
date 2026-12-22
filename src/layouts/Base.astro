@@ -280,6 +280,7 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
                 return t.slice(0, 100);
               }
               function locationOf(el) {
+                if (el.closest('.pbar')) return 'book_bar';
                 if (el.closest('header.site-header')) {
                   if (el.closest('details.menu')) return 'mobile_menu';
                   if (el.closest('nav.site-nav')) return 'nav';

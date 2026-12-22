@@ -388,6 +388,16 @@ const jsonLd = [
     </div>
   </div>
 
+  <!-- Phones: the price and Book now stay at the bottom of the screen once the card above has scrolled away.
+       The script below shows it. Without JavaScript it stays hidden and the header keeps its Book button. -->
+  <div class="pbar" data-pbar hidden>
+    <div class="pbar__in">
+      <span class="pbar__price">{s.price.startsWith('from ') && <small>from </small>}{s.price.replace('from ', '')}</span>
+      <span class="pbar__time">{s.time}</span>
+      <a class="gbtn" href={bookUrl(s.slug)} aria-label={`Book now: ${s.name}`}>Book now <span class="gbtn__badge"><Arrow /></span></a>
+    </div>
+  </div>
+
   <section class="wrap tabout">
     <div class="tabout__main">
       <p class="tabout__lead">{lead}</p>
@@ -859,6 +869,29 @@ const jsonLd = [
         el.classList.add('rise');
         io.observe(el);
       });
+  }
+
+  // Phone Book bar: on screen from when the price card at the top is gone until the last Book button arrives.
+  const pbar = document.querySelector<HTMLElement>('[data-pbar]');
+  const card = document.querySelector('.tbar');
+  const last = document.querySelector('.tvisit__acts');
+  if (pbar && card && last) {
+    document.documentElement.classList.add('has-pbar');
+    pbar.hidden = false;
+    let queued = false;
+    const place = () => {
+      queued = false;
+      const on = card.getBoundingClientRect().bottom < 60 && last.getBoundingClientRect().top > innerHeight - 20;
+      pbar.classList.toggle('is-on', on);
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(place);
+    };
+    place();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
   }
 </script>
 
@@ -2593,7 +2626,146 @@ const jsonLd = [
     }
   }
 
+  /* ---------- phone Book bar ---------- */
+  .pbar {
+    display: none;
+  }
+
+  @media (max-width: 799.98px) {
+    .pbar:not([hidden]) {
+      display: block;
+    }
+
+    .pbar {
+      position: fixed;
+      z-index: 40;
+      inset: auto 0 0;
+      padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+        visibility 0.25s;
+    }
+
+    .pbar.is-on {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    :global(html.menu-open) .pbar {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .pbar__in {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      max-width: 460px;
+      margin-inline: auto;
+      padding: 7px 7px 7px 24px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--cream);
+      box-shadow: 0 16px 36px -10px rgba(43, 26, 23, 0.5);
+      color: var(--ink);
+    }
+
+    .pbar.is-on .pbar__in {
+      pointer-events: auto;
+    }
+
+    .pbar__price {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: lining-nums;
+      white-space: nowrap;
+    }
+
+    .pbar__price small {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-strong);
+    }
+
+    .pbar__time {
+      padding-left: 13px;
+      border-left: 1px solid var(--line-strong);
+      font-size: 15px;
+      white-space: nowrap;
+      color: var(--text-strong);
+    }
+
+    .pbar .gbtn {
+      gap: 14px;
+      min-height: 50px;
+      margin-left: auto;
+      padding: 0 6px 0 20px;
+      box-shadow: none;
+    }
+
+    .pbar .gbtn__badge {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* The bar replaces the small Book button in the header on these pages. */
+    :global(html.has-pbar .site-header .site-header__book) {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Links reached with the keyboard don't end up under the bar. */
+    :global(html.has-pbar) {
+      scroll-padding-bottom: 96px;
+    }
+  }
+
+  @media (max-width: 379.98px) {
+    .pbar {
+      padding-inline: 8px;
+    }
+
+    .pbar__in {
+      gap: 8px;
+      padding-left: 15px;
+    }
+
+    .pbar__price {
+      font-size: 26px;
+    }
+
+    .pbar__price small {
+      font-size: 13px;
+    }
+
+    .pbar__time {
+      padding-left: 9px;
+      font-size: 14px;
+    }
+
+    .pbar .gbtn {
+      gap: 9px;
+      padding-left: 14px;
+      font-size: 15px;
+    }
+
+    .pbar .gbtn__badge {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .pbar,
     .gbtn,
     .gbtn__badge,
     .jlink,
