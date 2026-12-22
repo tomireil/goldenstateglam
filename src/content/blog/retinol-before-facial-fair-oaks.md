@@ -24,7 +24,7 @@ Add any sensitivities, allergies and recent procedures. My [FAQ](/faq/) asks for
 
 ## Should I stop retinol before a facial?
 
-It depends on the facial. Before a [Signature Deep Cleanse](/services/signature-deep-cleanse/), skip retinol and exfoliating acids for three days before your visit. Before a peel, stop them five days ahead. If your retinoid is prescribed, don’t stop or change it without asking the person who prescribed it. If it’s over the counter, tell me about it before your appointment so we can talk it through.
+It depends on the facial. Before a [Signature Deep Cleanse](/services/signature-deep-cleanse/), skip retinol and exfoliating acids for three days before your visit. Before a [peel](/services/chemical-peel/), stop them five days ahead. If your retinoid is prescribed, don’t stop or change it without asking the person who prescribed it. If it’s over the counter, tell me about it before your appointment so we can talk it through.
 
 ## What if I take isotretinoin?
 
