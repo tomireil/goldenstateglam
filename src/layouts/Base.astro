@@ -340,6 +340,42 @@ const blocks = [business, website, organization, ...(noindex ? [] : [webPage]), 
               }, true);
             })();
           </script>
+          {path === '/' && (
+            <script is:inline define:vars={{ property: site.analyticsProperty }}>
+              // Home page scroll depth. GA4's own scroll event only fires at 90%.
+              // This records 25%, 50% and 75% once per page view, as home_scroll_25, home_scroll_50, home_scroll_75.
+              (function () {
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                var marks = [25, 50, 75];
+                var sent = {};
+                function depth() {
+                  var doc = document.documentElement;
+                  var height = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
+                  if (height <= 0) return 0;
+                  return ((window.scrollY + window.innerHeight) / height) * 100;
+                }
+                function check() {
+                  var d = depth();
+                  for (var i = 0; i < marks.length; i++) {
+                    var m = marks[i];
+                    if (!sent[m] && d >= m) {
+                      sent[m] = true;
+                      gtag('event', 'home_scroll_' + m, {
+                        page_path: location.pathname,
+                        percent_scrolled: m,
+                        send_to: property,
+                      });
+                    }
+                  }
+                }
+                window.addEventListener('scroll', check, { passive: true });
+                window.addEventListener('resize', check, { passive: true });
+                if (document.readyState === 'complete') check();
+                else window.addEventListener('load', check);
+              })();
+            </script>
+          )}
         </>
       )
     }
