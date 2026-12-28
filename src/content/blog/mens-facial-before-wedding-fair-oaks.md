@@ -50,6 +50,8 @@ Please give me at least 24 hours’ notice to cancel or reschedule. With less no
 - **Appointment day:** 90 minutes and free parking.
 - **If plans change:** 24 hours’ notice.
 
+If you also want a back facial, my [back facial for men](/blog/back-facial-for-men-fair-oaks/) post covers what happens, what to wear, and how the Back Reset fits with a facial.
+
 ## Ready to book?
 
 Use Book now on this page. It opens the booking page for the Men’s Deep Clean Facial, where you pick a time. Questions first? Text me at (916) 304-3810.

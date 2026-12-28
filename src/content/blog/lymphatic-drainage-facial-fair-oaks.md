@@ -62,7 +62,7 @@ To cancel or reschedule, please give me at least 24 hours' notice. With less not
 
 My studio is at 7996 California Ave, Suite A, Fair Oaks, CA 95628, with free parking on site. From downtown [Sacramento](/areas/sacramento/), the drive is about 25 minutes by car. I'm open Monday, Wednesday, Friday and Saturday, 10 AM to 6 PM. My note on [visiting from Sacramento](/blog/first-facial-from-sacramento-fair-oaks/) is written for clients making that trip.
 
-## How do I book?
+## Ready to book?
 
 For the [Lymphatic Drainage Facial Massage](/services/lymphatic-drainage-facial-massage/), use Book now on this page. It opens the booking page for the Lymphatic Drainage Facial Massage, where you pick a time. To book the [Sculpt & Drain Facial](/services/sculpt-drain-facial/) instead, use Book now on its page. That booking link opens the option list first, because it asks for an option before a date can be picked.
 
