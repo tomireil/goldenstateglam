@@ -28,7 +28,7 @@ Shave the day before your facial, not the morning of it.
 
 Shaving adds irritation on top of everyday skin. This facial clears clogged pores and gives extra attention to the places where razor bumps show up. My [guide to the Men’s Deep Clean Facial for shaving-sensitive skin](/blog/mens-facial-shaving-sensitive-carmichael/) goes into more detail.
 
-Have a beard? It’s not a problem, but a trimmed beard makes it easier.
+Have [a beard](/blog/facial-with-beard-fair-oaks/)? It’s not a problem, but a trimmed beard makes it easier.
 
 ## 4. What should I expect on the day?
 
