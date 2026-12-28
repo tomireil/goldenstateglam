@@ -21,7 +21,7 @@ Skip retinol and exfoliating acids for three days before a [Signature Deep Clean
 
 ## Before a men's facial
 
-Shave the day before, not the morning of your visit. Beards are welcome at the [Men's Deep Clean Facial](/services/mens-deep-clean/).
+Shave the day before, not the morning of your visit. [Beards are welcome](/blog/facial-with-beard-fair-oaks/) at the [Men's Deep Clean Facial](/services/mens-deep-clean/).
 
 ## Before a back facial
 

@@ -33,7 +33,7 @@ If their skin feels tight, flaky or tired, the Korean Glass Skin Facial layers l
 
 If they need rest more than anything, the Deep Relax & Sleep Ritual is a relaxation facial. It has face, scalp, neck and shoulder massage and a guided sleep meditation. It's fine to fall asleep. That's the idea.
 
-Buying for him? The [Men's Deep Clean Facial](/services/mens-deep-clean/) is my deep cleansing facial for men, with extra care for the beard and shaving areas, and beards are welcome. It's tailored for men. The card works toward any facial on my menu, and you can buy it on my [gift cards page](/gift-cards/).
+Buying for him? The [Men's Deep Clean Facial](/services/mens-deep-clean/) is my deep cleansing facial for men, with extra care for the beard and shaving areas, and [beards are welcome](/blog/facial-with-beard-fair-oaks/). It's tailored for men. The card works toward any facial on my menu, and you can buy it on my [gift cards page](/gift-cards/).
 
 Buying for anyone else and not sure what their skin needs? Suggest the New Client Signature Facial. Working out what their skin needs is part of that visit.
 

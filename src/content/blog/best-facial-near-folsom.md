@@ -44,7 +44,7 @@ A few details help me match the facial to your skin that day:
 - Any allergies, prescriptions or recent skin treatments.
 - The skincare products you use now, including retinol.
 - How your skin has felt lately, such as tight, congested or breaking out.
-- If you're a man, how often you shave, and whether you have a beard. Beards are welcome.
+- If you're a man, how often you shave, and whether you have [a beard](/blog/facial-with-beard-fair-oaks/). Beards are welcome.
 
 For a deep cleansing facial, skip retinol and exfoliating acids for three days before your visit. Before a men's facial, shave the day before, not the morning of your visit. My note on [facial extractions](/blog/facial-extractions-fair-oaks/) explains why extractions aren't automatic.
 
