@@ -14,7 +14,7 @@ This article is about that men’s facial, not a general facial for anyone who s
 
 ## Which facial on my menu takes shaving sensitivity into account?
 
-The [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s a deep-cleansing facial written for men’s skincare goals, with attention to skin that feels sensitive from shaving. The visit includes a double cleanse, exfoliation, hydrodermabrasion, extractions, a mask, and hydration with SPF, with extra attention to the beard and shaving areas. It is $180 and runs 90 minutes. Confirm both when you book.
+The [Men’s Deep Clean Facial](/services/mens-deep-clean/). It’s a deep-cleansing facial written for men’s skincare goals, with attention to skin that feels sensitive from shaving. The visit includes a double cleanse, exfoliation, hydrodermabrasion, extractions, a mask, and hydration with SPF, with [extra attention to the beard and shaving areas](/blog/mens-blackhead-facial-fair-oaks/). It is $180 and runs 90 minutes. Confirm both when you book.
 
 Taking sensitivity into account isn’t the same as promising it’s right for your skin on a given day. That’s where the conversation comes in.
 

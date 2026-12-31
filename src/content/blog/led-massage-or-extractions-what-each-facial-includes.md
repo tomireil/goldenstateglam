@@ -25,7 +25,7 @@ The three differ in how extractions are described:
 
 - **Signature Deep Cleanse:** "where needed," so they happen only if your skin calls for them.
 - **Clear Skin:** gentle extractions.
-- **Men's Deep Clean:** extractions, plus extra focus on beard and shaving areas.
+- **Men's Deep Clean:** extractions, plus [extra focus on beard and shaving areas](/blog/mens-blackhead-facial-fair-oaks/).
 
 Plan for some redness afterward: a few hours after the Signature Deep Cleanse or Men's Deep Clean, up to a day after Clear Skin. The Korean Glass Skin page calls redness unlikely.
 

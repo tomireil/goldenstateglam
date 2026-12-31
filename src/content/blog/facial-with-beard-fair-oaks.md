@@ -42,7 +42,7 @@ On the area where there is a beard, I do the cleanse and nothing else. Because n
 
 If you shave, shave the day before, not the morning of your visit.
 
-Shaving adds irritation on top of everyday skin. This facial clears clogged pores and gives extra attention to the places where razor bumps show up.
+Shaving adds irritation on top of everyday skin. This facial [clears clogged pores](/blog/mens-blackhead-facial-fair-oaks/) and gives extra attention to the places where razor bumps show up.
 
 For more on shaving, read [Men's Facial for Shaving-Sensitive Skin near Carmichael](/blog/mens-facial-shaving-sensitive-carmichael/). If a wedding is coming up, [Men's Facial Before a Wedding](/blog/mens-facial-before-wedding-fair-oaks/) covers how far ahead to book.
 
