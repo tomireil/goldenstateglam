@@ -3,12 +3,26 @@ title: "Planning a Back Facial in Fair Oaks: When to Book Before an Event"
 seoTitle: "Planning a Back Facial in Fair Oaks: When to Book"
 description: "Planning a back facial in Fair Oaks? When to book the Back Reset before a wedding or vacation, what to plan for on the day, and cost and cancellation."
 pubDate: 2026-11-28
-updatedDate: 2026-12-19
+updatedDate: 2026-12-31
 service: back-reset
 image: backReset
 ---
 
-A back facial is deep cleansing, extractions and a mask for your back. Mine is called the [Back Reset](/services/back-reset/), and it takes 60 minutes. This guide is about planning around it: when to book before a wedding, a vacation or a season when your back shows, and what to plan for on the day. The steps of the visit are on the [Back Reset page](/services/back-reset/).
+A back facial is deep cleansing, extractions and a mask for your back. Mine is called the [Back Reset](/services/back-reset/), and it takes 60 minutes. This guide covers what happens during the visit and how to plan around it: when to book before a wedding, a vacation or a season when your back shows, and what to plan for on the day.
+
+## What happens during a Back Reset for back breakouts and blackheads?
+
+The Back Reset is for back breakouts, clogged pores and rough texture. Here's the order of the visit:
+
+1. Deep cleanse
+2. An enzyme or light peel
+3. Steam
+4. Extractions
+5. High frequency or LED light
+6. A purifying mask
+7. Hydration
+
+The enzyme or light peel and the steam soften the skin before extractions. Extractions can clear blackheads and congestion. I do them carefully, by hand. After that, high frequency or LED light and a purifying mask can help calm the skin, and hydration finishes the visit. Your back can feel smoother and look clearer afterward. Results vary. The [Back Reset page](/services/back-reset/) has the details for each step.
 
 ## When should I book before an event?
 
@@ -29,6 +43,10 @@ Wear a loose top. Skip heavy workouts and hot showers for the rest of the day, s
 Mild redness can last a few hours.
 
 The visit is 60 minutes. Parking is free, with plenty on site, and street parking too. The [drive times page](/areas/) shows how far the studio is from each town.
+
+## How far is the studio from Roseville and Sacramento?
+
+The drive to my Fair Oaks studio is about 20 to 25 minutes by car from [Roseville](/areas/roseville/), and about 25 minutes by car from downtown [Sacramento](/areas/sacramento/).
 
 ## What does it cost, and what if my plans change?
 
